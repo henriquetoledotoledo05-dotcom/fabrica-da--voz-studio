@@ -1499,7 +1499,7 @@ const regenerarVoz = async () => {
       }
 
       const audioBlob = await resposta.blob();
-        throw new Error('O servidor retornou um Ã¡udio vazio.')
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
 
       const urlAudio = URL.createObjectURL(audioBlob);
       setAudioUrl(urlAudio);
@@ -1615,7 +1615,7 @@ const gerarVoz = async () => {
       const audioBlob = await resposta.blob()
 
       if (!audioBlob.size) {
-        throw new Error('O servidor retornou um Ã¡udio vazio.')
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
       }
 
       const urlAudio =
@@ -1720,7 +1720,7 @@ const gerarVoz = async () => {
       const audioProcessado = await resposta.blob()
 
       if (!audioProcessado.size) {
-        throw new Error('O servidor retornou um Ã¡udio vazio.')
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
       }
 
       const novaUrl = URL.createObjectURL(audioProcessado)
@@ -1803,7 +1803,7 @@ const gerarVoz = async () => {
       const audioBlob = await resposta.blob()
 
       if (!audioBlob.size) {
-        throw new Error('O servidor retornou um Ã¡udio vazio.')
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
       }
 
       const novaUrl = URL.createObjectURL(audioBlob)
