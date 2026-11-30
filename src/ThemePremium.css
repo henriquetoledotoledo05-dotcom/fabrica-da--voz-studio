@@ -1,0 +1,458 @@
+﻿/* ==========================================
+   FABRICA DA VOZ - TEMA PREMIUM
+   Camada visual independente
+   ========================================== */
+
+:root {
+  --premium-bg: #10071d;
+  --premium-surface: #1b1030;
+  --premium-card: #281541;
+  --premium-border: #59317d;
+  --premium-purple: #a855f7;
+  --premium-purple-light: #d8b4fe;
+  --premium-gold: #f5c451;
+  --premium-text: #f5f2ff;
+  --premium-muted: #b9b0cc;
+}
+
+/* Fundo principal */
+body,
+.app {
+  background: var(--premium-bg) !important;
+  color: var(--premium-text) !important;
+}
+
+/* Área principal */
+.main {
+  background: transparent !important;
+}
+
+/* Seções principais */
+.hero,
+.editor-area,
+.editor {
+  background: var(--premium-surface) !important;
+  color: var(--premium-text) !important;
+  border-color: var(--premium-border) !important;
+  border-radius: 18px !important;
+}
+
+/* Cards */
+.card,
+.menu-card,
+.feature-card,
+.menu-item,
+.cartao-voz,
+.trilha-item,
+.trilha-item-principal {
+  background: var(--premium-card) !important;
+  color: var(--premium-text) !important;
+  border: 1px solid var(--premium-border) !important;
+  border-radius: 16px !important;
+}
+
+/* Locutores selecionados */
+.cartao-voz.selecionada {
+  border: 2px solid var(--premium-purple) !important;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.22) !important;
+}
+
+/* Títulos */
+.hero h1,
+.hero h2,
+.editor h1,
+.editor h2,
+.editor h3 {
+  color: var(--premium-text) !important;
+}
+
+/* Textos secundários */
+.subtitle,
+.description,
+.text-muted {
+  color: var(--premium-muted) !important;
+}
+
+/* Campo de texto */
+.campo-texto,
+textarea,
+input,
+select {
+  background: #100d1b !important;
+  color: var(--premium-text) !important;
+  border: 1px solid var(--premium-border) !important;
+  border-radius: 12px !important;
+}
+
+.campo-texto:focus,
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: var(--premium-purple) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+}
+
+/* Botão principal */
+.botao-gerar {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px rgba(109, 40, 217, 0.25) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.botao-gerar:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35) !important;
+}
+
+/* Botões auxiliares */
+.botao-download,
+.botao-download-mixagem,
+.botao-corrigir,
+.botao-trilha,
+.botao-voz,
+.cartao-voz-play {
+  border-radius: 10px !important;
+}
+
+/* Botões de trilhas */
+.botao-trilha {
+  background: #29203d !important;
+  color: var(--premium-text) !important;
+  border-color: var(--premium-border) !important;
+}
+
+/* Players */
+.player-audio {
+  border-radius: 14px !important;
+}
+
+/* Contador */
+.contador-caracteres {
+  color: var(--premium-muted) !important;
+}
+
+/* Controles de estilo */
+.seletor-estilo {
+  border-radius: 12px !important;
+}
+
+/* Área de resultado */
+.resultado-pos-geracao,
+.resultado-mixagem,
+.painel-trilhas {
+  background: var(--premium-surface) !important;
+  color: var(--premium-text) !important;
+  border-color: var(--premium-border) !important;
+  border-radius: 16px !important;
+}
+
+/* Destaques dourados */
+.resumo-tempo {
+  color: var(--premium-gold) !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero,
+  .editor-area,
+  .editor,
+  .resultado-pos-geracao,
+  .resultado-mixagem,
+  .painel-trilhas {
+    border-radius: 14px !important;
+  }
+
+  .botao-gerar {
+    border-radius: 12px !important;
+  }
+}
+
+/* === REFINO PREMIUM: PAINEL DE CRÉDITOS E ATALHOS === */
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) {
+  background: linear-gradient(145deg, #12091d, #1c1028) !important;
+  border: 1px solid rgba(212, 175, 55, 0.22) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28),
+              0 0 20px rgba(168, 85, 247, 0.08) !important;
+}
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) > div {
+  background: linear-gradient(145deg, #251536, #1a1028) !important;
+  border-color: rgba(212, 175, 55, 0.16) !important;
+}
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) button {
+  transition: all 0.2s ease !important;
+}
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.18) !important;
+  filter: brightness(1.12) !important;
+}
+
+
+/* === CORREÇÃO DO PAINEL PREMIUM === */
+
+.editor > div:has(button[title*="Atualizar saldo de"]) {
+  background: linear-gradient(145deg, #12091d, #1c1028) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.28),
+              0 0 24px rgba(168,85,247,0.10) !important;
+}
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div {
+  background: linear-gradient(145deg, #251536, #1a1028) !important;
+  border: 1px solid rgba(212,175,55,0.18) !important;
+}
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button {
+  background: linear-gradient(145deg, #241b35, #17111f) !important;
+  border: 1px solid rgba(192,132,252,0.35) !important;
+  border-radius: 17px !important;
+  transition: all 0.25s ease !important;
+}
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(212,175,55,0.55) !important;
+  box-shadow: 0 8px 22px rgba(168,85,247,0.20) !important;
+  filter: brightness(1.12) !important;
+}
+
+
+/* ===== PLAYERS DE AUDIO PREMIUM ===== */
+audio {
+  width: 100%;
+  border-radius: 14px;
+  color-scheme: dark;
+  filter: drop-shadow(0 4px 10px rgba(168, 85, 247, 0.12));
+}
+
+audio.player-audio {
+  width: 100%;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #21152f, #120d1b);
+}
+
+audio:hover {
+  filter: drop-shadow(0 5px 14px rgba(168, 85, 247, 0.22));
+}
+
+
+/* ===== BOTAO GERAR VOZ PREMIUM ===== */
+.botao-gerar {
+  background: linear-gradient(135deg, #9333ea, #a855f7, #7c3aed) !important;
+  border: 1px solid rgba(216, 180, 254, 0.45) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 6px 22px rgba(147, 51, 234, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.25s ease !important;
+}
+
+.botao-gerar:not(:disabled):hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.12) !important;
+  box-shadow:
+    0 10px 28px rgba(168, 85, 247, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.botao-gerar:not(:disabled):active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+.botao-gerar:disabled {
+  opacity: 0.7 !important;
+  cursor: wait !important;
+  filter: saturate(0.75) !important;
+}
+
+.botao-gerar:focus-visible {
+  outline: 2px solid #d8b4fe !important;
+  outline-offset: 3px !important;
+}
+
+
+/* ===== CARDS INICIAIS - ROXO MAIS CLARO ===== */
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button {
+  background: linear-gradient(145deg, #2b1d3e, #21172f) !important;
+  border: 1px solid rgba(192, 132, 252, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.035) !important;
+}
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover {
+  background: linear-gradient(145deg, #38234f, #2a1b3d) !important;
+  border-color: rgba(216, 180, 254, 0.65) !important;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.22) !important;
+  transform: translateY(-2px) !important;
+  filter: brightness(1.08) !important;
+}
+
+
+/* ===== CARDS NEON 3D FLUTUANTES ===== */
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button {
+  background: linear-gradient(145deg, #302044, #21152f, #291a3a) !important;
+  border: 1px solid rgba(192, 132, 252, 0.55) !important;
+  box-shadow:
+    0 7px 0 rgba(45, 20, 70, 0.55),
+    0 10px 22px rgba(0, 0, 0, 0.35),
+    0 0 12px rgba(168, 85, 247, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  transform-style: preserve-3d !important;
+  animation: cardNeonFloat 4.5s ease-in-out infinite !important;
+  transition: all 0.3s ease !important;
+}
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:nth-child(2n) {
+  animation-delay: -1.5s !important;
+}
+
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover {
+  transform: translateY(-8px) scale(1.025) !important;
+  background: linear-gradient(145deg, #43265f, #2c1b42, #38214f) !important;
+  border-color: #c084fc !important;
+  box-shadow:
+    0 10px 0 rgba(45, 20, 70, 0.5),
+    0 16px 30px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(168, 85, 247, 0.5),
+    0 0 35px rgba(168, 85, 247, 0.22),
+    inset 0 1px 0 rgba(255,255,255,0.14) !important;
+  animation-play-state: paused !important;
+}
+
+@keyframes cardNeonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+
+/* ===== TOPO MAIS LIMPO - LOGO INTEGRADO ===== */
+.topo {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Logo sem moldura */
+.topo .logo {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* ===== HERO SEM CARD ===== */
+.hero {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+}
+
+/* Título com destaque premium */
+.hero h2 {
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.18) !important;
+}
+
+/* Subtítulo mais integrado */
+.hero p {
+  opacity: 0.82 !important;
+}
+
+
+
+/* ===== FUNDO ROXO VIBRANTE ===== */
+body {
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(126, 34, 206, 0.20), transparent 45%),
+    radial-gradient(ellipse at 85% 30%, rgba(168, 85, 247, 0.12), transparent 40%),
+    linear-gradient(135deg, #10071d, #160b25, #0c0616) !important;
+  background-attachment: fixed !important;
+}
+
+.app {
+  background: transparent !important;
+}
+
+/* ===== NOVO DESTAQUE: CRÉDITOS E CARDS ===== */
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) {
+  background: linear-gradient(145deg, #211033, #180b29, #28113d) !important;
+  border: 1px solid rgba(168, 85, 247, 0.65) !important;
+  box-shadow:
+    0 0 22px rgba(168, 85, 247, 0.16),
+    0 15px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) > div {
+  background: linear-gradient(145deg, #241333, #1b1028, #29143d) !important;
+  border-color: rgba(192, 132, 252, 0.28) !important;
+}
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) > div > div:nth-of-type(2) > button {
+  background: linear-gradient(135deg, #40205c, #2b1742, #4a2065) !important;
+  border: 1px solid rgba(216, 180, 254, 0.65) !important;
+  box-shadow:
+    0 0 12px rgba(168, 85, 247, 0.22),
+    0 8px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.editor > div:has(button[title="Atualizar saldo de créditos"]) > div > div:nth-of-type(2) > button:hover {
+  filter: brightness(1.22) !important;
+  box-shadow:
+    0 0 24px rgba(192, 132, 252, 0.48),
+    0 12px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+
+/* ===== BRILHO NEON NO SALDO DE CRÉDITOS ===== */
+.editor > div:has(button[title="Atualizar saldo de créditos"]) div:nth-child(2) {
+  text-shadow:
+    0 0 8px rgba(216, 180, 254, 0.35),
+    0 0 18px rgba(168, 85, 247, 0.28) !important;
+}
+
+
+/* ===== HERO SEM APARÊNCIA DE CARD — AJUSTE FINAL ===== */
+main > .hero {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 12px 0 !important;
+  margin: 0 auto 24px !important;
+  backdrop-filter: none !important;
+}
+
+main > .hero h2 {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+main > .hero p {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.topo, .topo .logo, .topo .logo img { background: transparent !important; border: none !important; box-shadow: none !important; outline: none !important; }
+
+/* REMOVER CAIXA DO HEADER DO LOGO */
+.app > header.topo, .app > header.topo::before, .app > header.topo::after { background: transparent !important; background-image: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important; padding: 0 !important; margin: 0 auto !important; }

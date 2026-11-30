@@ -1,6 +1,7 @@
 import logoFabrica from './assets/logo-fabrica.png'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import './App.css'
+import './ThemePremium.css'
 import { supabase } from './supabase'
 
 import noahLocutor from './assets/noah-locutor.png'
@@ -1499,7 +1500,7 @@ const regenerarVoz = async () => {
       }
 
       const audioBlob = await resposta.blob();
-        if (!audioBlob.size) { throw new Error('O servidor retornou um ·udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um ÔøΩudio vazio.'); }
 
       const urlAudio = URL.createObjectURL(audioBlob);
       setAudioUrl(urlAudio);
@@ -1615,7 +1616,7 @@ const gerarVoz = async () => {
       const audioBlob = await resposta.blob()
 
       if (!audioBlob.size) {
-        if (!audioBlob.size) { throw new Error('O servidor retornou um ·udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um ÔøΩudio vazio.'); }
       }
 
       const urlAudio =
@@ -1720,7 +1721,7 @@ const gerarVoz = async () => {
       const audioProcessado = await resposta.blob()
 
       if (!audioProcessado.size) {
-        if (!audioBlob.size) { throw new Error('O servidor retornou um ·udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um ÔøΩudio vazio.'); }
       }
 
       const novaUrl = URL.createObjectURL(audioProcessado)
@@ -1803,7 +1804,7 @@ const gerarVoz = async () => {
       const audioBlob = await resposta.blob()
 
       if (!audioBlob.size) {
-        if (!audioBlob.size) { throw new Error('O servidor retornou um ·udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um ÔøΩudio vazio.'); }
       }
 
       const novaUrl = URL.createObjectURL(audioBlob)
@@ -4391,26 +4392,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
 
       </button>
 
-      <button type="button" onClick={() => { setMostrarVinhetasRadioIA(true); }} style={{
-        width: '100%', minWidth: 0, height: '88px', minHeight: '88px', maxHeight: '88px', padding: '12px 14px',
-        boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
-        color: '#fff', cursor: 'pointer',
-        display: 'flex', flexDirection: 'row', alignItems: 'center',
-        justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
-      }}>
-        <span style={{
-          width: '46px', height: '46px', flex: '0 0 46px',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#163653',
-          color: '#7dd3fc', fontSize: '24px'
-        }}>&#128251;</span>
-        <span style={{flex: 1, minWidth: 0, display: 'block'}}>
-          <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.2}}>Vinhetas de R√°dio IA<span style={{background: "#7dd3fc", color: "#102338", fontSize: "11px", fontWeight: 900, padding: "4px 7px", borderRadius: "8px", marginLeft: "8px"}}>NOVO</span></span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#d4c5df', lineHeight: 1.4}}>Crie 5 vinhetas para sua r√°dio.</span>
-        </span>
-      </button>
+      
       <button type="button" onClick={() => { setMostrarVinhetasRadioPacote(true); }} style={{
         width: '100%', minWidth: 0, height: '88px', minHeight: '88px', maxHeight: '88px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
@@ -4431,27 +4413,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
           <span style={{display: 'block', marginTop: '3px', fontSize: '11px', fontWeight: 400, color: '#e9d5ff', lineHeight: 1.3}}>5 vinhetas com o nome da sua r√°dio.</span>
         </span>
       </button>
-      <button type="button" onClick={() => { setMostrarDJExpress(true); }} style={{
-        width: '100%', minWidth: 0, height: '88px', minHeight: '88px', maxHeight: '88px', padding: '12px 14px',
-        boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
-        color: '#fff', cursor: 'pointer',
-        display: 'flex', flexDirection: 'row', alignItems: 'center',
-        justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
-      }}>
-        <span style={{
-          width: '46px', height: '46px', flex: '0 0 46px',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#291536',
-          color: '#f5c542', fontSize: '24px'
-        }}>&#127911;</span>
-        <span style={{flex: 1, minWidth: 0, display: 'block'}}>
-          <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.2}}>DJ Express<span style={{background: "#f5c542", color: "#211333", fontSize: "11px", fontWeight: 900, padding: "4px 7px", borderRadius: "8px", marginLeft: "8px"}}>NOVO</span></span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#d4c5df', lineHeight: 1.4}}>Vinhetas de DJ com efeitos.</span>
-        </span>
-
-      </button>
+      
 
       <button type="button" onClick={() => { setMostrarCompraCreditos(true); }} style={{
         width: '100%', minWidth: 0, height: '88px', minHeight: '88px', maxHeight: '88px', padding: '12px 14px',
