@@ -4134,20 +4134,3 @@ main button[style*="height: 88px"]:hover {
   background: #321d49 !important;
   box-shadow: 0 0 22px rgba(168, 85, 247, 0.45) !important;
 }
-
-/* CORREÇÃO URGENTE - TAMANHO DAS FOTOS DOS LOCUTORES */
-.voz img {
-  width: 78px !important;
-  height: 78px !important;
-  max-width: 78px !important;
-  min-width: 78px !important;
-  object-fit: cover !important;
-}
-
-.cartao-voz-foto {
-  width: 58px !important;
-  height: 58px !important;
-  max-width: 58px !important;
-  min-width: 58px !important;
-  object-fit: cover !important;
-}
