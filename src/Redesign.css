@@ -1,4 +1,4 @@
-/* REDESIGN FABRICA DA VOZ - CAMADA VISUAL */
+ï»¿/* REDESIGN FABRICA DA VOZ - CAMADA VISUAL */
 :root {
   color-scheme: dark;
 }
@@ -141,7 +141,7 @@ button[style*="height: 88px"] > span:nth-child(2) > span:last-child {
 }
 
 
-/* ===== HARMONIZAÇÃO DO TEMA GRAFITE E ROXO ===== */
+/* ===== HARMONIZAÃ‡ÃƒO DO TEMA GRAFITE E ROXO ===== */
 body,
 .app {
   background: #09090f !important;
@@ -218,7 +218,7 @@ body,
 }
 
 
-/* ===== PAINEL DE CRÉDITOS PREMIUM ===== */
+/* ===== PAINEL DE CRÃ‰DITOS PREMIUM ===== */
 .app main > div[style*="borderRadius: 28px"] {
   background: linear-gradient(145deg, #15101f, #0c0a12) !important;
   border: 1px solid rgba(168, 85, 247, 0.28) !important;
@@ -245,7 +245,7 @@ body,
 }
 
 
-/* ===== AJUSTE DEFINITIVO DO PAINEL DE CRÉDITOS ===== */
+/* ===== AJUSTE DEFINITIVO DO PAINEL DE CRÃ‰DITOS ===== */
 main div[style*="margin: 8px 0 24px"] {
   background: linear-gradient(145deg, #171020, #0c0a12) !important;
   border: 1px solid rgba(168, 85, 247, 0.35) !important;
@@ -285,7 +285,7 @@ main div[style*="margin: 8px 0 24px"] > div {
 }
 
 
-/* ===== CENTRALIZAÇÃO E ESPAÇAMENTO GERAL ===== */
+/* ===== CENTRALIZAÃ‡ÃƒO E ESPAÃ‡AMENTO GERAL ===== */
 .app {
   width: 100% !important;
   max-width: 1160px !important;
@@ -331,7 +331,7 @@ main div[style*="margin: 8px 0 24px"] > div {
   gap: 16px !important;
 }
 
-/* Ícones */
+/* Ãcones */
 .app main div[style*="marginTop: 24px"][style*="marginBottom: 22px"] > button > span:first-child {
   width: 54px !important;
   height: 54px !important;
@@ -346,7 +346,7 @@ main div[style*="margin: 8px 0 24px"] > div {
   line-height: 1.35 !important;
 }
 
-/* Descrição */
+/* DescriÃ§Ã£o */
 .app main div[style*="marginTop: 24px"][style*="marginBottom: 22px"] > button > span:nth-child(2) > span:last-child {
   font-size: 12px !important;
   opacity: 0.8 !important;
@@ -858,7 +858,7 @@ main div[style*="margin: 8px 0 24px"] button:hover {
 }
 /* ===== FIM CORRECAO GLOBAL MOBILE ===== */
 
-/* CORREÇÃO DEFINITIVA DE ESPAÇAMENTO MOBILE */
+/* CORREÃ‡ÃƒO DEFINITIVA DE ESPAÃ‡AMENTO MOBILE */
 @media (max-width: 600px) {
   .app {
     padding-left: 0 !important;
@@ -908,7 +908,7 @@ body,
   color: #f5f0ff !important;
 }
 
-/* Cards e áreas principais */
+/* Cards e Ã¡reas principais */
 .card,
 .editor,
 .hero,
@@ -919,14 +919,14 @@ body,
   border-color: #49316d !important;
 }
 
-/* Cards secundários */
+/* Cards secundÃ¡rios */
 .card-secondary,
 .menu-item,
 section {
   color: #f5f0ff;
 }
 
-/* Botões */
+/* BotÃµes */
 button {
   color: #f5f0ff;
 }
@@ -940,7 +940,7 @@ select {
   border-color: #49316d !important;
 }
 
-/* Textos secundários */
+/* Textos secundÃ¡rios */
 .subtitle,
 .description,
 .text-muted {
@@ -962,7 +962,7 @@ select {
   color: #F5F0FF !important;
 }
 
-/* Cards internos e áreas secundárias */
+/* Cards internos e Ã¡reas secundÃ¡rias */
 .card > div,
 .menu-card > div,
 .feature-card > div {
@@ -970,3 +970,159 @@ select {
 }
 
 /* ===== FIM AJUSTE CARDS ===== */
+
+/* ===== CABECALHO COM LOGO CENTRALIZADO E COMPACTO ===== */
+.topo {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 12px 8px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.topo .logo {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+}
+
+.topo .logo img {
+  width: 100% !important;
+  max-width: 620px !important;
+  max-height: 180px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 600px) {
+  .topo {
+    padding: 8px 4px !important;
+  }
+
+  .topo .logo img {
+    max-width: 100% !important;
+    max-height: 150px !important;
+  }
+}
+
+/* ===== AJUSTE FINAL: CABECALHO MAIS COMPACTO ===== */
+.topo {
+  padding: 6px 4px !important;
+}
+
+.topo .logo img {
+  max-width: 500px !important;
+  max-height: 130px !important;
+}
+
+@media (max-width: 600px) {
+  .topo {
+    padding: 4px 2px !important;
+  }
+
+  .topo .logo img {
+    max-width: 100% !important;
+    max-height: 115px !important;
+  }
+}
+
+/* FUNDO MARCA D'AGUA ESTUDIO */
+body {
+  background:
+    linear-gradient(rgba(9, 9, 15, 0.82), rgba(9, 9, 15, 0.82)),
+    url("/fundo-estudio.png") center center / cover fixed no-repeat !important;
+  background-color: #09090f !important;
+}
+
+.app {
+  background: transparent !important;
+}
+
+.main {
+  background: transparent !important;
+}
+
+/* CORRECAO FUNDO ESTUDIO - PRIORIDADE MAXIMA */
+html, body, #root, .app, .main {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html, body {
+  background-image: url("/fundo-estudio.png") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+#root, .app, .main {
+  background: transparent !important;
+}
+
+/* ESCURECER FUNDO DO ESTUDIO */
+html, body {
+  background-image:
+    linear-gradient(rgba(5, 3, 10, 0.62), rgba(5, 3, 10, 0.62)),
+    url("/fundo-estudio.png") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* HOME - CARDS ROXOS COM EFEITO 3D */
+.home-cards-3d {
+  perspective: 1000px !important;
+}
+
+.home-cards-3d > button {
+  background: linear-gradient(145deg, #382052, #251436 55%, #160d23) !important;
+  border: 1px solid rgba(192, 132, 252, 0.55) !important;
+  border-radius: 17px !important;
+  box-shadow:
+    0 7px 0 #100819,
+    0 12px 22px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(230, 210, 255, 0.18),
+    0 0 12px rgba(139, 92, 246, 0.14) !important;
+  transform: translateY(0) rotateX(0deg) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+}
+
+.home-cards-3d > button:hover {
+  transform: translateY(-5px) rotateX(2deg) !important;
+  border-color: rgba(216, 180, 254, 0.95) !important;
+  background: linear-gradient(145deg, #492969, #2e1945 55%, #1b102b) !important;
+  box-shadow:
+    0 10px 0 #100819,
+    0 18px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 24px rgba(168, 85, 247, 0.32) !important;
+}
+
+.home-cards-3d > button:active {
+  transform: translateY(2px) scale(0.99) !important;
+  box-shadow:
+    0 3px 0 #100819,
+    0 6px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+@media (max-width: 600px) {
+  .home-cards-3d {
+    gap: 12px !important;
+  }
+
+  .home-cards-3d > button {
+    padding: 10px !important;
+    gap: 9px !important;
+  }
+}
