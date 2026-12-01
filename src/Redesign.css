@@ -1,4 +1,4 @@
-﻿/* REDESIGN FABRICA DA VOZ - CAMADA VISUAL */
+/* REDESIGN FABRICA DA VOZ - CAMADA VISUAL */
 :root {
   color-scheme: dark;
 }
@@ -1089,40 +1089,55 @@ html, body {
   background: linear-gradient(145deg, #382052, #251436 55%, #160d23) !important;
   border: 1px solid rgba(192, 132, 252, 0.55) !important;
   border-radius: 17px !important;
-  box-shadow:
-    0 7px 0 #100819,
-    0 12px 22px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(230, 210, 255, 0.18),
-    0 0 12px rgba(139, 92, 246, 0.14) !important;
-  transform: translateY(0) rotateX(0deg) !important;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+  box-shadow: 0 7px 0 #100819, 0 12px 22px rgba(0,0,0,.48), inset 0 1px 0 rgba(230,210,255,.18), 0 0 12px rgba(139,92,246,.14) !important;
+  transition: all .25s ease !important;
 }
 
-.home-cards-3d > button:hover {
-  transform: translateY(-5px) rotateX(2deg) !important;
-  border-color: rgba(216, 180, 254, 0.95) !important;
+@media (hover: hover) and (pointer: fine) {
+  .home-cards-3d > button:hover {
+    transform: translateY(-6px) scale(1.02) !important;
+    border-color: #d8b4fe !important;
+    background: linear-gradient(145deg, #492969, #2e1945 55%, #1b102b) !important;
+    box-shadow: 0 10px 0 #100819, 0 18px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.2), 0 0 24px rgba(168,85,247,.4) !important;
+  }
+
+  .home-cards-3d > button:active {
+    transform: translateY(-1px) scale(.98) !important;
+  }
+}
+/* TESTE VISUAL HOVER */
+body .home-cards-3d button:hover { background: red !important; outline: 5px solid yellow !important; transform: scale(1.05) !important; }
+
+/* HOVER FINAL DOS CARDS PRINCIPAIS */
+body .home-cards-3d > button:hover {
   background: linear-gradient(145deg, #492969, #2e1945 55%, #1b102b) !important;
-  box-shadow:
-    0 10px 0 #100819,
-    0 18px 28px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 0 24px rgba(168, 85, 247, 0.32) !important;
+  border: 1px solid #d8b4fe !important;
+  outline: none !important;
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 0 10px 0 #100819, 0 18px 28px rgba(0,0,0,.55), 0 0 24px rgba(168,85,247,.4) !important;
+  filter: brightness(1.15) !important;
 }
 
-.home-cards-3d > button:active {
-  transform: translateY(2px) scale(0.99) !important;
-  box-shadow:
-    0 3px 0 #100819,
-    0 6px 12px rgba(0, 0, 0, 0.45) !important;
+body .home-cards-3d > button {
+  transition: all .25s ease !important;
 }
 
-@media (max-width: 600px) {
-  .home-cards-3d {
-    gap: 12px !important;
-  }
+/* TESTE DE MOVIMENTO */
+body .home-cards-3d > button:hover { position: relative !important; top: -15px !important; }
 
-  .home-cards-3d > button {
-    padding: 10px !important;
-    gap: 9px !important;
-  }
+/* EFEITO FINAL DOS CARDS PRINCIPAIS */
+body .home-cards-3d > button:hover {
+  top: -6px !important;
+  background: linear-gradient(145deg, #492969, #2e1945 55%, #1b102b) !important;
+  border-color: #d8b4fe !important;
+  outline: none !important;
+  box-shadow: 0 10px 0 #100819, 0 18px 28px rgba(0,0,0,.55), 0 0 24px rgba(168,85,247,.4) !important;
+  filter: brightness(1.15) !important;
+}
+
+/* ICONES DOS CARDS PRINCIPAIS - VISUAL LIMPO */
+.home-cards-3d > button > span:first-child {
+  background: transparent !important;
+  font-size: 30px !important;
+  filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.45));
 }

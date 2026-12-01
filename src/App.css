@@ -4099,3 +4099,38 @@ main button[style*="height: 88px"]:hover {
   }
 }
 
+
+
+
+
+
+
+/* EFEITO HOVER DOS CARDS PRINCIPAIS */
+@media (hover: hover) and (pointer: fine) {
+  .home-cards-3d > button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .home-cards-3d > button:hover {
+    transform: translateY(-4px);
+    border-color: #a855f7 !important;
+    background: #321d49 !important;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.28), 0 8px 22px rgba(0, 0, 0, 0.28);
+  }
+
+  .home-cards-3d > button:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+/* TESTE HOVER DOS CARDS PRINCIPAIS */
+.home-cards-3d > button {
+  transition: all 0.25s ease !important;
+}
+
+.home-cards-3d > button:hover {
+  transform: translateY(-6px) !important;
+  border-color: #a855f7 !important;
+  background: #321d49 !important;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.45) !important;
+}

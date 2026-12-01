@@ -1,4 +1,4 @@
-﻿/* ==========================================
+/* ==========================================
    FABRICA DA VOZ - TEMA PREMIUM
    Camada visual independente
    ========================================== */
@@ -171,60 +171,29 @@ select:focus {
   }
 }
 
-/* === REFINO PREMIUM: PAINEL DE CRÉDITOS E ATALHOS === */
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) {
-  background: linear-gradient(145deg, #12091d, #1c1028) !important;
-  border: 1px solid rgba(212, 175, 55, 0.22) !important;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28),
-              0 0 20px rgba(168, 85, 247, 0.08) !important;
-}
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) > div {
-  background: linear-gradient(145deg, #251536, #1a1028) !important;
-  border-color: rgba(212, 175, 55, 0.16) !important;
-}
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) button {
-  transition: all 0.2s ease !important;
-}
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) button:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.18) !important;
-  filter: brightness(1.12) !important;
-}
-
-
-/* === CORREÇÃO DO PAINEL PREMIUM === */
+/* ===== PAINEL E MENU HOME - TEMA PROFISSIONAL ===== */
 
 .editor > div:has(button[title*="Atualizar saldo de"]) {
-  background: linear-gradient(145deg, #12091d, #1c1028) !important;
-  border: 1px solid rgba(212, 175, 55, 0.28) !important;
-  box-shadow: 0 14px 40px rgba(0,0,0,0.28),
-              0 0 24px rgba(168,85,247,0.10) !important;
+  background: #17121f !important;
+  border: 1px solid #3B2B4D !important;
+  box-shadow: none !important;
 }
 
 .editor > div:has(button[title*="Atualizar saldo de"]) > div {
-  background: linear-gradient(145deg, #251536, #1a1028) !important;
-  border: 1px solid rgba(212,175,55,0.18) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
-.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button {
-  background: linear-gradient(145deg, #241b35, #17111f) !important;
-  border: 1px solid rgba(192,132,252,0.35) !important;
-  border-radius: 17px !important;
-  transition: all 0.25s ease !important;
+.editor > div:has(button[title*="Atualizar saldo de"]) button {
+  transition: none !important;
 }
 
-.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover {
-  transform: translateY(-3px) !important;
-  border-color: rgba(212,175,55,0.55) !important;
-  box-shadow: 0 8px 22px rgba(168,85,247,0.20) !important;
-  filter: brightness(1.12) !important;
+.editor > div:has(button[title*="Atualizar saldo de"]) button:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  filter: none !important;
 }
-
-
 /* ===== PLAYERS DE AUDIO PREMIUM ===== */
 audio {
   width: 100%;
@@ -280,64 +249,27 @@ audio:hover {
 }
 
 
-/* ===== CARDS INICIAIS - ROXO MAIS CLARO ===== */
-.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button {
-  background: linear-gradient(145deg, #2b1d3e, #21172f) !important;
-  border: 1px solid rgba(192, 132, 252, 0.42) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.035) !important;
-}
-
-.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover {
-  background: linear-gradient(145deg, #38234f, #2a1b3d) !important;
-  border-color: rgba(216, 180, 254, 0.65) !important;
-  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.22) !important;
-  transform: translateY(-2px) !important;
-  filter: brightness(1.08) !important;
-}
-
-
-/* ===== CARDS NEON 3D FLUTUANTES ===== */
+/* ===== CARDS DO MENU HOME ===== */
 
 .editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button {
-  background: linear-gradient(145deg, #302044, #21152f, #291a3a) !important;
-  border: 1px solid rgba(192, 132, 252, 0.55) !important;
-  box-shadow:
-    0 7px 0 rgba(45, 20, 70, 0.55),
-    0 10px 22px rgba(0, 0, 0, 0.35),
-    0 0 12px rgba(168, 85, 247, 0.12),
-    inset 0 1px 0 rgba(255,255,255,0.08) !important;
-  transform-style: preserve-3d !important;
-  animation: cardNeonFloat 4.5s ease-in-out infinite !important;
-  transition: all 0.3s ease !important;
+  background: #2B1748 !important;
+  color: #ffffff !important;
+  border: 1px solid #68409A !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
 }
 
-.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:nth-child(2n) {
-  animation-delay: -1.5s !important;
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover,
+.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:active {
+  background: #2B1748 !important;
+  color: #ffffff !important;
+  border: 1px solid #68409A !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
 }
-
-.editor > div:has(button[title*="Atualizar saldo de"]) > div > div:nth-of-type(2) > button:hover {
-  transform: translateY(-8px) scale(1.025) !important;
-  background: linear-gradient(145deg, #43265f, #2c1b42, #38214f) !important;
-  border-color: #c084fc !important;
-  box-shadow:
-    0 10px 0 rgba(45, 20, 70, 0.5),
-    0 16px 30px rgba(0, 0, 0, 0.4),
-    0 0 18px rgba(168, 85, 247, 0.5),
-    0 0 35px rgba(168, 85, 247, 0.22),
-    inset 0 1px 0 rgba(255,255,255,0.14) !important;
-  animation-play-state: paused !important;
-}
-
-@keyframes cardNeonFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-
 /* ===== TOPO MAIS LIMPO - LOGO INTEGRADO ===== */
 .topo {
   background: transparent !important;
@@ -388,46 +320,6 @@ body {
   background: transparent !important;
 }
 
-/* ===== NOVO DESTAQUE: CRÉDITOS E CARDS ===== */
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) {
-  background: linear-gradient(145deg, #211033, #180b29, #28113d) !important;
-  border: 1px solid rgba(168, 85, 247, 0.65) !important;
-  box-shadow:
-    0 0 22px rgba(168, 85, 247, 0.16),
-    0 15px 40px rgba(0, 0, 0, 0.35) !important;
-}
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) > div {
-  background: linear-gradient(145deg, #241333, #1b1028, #29143d) !important;
-  border-color: rgba(192, 132, 252, 0.28) !important;
-}
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) > div > div:nth-of-type(2) > button {
-  background: linear-gradient(135deg, #40205c, #2b1742, #4a2065) !important;
-  border: 1px solid rgba(216, 180, 254, 0.65) !important;
-  box-shadow:
-    0 0 12px rgba(168, 85, 247, 0.22),
-    0 8px 22px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-}
-
-.editor > div:has(button[title="Atualizar saldo de créditos"]) > div > div:nth-of-type(2) > button:hover {
-  filter: brightness(1.22) !important;
-  box-shadow:
-    0 0 24px rgba(192, 132, 252, 0.48),
-    0 12px 28px rgba(0, 0, 0, 0.35) !important;
-}
-
-
-/* ===== BRILHO NEON NO SALDO DE CRÉDITOS ===== */
-.editor > div:has(button[title="Atualizar saldo de créditos"]) div:nth-child(2) {
-  text-shadow:
-    0 0 8px rgba(216, 180, 254, 0.35),
-    0 0 18px rgba(168, 85, 247, 0.28) !important;
-}
-
-
 /* ===== HERO SEM APARÊNCIA DE CARD — AJUSTE FINAL ===== */
 main > .hero {
   background: transparent !important;
@@ -456,3 +348,23 @@ main > .hero p {
 
 /* REMOVER CAIXA DO HEADER DO LOGO */
 .app > header.topo, .app > header.topo::before, .app > header.topo::after { background: transparent !important; background-image: none !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important; padding: 0 !important; margin: 0 auto !important; }
+
+
+/* ===== PAINEL INTERNO SEM MOLDURA ===== */
+.editor > div:has(button[title="Atualizar saldo de créditos"]) > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* ===== FUNDO DA GRADE DOS CARDS TRANSPARENTE ===== */
+.home-cards-3d {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* ===== REMOÇÃO DEFINITIVA DA MOLDURA INTERNA ===== */
+.editor > div:has(button[title*="Atualizar saldo de"]) > div {
+  border: 0 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}

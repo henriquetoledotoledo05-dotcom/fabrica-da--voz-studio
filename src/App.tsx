@@ -1,4 +1,4 @@
-import logoFabrica from './assets/logo-fabrica.png'
+import logoFabrica from './assets/logo-fabrica-novo.png'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import './App.css'
 import './ThemePremium.css'
@@ -4302,8 +4302,8 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
       <button type="button" onClick={() => { setMostrarEditor(true); window.setTimeout(() => document.querySelector('.galeria-vozes')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100); }} style={{
         width: '100%', minWidth: 0, height: '100px', minHeight: '100px', maxHeight: '100px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
+        border: '1px solid #3B2B4D',
+        background: '#251532',
         color: '#fff', cursor: 'pointer',
         display: 'flex', flexDirection: 'row', alignItems: 'center',
         justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
@@ -4311,12 +4311,12 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
         <span style={{
           width: '46px', height: '46px', flex: '0 0 46px',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#291536',
+          borderRadius: '13px', background: '#19243A',
           color: '#f5c542', fontSize: '24px'
         }}>&#127908;</span>
         <span style={{flex: 1, minWidth: 0, display: 'block'}}>
           <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.2}}>Criar Vinhetas e Spots</span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#d4c5df', lineHeight: 1.4}}>Vinhetas, spots e clonagem de voz em um só lugar.</span>
+          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#F5C542', lineHeight: 1.4}}>Vinhetas, spots e clonagem de voz em um só lugar.</span>
         </span>
 
       </button>
@@ -4324,8 +4324,8 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
       <button type="button" onClick={() => { setMostrarVinhetasRadioPacote(true); }} style={{
         width: '100%', minWidth: 0, height: '100px', minHeight: '100px', maxHeight: '100px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
+        border: '1px solid #3B2B4D',
+        background: '#251532',
         color: '#fff', cursor: 'pointer',
         display: 'flex', flexDirection: 'row', alignItems: 'center',
         justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
@@ -4333,20 +4333,20 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
         <span style={{
           width: '46px', height: '46px', flex: '0 0 46px',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#39204f',
-          color: '#d8b4fe', fontSize: '24px'
+          borderRadius: '13px', background: '#19243A',
+          color: '#F5C542', fontSize: '24px'
         }}>&#128251;</span>
         <span style={{flex: 1, minWidth: 0, display: 'block'}}>
           <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.15}}>Pacotes para Rádio</span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#e9d5ff', lineHeight: 1.3}}>Vinhetas personalizadas com o nome da sua rádio.</span>
+          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#F5C542', lineHeight: 1.3}}>Vinhetas personalizadas com o nome da sua rádio.</span>
         </span>
       </button>
 
       <button type="button" onClick={() => { setMostrarFabricaStudio(true); }} style={{
         width: '100%', minWidth: 0, height: '100px', minHeight: '100px', maxHeight: '100px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
+        border: '1px solid #3B2B4D',
+        background: '#251532',
         color: '#fff', cursor: 'pointer',
         display: 'flex', flexDirection: 'row', alignItems: 'center',
         justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
@@ -4354,12 +4354,12 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
         <span style={{
           width: '46px', height: '46px', flex: '0 0 46px',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#291536',
+          borderRadius: '13px', background: '#19243A',
           color: '#f5c542', fontSize: '24px'
         }}>&#127899;</span>
         <span style={{flex: 1, minWidth: 0, display: 'block'}}>
           <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.2}}>F&#225;brica Studio</span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#d4c5df', lineHeight: 1.4}}>Mixagem, trilhas e efeitos.</span>
+          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#F5C542', lineHeight: 1.4}}>Mixagem, trilhas e efeitos.</span>
         </span>
 
       </button>
@@ -4367,8 +4367,8 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
       <button type="button" onClick={() => { setMostrarCompraCreditos(true); }} style={{
         width: '100%', minWidth: 0, height: '100px', minHeight: '100px', maxHeight: '100px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
+        border: '1px solid #3B2B4D',
+        background: '#251532',
         color: '#fff', cursor: 'pointer',
         display: 'flex', flexDirection: 'row', alignItems: 'center',
         justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
@@ -4376,12 +4376,12 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
         <span style={{
           width: '46px', height: '46px', flex: '0 0 46px',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#291536',
+          borderRadius: '13px', background: '#19243A',
           color: '#f5c542', fontSize: '24px'
         }}>&#128722;</span>
         <span style={{flex: 1, minWidth: 0, display: 'block'}}>
           <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.2}}>Comprar cr&#233;ditos</span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#d4c5df', lineHeight: 1.4}}>Adicione cr&#233;ditos &#224; sua conta.</span>
+          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#F5C542', lineHeight: 1.4}}>Adicione cr&#233;ditos &#224; sua conta.</span>
         </span>
 
       </button>
@@ -4389,8 +4389,8 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
       <button type="button" onClick={() => { setMostrarHistorico(true); void carregarHistorico(); }} style={{
         width: '100%', minWidth: 0, height: '100px', minHeight: '100px', maxHeight: '100px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
-        border: '1px solid #49316d',
-        background: 'linear-gradient(145deg, #241B35, #15121D)',
+        border: '1px solid #3B2B4D',
+        background: '#251532',
         color: '#fff', cursor: 'pointer',
         display: 'flex', flexDirection: 'row', alignItems: 'center',
         justifyContent: 'flex-start', gap: '14px', textAlign: 'left'
@@ -4398,12 +4398,12 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
         <span style={{
           width: '46px', height: '46px', flex: '0 0 46px',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          borderRadius: '13px', background: '#291536',
+          borderRadius: '13px', background: '#19243A',
           color: '#f5c542', fontSize: '24px'
         }}>&#128340;</span>
         <span style={{flex: 1, minWidth: 0, display: 'block'}}>
           <span style={{display: 'block', fontSize: '16px', fontWeight: 800, color: '#fff', lineHeight: 1.2}}>Hist&#243;rico</span>
-          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#d4c5df', lineHeight: 1.4}}>Seus &#225;udios recentes.</span>
+          <span style={{display: 'block', marginTop: '3px', fontSize: '12px', fontWeight: 400, color: '#F5C542', lineHeight: 1.4}}>Seus &#225;udios recentes.</span>
         </span>
 
       </button>
