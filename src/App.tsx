@@ -2,6 +2,7 @@ import logoFabrica from './assets/logo-fabrica-novo.png'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import './App.css'
 import './ThemePremium.css'
+import './Redesign.css'
 import { supabase } from './supabase'
 
 import noahLocutor from './assets/noah-locutor.png'
@@ -3913,6 +3914,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
 
         {mostrarCompraCreditos && (
           <div
+            className="modal-compra-creditos-overlay"
             style={{
               position: 'fixed',
               inset: 0,
@@ -3927,6 +3929,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
             }}
           >
             <div
+              className="modal-compra-creditos"
               style={{
                 width: '100%',
                 maxWidth: '850px',
@@ -6017,6 +6020,5 @@ export default App
 
 
 
-import './Redesign.css'
 
 

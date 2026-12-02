@@ -1105,8 +1105,6 @@ html, body {
     transform: translateY(-1px) scale(.98) !important;
   }
 }
-/* TESTE VISUAL HOVER */
-body .home-cards-3d button:hover { background: red !important; outline: 5px solid yellow !important; transform: scale(1.05) !important; }
 
 /* HOVER FINAL DOS CARDS PRINCIPAIS */
 body .home-cards-3d > button:hover {
@@ -1122,8 +1120,6 @@ body .home-cards-3d > button {
   transition: all .25s ease !important;
 }
 
-/* TESTE DE MOVIMENTO */
-body .home-cards-3d > button:hover { position: relative !important; top: -15px !important; }
 
 /* EFEITO FINAL DOS CARDS PRINCIPAIS */
 body .home-cards-3d > button:hover {
@@ -1155,5 +1151,424 @@ body .home-cards-3d > button:hover {
   .app > header.topo .logo img {
     max-width: 190px !important;
     max-height: 56px !important;
+  }
+}
+
+
+/* GALERIA - ACABAMENTO GRAFITE E ROXO */
+.galeria-vozes-categoria h3 {
+  color: #f5c451 !important;
+}
+
+.cartao-voz {
+  background: #15151f !important;
+  color: #f4f2fa !important;
+  border: 1px solid rgba(168, 85, 247, 0.28) !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22) !important;
+}
+
+.cartao-voz:hover {
+  border-color: #a855f7 !important;
+  box-shadow: 0 7px 20px rgba(168, 85, 247, 0.16) !important;
+}
+
+.cartao-voz.selecionada {
+  background: #21182e !important;
+  border: 2px solid #a855f7 !important;
+}
+
+.cartao-voz-info strong {
+  color: #f5f2ff !important;
+}
+
+.cartao-voz-info small {
+  color: #f5c451 !important;
+}
+
+.cartao-voz-play {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+  border: 1px solid #a855f7 !important;
+  color: #ffffff !important;
+}
+
+
+/* EDITOR PREMIUM - GRAFITE ROXO E DOURADO */
+.editor-area .editor {
+  background: linear-gradient(145deg, #17121f, #100d17) !important;
+  color: #f5f2ff !important;
+  border: 1px solid rgba(168,85,247,.28) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.28) !important;
+}
+
+.editor-area .editor label {
+  color: #f5c451 !important;
+  font-weight: 700 !important;
+}
+
+.editor-area .estilos,
+.editor-area .painel-trilhas,
+.editor-area .editor-tempo,
+.editor-area .resultado-pos-geracao,
+.editor-area .resultado-mixagem,
+.editor-area .trilha-item,
+.editor-area .trilha-item-principal {
+  background: #1b1425 !important;
+  color: #f5f2ff !important;
+  border: 1px solid rgba(168,85,247,.28) !important;
+  border-radius: 15px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+}
+
+.editor-area .campo-texto,
+.editor-area input:not([type="range"]):not([type="checkbox"]):not([type="file"]),
+.editor-area select {
+  background: #100d17 !important;
+  color: #fff !important;
+  border: 1px solid rgba(168,85,247,.55) !important;
+  border-radius: 11px !important;
+}
+
+.editor-area .campo-texto {
+  width: 100% !important;
+  min-height: 170px !important;
+  padding: 15px !important;
+  box-sizing: border-box !important;
+  line-height: 1.6 !important;
+}
+
+.editor-area .campo-texto::placeholder {
+  color: #91869f !important;
+}
+
+.editor-area .contador-caracteres {
+  color: #f5c451 !important;
+}
+
+.editor-area .botao-corrigir,
+.editor-area .botao-gerar,
+.editor-area .botao-download,
+.editor-area .botao-download-mixagem,
+.editor-area .botao-trilha {
+  border: 1px solid rgba(192,132,252,.65) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #8b5cf6, #5b21b6) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  transition: filter .2s ease, transform .2s ease !important;
+}
+
+.editor-area .botao-corrigir:hover,
+.editor-area .botao-gerar:hover,
+.editor-area .botao-download:hover,
+.editor-area .botao-download-mixagem:hover,
+.editor-area .botao-trilha:hover {
+  filter: brightness(1.15) !important;
+}
+
+.editor-area .botao-gerar {
+  min-height: 54px !important;
+  font-size: 17px !important;
+}
+
+.editor-area .acoes-geracao {
+  gap: 12px !important;
+}
+
+.editor-area .player-audio,
+.editor-area audio {
+  width: 100% !important;
+  accent-color: #a855f7 !important;
+}
+
+.editor-area .editor-tempo h3,
+.editor-area .painel-trilhas h3,
+.editor-area .titulo-previa {
+  color: #f5c451 !important;
+}
+
+.editor-area .tempo-campo,
+.editor-area .resumo-tempo {
+  background: #21182e !important;
+  border: 1px solid rgba(168,85,247,.3) !important;
+  border-radius: 11px !important;
+  color: #f5f2ff !important;
+  padding: 12px !important;
+}
+
+.editor-area .tempo-controle input {
+  background: #100d17 !important;
+  color: #fff !important;
+  border: 1px solid #8b5cf6 !important;
+  border-radius: 8px !important;
+}
+
+.editor-area input[type="range"] {
+  accent-color: #a855f7 !important;
+}
+
+.editor-area .locutor-escolhido {
+  background: #1b1425 !important;
+  border-color: rgba(168,85,247,.4) !important;
+  color: #fff !important;
+}
+
+.editor-area .editor small {
+  color: #c8bdd7;
+}
+
+@media (max-width: 600px) {
+  .editor-area .editor {
+    padding: 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .editor-area .estilos,
+  .editor-area .painel-trilhas,
+  .editor-area .editor-tempo,
+  .editor-area .resultado-pos-geracao,
+  .editor-area .resultado-mixagem {
+    padding: 12px !important;
+  }
+
+  .editor-area .acoes-geracao {
+    flex-wrap: wrap !important;
+  }
+
+  .editor-area .acoes-geracao button {
+    max-width: 100% !important;
+  }
+}
+
+
+/* PACOTES PARA RADIO - VISUAL PREMIUM */
+div[style*="radial-gradient(ellipse at top, #31204b"] {
+  background: radial-gradient(ellipse at top, #211432 0%, #100b16 48%, #08080c 100%) !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] h1 {
+  color: #fff !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] h1 span {
+  color: #c084fc !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] > div > p {
+  color: #c8bdd7 !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] button {
+  transition: filter .2s ease, transform .2s ease !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] button:hover {
+  filter: brightness(1.12) !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] > div > div[style*="linear-gradient(145deg"] {
+  background: linear-gradient(145deg, #21172e, #15101e) !important;
+  border: 1px solid rgba(168,85,247,.35) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.25) !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] div[role="button"] {
+  background: linear-gradient(145deg, #21182e, #17111f) !important;
+  border: 1px solid rgba(168,85,247,.35) !important;
+  border-radius: 16px !important;
+  color: #fff !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] div[role="button"]:hover {
+  border-color: #a855f7 !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] label {
+  color: #f5c451 !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] input {
+  background: #100d17 !important;
+  color: #fff !important;
+  border: 1px solid rgba(168,85,247,.55) !important;
+  border-radius: 11px !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] audio {
+  width: 100% !important;
+  accent-color: #a855f7 !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] a {
+  color: #d8b4fe !important;
+}
+
+@media (max-width: 600px) {
+  div[style*="radial-gradient(ellipse at top, #31204b"] {
+    padding: 20px 12px 36px !important;
+  }
+
+  div[style*="radial-gradient(ellipse at top, #31204b"] > div > div[style*="linear-gradient(145deg"] {
+    padding: 16px !important;
+  }
+}
+
+/* AJUSTE DE CONTRASTE - TITULOS DOS PACOTES */
+div[style*="radial-gradient(ellipse at top, #31204b"] h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] h1 span {
+  color: #c084fc !important;
+  -webkit-text-fill-color: #c084fc !important;
+}
+
+div[style*="radial-gradient(ellipse at top, #31204b"] h2 {
+  color: #f5c451 !important;
+  -webkit-text-fill-color: #f5c451 !important;
+}
+
+/* CORRECAO FINAL - TITULOS PACOTES RADIO */
+div[style*="radial-gradient"] h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+div[style*="radial-gradient"] h1 span {
+  color: #c084fc !important;
+  -webkit-text-fill-color: #c084fc !important;
+}
+
+div[style*="radial-gradient"] h2 {
+  color: #f5c451 !important;
+  -webkit-text-fill-color: #f5c451 !important;
+}
+
+/* =========================================
+   COMPRAR CREDITOS - VISUAL PREMIUM
+   ========================================= */
+
+.modal-compra-creditos-overlay {
+  background: rgba(5, 4, 12, 0.88) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.modal-compra-creditos {
+  background: linear-gradient(145deg, #191323, #100d18) !important;
+  border: 1px solid rgba(168, 85, 247, 0.45) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.75),
+              0 0 35px rgba(124, 58, 237, 0.12) !important;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.modal-compra-creditos h2 {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+.modal-compra-creditos p {
+  color: #c4b5d8 !important;
+}
+
+.modal-compra-creditos > div:nth-of-type(2) > div {
+  background: linear-gradient(145deg, #211a2e, #171220) !important;
+  border: 1px solid rgba(168, 85, 247, 0.28) !important;
+  border-radius: 18px !important;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.modal-compra-creditos > div:nth-of-type(2) > div:hover {
+  transform: translateY(-4px);
+  border-color: rgba(192, 132, 252, 0.75) !important;
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.16);
+}
+
+.modal-compra-creditos > div:nth-of-type(2) > div[style*="linear-gradient"] {
+  background: linear-gradient(145deg, #35204f, #21152f) !important;
+  border: 1px solid #c084fc !important;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.16);
+}
+
+.modal-compra-creditos > div:nth-of-type(2) > div > button {
+  background: linear-gradient(135deg, #9333ea, #6d28d9) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(216, 180, 254, 0.35) !important;
+  border-radius: 11px !important;
+  font-weight: 800 !important;
+  transition: filter .2s ease, transform .2s ease;
+}
+
+.modal-compra-creditos > div:nth-of-type(2) > div > button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.modal-compra-creditos > div:last-child {
+  background: rgba(139, 92, 246, 0.07) !important;
+  border: 1px solid rgba(139, 92, 246, 0.18) !important;
+  color: #c4b5d8 !important;
+}
+
+@media (max-width: 600px) {
+  .modal-compra-creditos {
+    padding: 20px !important;
+    border-radius: 18px !important;
+  }
+}
+
+/* ===== LOGO: PEQUENO ESPACAMENTO SUPERIOR ===== */
+body .app > header.topo {
+  padding-top: 6px !important;
+}
+
+/* ===== HOVER PREMIUM - BOTOES E LOCUTORES ===== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Botoes da plataforma */
+  .app button {
+    transition: transform .22s ease,
+                filter .22s ease,
+                box-shadow .22s ease,
+                border-color .22s ease !important;
+  }
+
+  .app button:hover {
+    filter: brightness(1.15) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(168, 85, 247, .22);
+  }
+
+  /* Cartoes dos locutores */
+  .app .cartao-voz {
+    transition: transform .22s ease,
+                border-color .22s ease,
+                box-shadow .22s ease,
+                background .22s ease !important;
+  }
+
+  .app .cartao-voz:hover {
+    transform: translateY(-4px) !important;
+    border-color: #c084fc !important;
+    background: #21182e !important;
+    box-shadow: 0 9px 26px rgba(168, 85, 247, .30),
+                0 0 12px rgba(168, 85, 247, .15) !important;
+  }
+
+  /* Botao de reproduzir voz */
+  .app .cartao-voz-play:hover {
+    filter: brightness(1.25) !important;
+    box-shadow: 0 0 16px rgba(168, 85, 247, .45) !important;
+  }
+
+  /* Locutor selecionado continua destacado */
+  .app .cartao-voz.selecionada {
+    border-color: #a855f7 !important;
   }
 }
