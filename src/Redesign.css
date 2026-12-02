@@ -1141,3 +1141,19 @@ body .home-cards-3d > button:hover {
   font-size: 30px !important;
   filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.45));
 }
+
+/* ===== TAMANHO DEFINITIVO DO LOGO NO CELULAR ===== */
+.app > header.topo .logo img {
+  width: 100% !important;
+  max-width: 220px !important;
+  max-height: 64px !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 600px) {
+  .app > header.topo .logo img {
+    max-width: 190px !important;
+    max-height: 56px !important;
+  }
+}

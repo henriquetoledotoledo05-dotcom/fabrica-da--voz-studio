@@ -1500,7 +1500,7 @@ const regenerarVoz = async () => {
       }
 
       const audioBlob = await resposta.blob();
-        if (!audioBlob.size) { throw new Error('O servidor retornou um �udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
 
       const urlAudio = URL.createObjectURL(audioBlob);
       setAudioUrl(urlAudio);
@@ -1616,7 +1616,7 @@ const gerarVoz = async () => {
       const audioBlob = await resposta.blob()
 
       if (!audioBlob.size) {
-        if (!audioBlob.size) { throw new Error('O servidor retornou um �udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
       }
 
       const urlAudio =
@@ -1721,7 +1721,7 @@ const gerarVoz = async () => {
       const audioProcessado = await resposta.blob()
 
       if (!audioProcessado.size) {
-        if (!audioBlob.size) { throw new Error('O servidor retornou um �udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
       }
 
       const novaUrl = URL.createObjectURL(audioProcessado)
@@ -1804,7 +1804,7 @@ const gerarVoz = async () => {
       const audioBlob = await resposta.blob()
 
       if (!audioBlob.size) {
-        if (!audioBlob.size) { throw new Error('O servidor retornou um �udio vazio.'); }
+        if (!audioBlob.size) { throw new Error('O servidor retornou um áudio vazio.'); }
       }
 
       const novaUrl = URL.createObjectURL(audioBlob)
@@ -4996,8 +4996,8 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 marginBottom: '18px',
                 padding: '16px 18px',
                 borderRadius: '14px',
-                border: '1px solid rgba(250, 204, 21, 0.45)',
-background: 'rgba(245, 158, 11, 0.08)',
+                border: '1px solid rgba(239, 68, 68, 0.55)',
+background: 'rgba(127, 29, 29, 0.18)',
 color: '#f3f3f3',
 boxShadow: 'none',
 lineHeight: 1.45,
@@ -5274,6 +5274,21 @@ fontWeight: 400
                               }}
                             />
 
+                            <div className="controle-ponto-trilha">
+                              <button
+                                type="button"
+                                onClick={() => setTempoPreviaTrilha(Math.max(0, tempoPreviaTrilha - 1))}
+                              >{String.fromCharCode(8722)}</button>
+                              <span>
+                                {Math.floor(tempoPreviaTrilha / 60).toString().padStart(2, '0')}:{Math.floor(tempoPreviaTrilha % 60).toString().padStart(2, '0')}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setTempoPreviaTrilha(tempoPreviaTrilha + 1)}
+                              >+</button>
+                            </div>
+
+
                             <button
                               type="button"
                               className="botao-trilha"
@@ -5420,23 +5435,11 @@ fontWeight: 400
                               🎵 Trilha antes da voz
                             </label>
 
-                            <input
-                              type="number"
-                              min="0"
-                              max="60"
-                              value={segundosInicio}
-                              onChange={(e) =>
-                                setSegundosInicio(
-                                  Math.min(
-                                    60,
-                                    Math.max(
-                                      0,
-                                      Number(e.target.value)
-                                    )
-                                  )
-                                )
-                              }
-                            />
+                            <div className="tempo-controle">
+  <button type="button" className="tempo-btn" onClick={() => setSegundosInicio(Math.max(0, segundosInicio - 1))}>-</button>
+  <input type="number" min="0" max="60" value={segundosInicio} onChange={(e) => setSegundosInicio(Math.min(60, Math.max(0, Number(e.target.value))))} />
+  <button type="button" className="tempo-btn" onClick={() => setSegundosInicio(Math.min(60, segundosInicio + 1))}>+</button>
+</div>
 
                             <small>
                               segundos
@@ -5450,23 +5453,11 @@ fontWeight: 400
                               🎵 Trilha depois da voz
                             </label>
 
-                            <input
-                              type="number"
-                              min="0"
-                              max="60"
-                              value={segundosFinal}
-                              onChange={(e) =>
-                                setSegundosFinal(
-                                  Math.min(
-                                    60,
-                                    Math.max(
-                                      0,
-                                      Number(e.target.value)
-                                    )
-                                  )
-                                )
-                              }
-                            />
+                            <div className="tempo-controle">
+  <button type="button" className="tempo-btn" onClick={() => setSegundosFinal(Math.max(0, segundosFinal - 1))}>-</button>
+  <input type="number" min="0" max="60" value={segundosFinal} onChange={(e) => setSegundosFinal(Math.min(60, Math.max(0, Number(e.target.value))))} />
+  <button type="button" className="tempo-btn" onClick={() => setSegundosFinal(Math.min(60, segundosFinal + 1))}>+</button>
+</div>
 
                             <small>
                               segundos
@@ -5613,7 +5604,7 @@ fontWeight: 400
                             marginTop: '20px',
                             padding: '18px',
                             borderRadius: '14px',
-                            background: 'rgba(245, 158, 11, 0.08)',
+                            background: 'rgba(139, 92, 246, 0.10)',
                             border: '1px solid rgba(139, 92, 246, 0.35)'
                           }}
                         >
@@ -5873,8 +5864,8 @@ fontWeight: 400
                               margin: '0 0 12px',
                               padding: '13px 15px',
                               borderRadius: '12px',
-                              border: '1px solid rgba(234,179,8,0.45)',
-                              background: 'rgba(234,179,8,0.08)',
+                              border: '1px solid rgba(239,68,68,0.55)',
+                              background: 'rgba(127,29,29,0.18)',
                               color: '#facc15',
                               lineHeight: 1.45,
                               fontSize: '14px'
