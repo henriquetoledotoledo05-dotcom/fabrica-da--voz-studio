@@ -4868,7 +4868,7 @@ main button[style*="height: 88px"]:hover {
 
 @media (max-width: 500px) {
   .galeria-vozes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: 1fr !important;
     gap: 8px !important;
   }
 
