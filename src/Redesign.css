@@ -1572,3 +1572,30 @@ body .app > header.topo {
     border-color: #a855f7 !important;
   }
 }
+
+/* CORRECAO RESPONSIVA - CONTROLES DE SEGUNDOS */
+@media (max-width: 700px) {
+  .editor-area .tempo-controle {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+
+  .editor-area .tempo-controle input[type="number"] {
+    flex: 0 1 64px !important;
+    width: 64px !important;
+    min-width: 52px !important;
+    max-width: 64px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+
+  .editor-area .tempo-controle .tempo-btn {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+  }
+}
