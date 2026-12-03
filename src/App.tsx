@@ -1,4 +1,4 @@
-import logoFabrica from './assets/logo-fabrica-novo.png'
+﻿import logoFabrica from './assets/logo-fabrica-novo.png'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import './App.css'
 import './ThemePremium.css'
@@ -2052,20 +2052,16 @@ const gerarVoz = async () => {
       { nome: '20 - bombinsound-happy-cooking-version-3-food-music', arquivo: '/TRILHAS%20NOVAS/comercial%20novo/20-bombinsound-happy-cooking-version-3-food-music.mp3' },
     ],
     forro: [
-      { nome: '01 - Forró', arquivo: '/trilhas/forro/01- Forró.mp3' },
-      { nome: '02 - Forró', arquivo: '/trilhas/forro/02- Forró.mp3' },
-      { nome: '03 - Forró', arquivo: '/trilhas/forro/03- Forró.mp3' },
-      { nome: '04 - Forró', arquivo: '/trilhas/forro/04- Forró.mp3' },
-      { nome: '05 - Forró', arquivo: '/trilhas/forro/05- Forró.mp3' },
-      { nome: '06 - Forró', arquivo: '/trilhas/forro/06- Forró.mp3' },
-      { nome: '07 - Forró', arquivo: '/trilhas/forro/07- Forró.mp3' },
-      { nome: '08 - Forró', arquivo: '/trilhas/forro/08- Forró.mp3' },
-      { nome: '09 - Forró', arquivo: '/trilhas/forro/09- Forró.mp3' },
-      { nome: '10 - Forró', arquivo: '/trilhas/forro/10- Forró.mp3' },
-      { nome: '11 - Forró', arquivo: '/trilhas/forro/11- Forró.mp3' },
-      { nome: '12 - Forró', arquivo: '/trilhas/forro/12- Forró.mp3' },
-      { nome: '13 - Forró', arquivo: '/trilhas/forro/13- Forró.mp3' },
-      { nome: '14 - Forró', arquivo: '/trilhas/forro/14- Forró.mp3' },
+      { nome: '01-multimusicas-come-dance-forro', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/01-multimusicas-come-dance-forro.mp3' },
+      { nome: '02-forro-do-sol-nascente', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/02-forro-do-sol-nascente.mp3' },
+      { nome: '03-pe-de-serra', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/03-pe-de-serra.mp3' },
+      { nome: '04-balance-do-amor', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/04-balance-do-amor.mp3' },
+      { nome: '05-encanto-do-sertao', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/05-encanto-do-sertao.mp3' },
+      { nome: '06-noite-de-balao', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/06-noite-de-balao.mp3' },
+      { nome: '07-o-bilhete-um-convite', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/07-o-bilhete-um-convite.mp3' },
+      { nome: '08-tempo-de-sao-joao', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/08-tempo-de-sao-joao.mp3' },
+      { nome: '09-trilha-do-cangaceiro', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/09-trilha-do-cangaceiro.mp3' },
+      { nome: '10-xotinho', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/10-xotinho.mp3' },
     ],
     institucional: [
       { nome: '01 - Institucional', arquivo: '/trilhas/institucional/01-Trilha institucional.mp3' },
@@ -6014,6 +6010,7 @@ fontWeight: 400
 }
 
 export default App
+
 
 
 
