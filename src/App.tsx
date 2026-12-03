@@ -1,4 +1,4 @@
-﻿import logoFabrica from './assets/logo-fabrica-novo.png'
+import logoFabrica from './assets/logo-fabrica-novo.png'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import './App.css'
 import './ThemePremium.css'
@@ -2081,13 +2081,17 @@ const gerarVoz = async () => {
       { nome: '15-beautiful-uplifting', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/15-beautiful-uplifting.mp3' },
     ],
     impacto: [
-      { nome: '01 - Impacto', arquivo: '/trilhas/impacto/01- Impacto.mp3' },
-      { nome: '02 - Impacto', arquivo: '/trilhas/impacto/02- Impacto.mp3' },
-      { nome: '03 - Impacto', arquivo: '/trilhas/impacto/03- Impacto.mp3' },
-      { nome: '04 - Impacto', arquivo: '/trilhas/impacto/04- Impacto.mp3' },
-      { nome: '05 - Impacto', arquivo: '/trilhas/impacto/05- Impacto.mp3' },
-    ],
-    gospel: [
+      { nome: '01 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/01-impact.mp3' },
+      { nome: '02 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/02-amaksi-war-conflict-intro.mp3' },
+      { nome: '03 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/03-cinematic-trailer-main.mp3' },
+      { nome: '04 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/04-cinematic.mp3' },
+      { nome: '05 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/05-through-worlds.mp3' },
+      { nome: '06 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/06-titan-clash.mp3' },
+      { nome: '07 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/07-hit-impact-marker.mp3' },
+      { nome: '08 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/08-the_mountain-epic-impact.mp3' },
+      { nome: '09 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/09-the_mountain-war-impact.mp3' },
+      { nome: '10 - Impacto', arquivo: '/TRILHAS%20NOVAS/impacto%20nova/10-action-trailer.mp3' },
+    ],    gospel: [
       { nome: '01 - Gospel', arquivo: '/trilhas/gospel/01- Gospel.mp3' },
       { nome: '02 - Gospel', arquivo: '/trilhas/gospel/02- Gospel.mp3' },
       { nome: '03 - Gospel', arquivo: '/trilhas/gospel/03- Gospel.mp3' },
