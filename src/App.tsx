@@ -2064,12 +2064,21 @@ const gerarVoz = async () => {
       { nome: '10-xotinho', arquivo: '/TRILHAS%20NOVAS/forr%C3%B3%20novo/10-xotinho.mp3' },
     ],
     institucional: [
-      { nome: '01 - Institucional', arquivo: '/trilhas/institucional/01-Trilha institucional.mp3' },
-      { nome: '02 - Institucional', arquivo: '/trilhas/institucional/02-Trilha institucional.mp3' },
-      { nome: '03 - Institucional', arquivo: '/trilhas/institucional/03-Trilha institucional.mp3' },
-      { nome: '04 - Institucional', arquivo: '/trilhas/institucional/04-Trilha institucional.mp3' },
-      { nome: '05 - Institucional', arquivo: '/trilhas/institucional/05-Trilha institucional.mp3' },
-      { nome: '06 - Institucional', arquivo: '/trilhas/institucional/06-Trilha institucional.mp3' },
+      { nome: '01-music-epic-commercial', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/01-music-epic-commercial.mp3' },
+      { nome: '02-upbeat-corporate', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/02-upbeat-corporate.mp3' },
+      { nome: '03-atlasaudio-business', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/03-atlasaudio-business.mp3' },
+      { nome: '04-atlasaudio-commercial-corporate', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/04-atlasaudio-commercial-corporate.mp3' },
+      { nome: '05-atlasaudio-commercial-promo', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/05-atlasaudio-commercial-promo.mp3' },
+      { nome: '06-coffee-inspirational', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/06-coffee-inspirational.mp3' },
+      { nome: '07-coffee-motivational-day', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/07-coffee-motivational-day.mp3' },
+      { nome: '08-dope-winning-elevation', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/08-dope-winning-elevation.mp3' },
+      { nome: '09-give-up', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/09-give-up.mp3' },
+      { nome: '10-nastelbom-commercial', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/10-nastelbom-commercial.mp3' },
+      { nome: '11-commercial-music', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/11-commercial-music.mp3' },
+      { nome: '12-stockaudios-happy-day', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/12-stockaudios-happy-day.mp3' },
+      { nome: '13-inspiring-happy', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/13-inspiring-happy.mp3' },
+      { nome: '14-corporate-life', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/14-corporate-life.mp3' },
+      { nome: '15-beautiful-uplifting', arquivo: '/TRILHAS%20NOVAS/institucional%20nova/15-beautiful-uplifting.mp3' },
     ],
     impacto: [
       { nome: '01 - Impacto', arquivo: '/trilhas/impacto/01- Impacto.mp3' },
@@ -6010,6 +6019,7 @@ fontWeight: 400
 }
 
 export default App
+
 
 
 
