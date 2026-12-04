@@ -2163,9 +2163,16 @@ const gerarVoz = async () => {
       { nome: '13 - Eletrônica', arquivo: '/trilhas/eletronica/13- Eletrônica.mp3' },
     ],
     infantil: [
-      { nome: '01 - Infantil', arquivo: '/trilhas/infantil/01-Infantil.mp3' },
-      { nome: '02 - Infantil', arquivo: '/trilhas/infantil/02-Infantil.mp3' },
-      { nome: '03 - Infantil', arquivo: '/trilhas/infantil/03-Infantil.mp3' },
+      { nome: '01 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/01-Infantil.mp3' },
+      { nome: '02 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/02-Infantil.mp3' },
+      { nome: '03 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/03-Infantil.mp3' },
+      { nome: '04 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/04-Infantil.mp3' },
+      { nome: '05 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/05-Infantil.mp3' },
+      { nome: '06 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/06-Infantil.mp3' },
+      { nome: '07 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/07-Infantil.mp3' },
+      { nome: '08 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/08-Infantil.mp3' },
+      { nome: '09 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/09-Infantil.mp3' },
+      { nome: '10 - Infantil', arquivo: '/TRILHAS%20NOVAS/infantil%20nova/10-Infantil.mp3' },
     ],
   }
 
