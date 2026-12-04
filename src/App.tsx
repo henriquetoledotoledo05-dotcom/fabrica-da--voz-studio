@@ -2135,10 +2135,17 @@ const gerarVoz = async () => {
       { nome: '09 - Natal', arquivo: '/trilhas/natal/09-Natal.mp3' },
       { nome: '10 - Natal', arquivo: '/trilhas/natal/10-Natal.mp3' },
     ],
-    sertanejo: [
-      { nome: '01 - Sertanejo', arquivo: '/trilhas/sertanejo/01- Sertanejo.mp3' },
-      { nome: '02 - Sertanejo', arquivo: '/trilhas/sertanejo/02- Sertanejo.mp3' },
-      { nome: '03 - Sertanejo', arquivo: '/trilhas/sertanejo/03- Sertanejo.mp3' },
+    country: [
+      { nome: '01 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/01-country-music.mp3' },
+      { nome: '02 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/02-gogh-country.mp3' },
+      { nome: '03 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/03-country-music.mp3' },
+      { nome: '04 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/04-country.mp3' },
+      { nome: '05 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/05-monume-country.mp3' },
+      { nome: '06 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/06-upbeat-country.mp3' },
+      { nome: '07 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/07-western-texas.mp3' },
+      { nome: '08 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/08-mountain-american.mp3' },
+      { nome: '09 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/09-country-western.mp3' },
+      { nome: '10 - Country', arquivo: '/TRILHAS%20NOVAS/country%20nova/10-country-western-texas.mp3' },
     ],
     eletronica: [
       { nome: '01 - Eletrônica', arquivo: '/trilhas/eletronica/01- Eletrônica.mp3' },
@@ -2171,7 +2178,7 @@ const gerarVoz = async () => {
     { valor: 'jornalistica', nome: '📰 Jornalística' },
     { valor: 'gaucha', nome: '🤠 Gaúcha' },
     { valor: 'natal', nome: '🎄 Natal' },
-    { valor: 'sertanejo', nome: '🤠 Sertanejo' },
+    { valor: 'country', nome: '🤠 Country' },
     { valor: 'eletronica', nome: '🎧 Eletrônica' },
     { valor: 'infantil', nome: '🧸 Infantil' },
   ]
