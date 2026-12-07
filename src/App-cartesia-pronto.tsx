@@ -1,6 +1,8 @@
 ﻿import logoFabrica from './assets/logo-fabrica.png'
 import { useEffect, useState, type ChangeEvent } from 'react'
 import './App.css'
+import './ThemePremium.css'
+import './Redesign.css'
 import { supabase } from './supabase'
 
 import noahLocutor from './assets/noah-locutor.png'

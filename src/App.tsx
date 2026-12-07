@@ -279,6 +279,21 @@ function App() {
   const [audiosVinhetasRadioPacote, setAudiosVinhetasRadioPacote] = useState<Array<{ titulo: string; audioUrl: string }>>([])
   const [mostrarDJExpress, setMostrarDJExpress] = useState(false)
   const [mostrarFabricaStudio, setMostrarFabricaStudio] = useState(false)
+  const [mostrarCriarJingles, setMostrarCriarJingles] = useState(false)
+  const [jingleNome, setJingleNome] = useState('')
+  const [jingleDescricao, setJingleDescricao] = useState('')
+  const [jingleModoCriacao, setJingleModoCriacao] = useState('ia')
+  const [jingleTitulo, setJingleTitulo] = useState('')
+  const [jingleLetra, setJingleLetra] = useState('')
+  const [jingleLetraAprovada, setJingleLetraAprovada] = useState(false)
+  const [jingleCriandoLetra, setJingleCriandoLetra] = useState(false)
+  const [jingleEstilo, setJingleEstilo] = useState('sertanejo')
+  const [jingleDuracao, setJingleDuracao] = useState(30)
+  const [jingleVoz, setJingleVoz] = useState('feminina')
+  const [jingleEntrada, setJingleEntrada] = useState('cantando')
+  const [jingleGerando, setJingleGerando] = useState(false)
+  const [jingleAudioUrl, setJingleAudioUrl] = useState('')
+  const [jingleErro, setJingleErro] = useState('')
 const [studioVozArquivo, setStudioVozArquivo] = useState<File | null>(null)
 const [studioVozPreviewUrl, setStudioVozPreviewUrl] = useState('')
 const [studioTrilhaArquivo, setStudioTrilhaArquivo] = useState<File | null>(null)
@@ -1743,6 +1758,150 @@ const gerarVoz = async () => {
     }
   }
 
+  const criarLetraJingle = async () => {
+    if (!jingleNome.trim() || !jingleDescricao.trim()) {
+      setJingleErro("Informe o nome do estabelecimento e o que deseja divulgar.")
+      return
+    }
+
+    if (jingleCriandoLetra) return
+
+    setJingleCriandoLetra(true)
+    setJingleErro("")
+    setJingleLetraAprovada(false)
+
+    try {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
+
+      if (sessionError || !sessionData.session) {
+        throw new Error("Faça login novamente para criar sua letra.")
+      }
+
+      const resposta = await fetch("/api/gerar-letra-jingle", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`,
+        },
+        body: JSON.stringify({
+          nome: jingleNome.trim(),
+          descricao: jingleDescricao.trim(),
+          modo: jingleModoCriacao,
+          letra: jingleLetra.trim(),
+          titulo: jingleDescricao.trim(),
+          estilo: jingleEstilo,
+          duracao: jingleDuracao,
+        }),
+      })
+
+      const dados = await resposta.json()
+
+      if (!resposta.ok) {
+        throw new Error(dados.erro || "Não foi possível criar a letra.")
+      }
+
+      if (!dados.letra?.trim()) {
+        throw new Error("A IA não retornou uma letra.")
+      }
+
+      setJingleLetra(dados.letra.trim())
+    } catch (erro) {
+      console.error("Erro ao criar letra do jingle:", erro)
+      setJingleErro(
+        erro instanceof Error ? erro.message : "Não foi possível criar a letra."
+      )
+    } finally {
+      setJingleCriandoLetra(false)
+    }
+  }
+  const gerarJingleMusical = async () => {
+    if (!jingleNome.trim() || !jingleDescricao.trim()) {
+      setJingleErro("Informe o nome do estabelecimento e os detalhes da música.")
+      return
+    }
+
+    if (!jingleLetra.trim()) {
+      setJingleErro(jingleModoCriacao === "propria" ? "Digite sua letra antes de gerar a música." : "Crie e aprove a letra antes de gerar a música.")
+      return
+    }
+
+    if (jingleModoCriacao === "ia" && !jingleLetraAprovada) {
+      setJingleErro("Aprove a letra criada pela IA antes de gerar a música.")
+      return
+    }
+
+    if (jingleGerando) return
+
+    setJingleGerando(true)
+    setJingleErro('')
+
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession()
+
+      if (sessionError || !sessionData.session) {
+        throw new Error('Faça login novamente para gerar seu jingle.')
+      }
+
+      const resposta = await fetch('/api/gerar-jingle-musical', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${sessionData.session.access_token}`,
+        },
+        body: JSON.stringify({
+          nome: jingleNome.trim(),
+          descricao: jingleDescricao.trim(),
+          modo: jingleModoCriacao,
+          letra: jingleLetra.trim(),
+          letraAprovada: jingleLetraAprovada,
+          estilo: jingleEstilo,
+          duracao: jingleDuracao,
+          voz: jingleVoz,
+          entrada: jingleEntrada,
+        }),
+      })
+
+      if (!resposta.ok) {
+        let mensagem = 'Não foi possível gerar seu jingle.'
+
+        try {
+          const dadosErro = await resposta.json()
+          mensagem = dadosErro.erro || mensagem
+        } catch {
+          // Mantém a mensagem padrão.
+        }
+
+        await carregarCreditos()
+        throw new Error(mensagem)
+      }
+
+      const audioBlob = await resposta.blob()
+
+      if (!audioBlob.size) {
+        throw new Error('O servidor retornou um áudio vazio.')
+      }
+
+      const novaUrl = URL.createObjectURL(audioBlob)
+
+      setJingleAudioUrl((urlAnterior) => {
+        if (urlAnterior) URL.revokeObjectURL(urlAnterior)
+        return novaUrl
+      })
+
+      await carregarCreditos()
+    } catch (erro) {
+      console.error('Erro ao gerar jingle musical:', erro)
+      setJingleErro(
+        erro instanceof Error
+          ? erro.message
+          : 'Não foi possível gerar seu jingle.'
+      )
+      await carregarCreditos()
+    } finally {
+      setJingleGerando(false)
+    }
+  }
   const gerarJingleDJ = async () => {
     const nomeLimpo = nomeDJ.trim()
     const textoLimpo = textoDJ.trim()
@@ -3923,6 +4082,95 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
       </div>
     );
   }
+  if (mostrarCriarJingles) {
+    return (
+      <div style={{minHeight:'100vh',padding:'30px 20px 50px',boxSizing:'border-box',background:'radial-gradient(ellipse at top, #30204b 0%, #100b16 55%, #08080c 100%)',color:'#fff'}}>
+        <div style={{maxWidth:'760px',margin:'0 auto'}}>
+          <button type="button" onClick={() => setMostrarCriarJingles(false)} style={{padding:'11px 17px',borderRadius:'12px',border:'1px solid #59416e',background:'#251532',color:'#fff',cursor:'pointer',marginBottom:'25px'}}>← Voltar</button>
+          <h1 style={{fontSize:'30px',margin:'0 0 8px',color:'#f5c542'}}>CRIAR JINGLES</h1>
+          <p style={{color:'#c4b5d0',marginBottom:'28px'}}>Transforme sua ideia em uma música completa com inteligência artificial.</p>
+          <div style={{display:'grid',gap:'18px',padding:'22px',borderRadius:'18px',background:'#191220',border:'1px solid #49345b'}}>
+            <label style={{display:'grid',gap:'8px',fontWeight:700}}>Nome da empresa ou comércio
+              <input value={jingleNome} onChange={(e) => setJingleNome(e.target.value)} placeholder="Ex.: Mercado São João" style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff'}} />
+            </label>
+            <label style={{display:'grid',gap:'8px',fontWeight:700}}>
+              {jingleLetra ? 'Confira e edite a letra do seu jingle' : 'O que deseja divulgar?'}
+              <textarea
+                value={jingleLetra || jingleDescricao}
+                onChange={(e) => {
+                  setJingleDescricao(e.target.value)
+                  setJingleLetra(e.target.value)
+                  setJingleLetraAprovada(false)
+                }}
+                placeholder="Conte os produtos, serviços, endereço, ofertas e informações que deseja divulgar. A IA vai transformar tudo em uma letra de jingle!"
+                rows={7}
+                maxLength={4000}
+                style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff',resize:'vertical'}}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={criarLetraJingle}
+              disabled={jingleCriandoLetra}
+              style={{padding:'14px',borderRadius:'10px',border:0,background:'#59416e',color:'#fff',fontWeight:800,cursor:jingleCriandoLetra?'wait':'pointer',opacity:jingleCriandoLetra?0.7:1}}
+            >
+              {jingleCriandoLetra ? 'CRIANDO LETRA...' : 'CRIAR LETRA COM IA'}
+            </button>
+            {jingleLetra.trim() && (
+              <button
+                type="button"
+                onClick={() => setJingleLetraAprovada(true)}
+                style={{padding:'13px',borderRadius:'10px',border:jingleLetraAprovada?'2px solid #75d69c':'1px solid #59416e',background:jingleLetraAprovada?'#17452d':'#0d0912',color:'#fff',fontWeight:800,cursor:'pointer'}}
+              >
+                {jingleLetraAprovada ? '✓ LETRA APROVADA' : 'APROVAR ESTA LETRA'}
+              </button>
+            )}            <label style={{display:'grid',gap:'8px',fontWeight:700}}>Estilo musical
+              <select value={jingleEstilo} onChange={(e) => setJingleEstilo(e.target.value)} style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff'}}>
+                <option value="sertanejo">Sertanejo</option>
+                <option value="forro">Forró</option>
+                <option value="piseiro">Piseiro</option>
+                <option value="pagode">Pagode</option>
+                <option value="gospel">Gospel</option>
+                <option value="pop-rock">Pop / Rock</option>
+                <option value="eletronica">Eletrônica</option>
+              </select>
+            </label>
+            <div style={{display:'grid',gap:'10px',marginBottom:'18px'}}>
+              <div style={{fontWeight:700}}>Tipo de voz</div>
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
+                <button type="button" onClick={() => setJingleVoz('feminina')} style={{padding:'14px',borderRadius:'10px',border:jingleVoz==='feminina'?'2px solid #f5c542':'1px solid #59416e',background:jingleVoz==='feminina'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Feminina</button>
+                <button type="button" onClick={() => setJingleVoz('masculina')} style={{padding:'14px',borderRadius:'10px',border:jingleVoz==='masculina'?'2px solid #f5c542':'1px solid #59416e',background:jingleVoz==='masculina'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Masculina</button>
+              </div>
+              <div style={{fontWeight:700}}>Entrada do vocal</div>
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
+                <button type="button" onClick={() => setJingleEntrada('cantando')} style={{padding:'14px',borderRadius:'10px',border:jingleEntrada==='cantando'?'2px solid #f5c542':'1px solid #59416e',background:jingleEntrada==='cantando'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Começar cantando</button>
+                <button type="button" onClick={() => setJingleEntrada('introducao')} style={{padding:'14px',borderRadius:'10px',border:jingleEntrada==='introducao'?'2px solid #f5c542':'1px solid #59416e',background:jingleEntrada==='introducao'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Introdução curta</button>
+              </div>
+              <div style={{fontSize:'12px',color:'#b9aabd'}}>Na introdução curta, a voz deve entrar após poucos segundos.</div>
+            </div>
+            <div style={{fontWeight:700}}>Duração do jingle</div>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'10px'}}>
+              <button type="button" onClick={() => setJingleDuracao(15)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===15?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===15?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>15 segundos — 1 crédito</button>
+              <button type="button" onClick={() => setJingleDuracao(30)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===30?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===30?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>30 segundos — 2 créditos</button>
+              <button type="button" onClick={() => setJingleDuracao(60)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===60?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===60?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>1 minuto — 3 créditos</button>
+            </div>
+            <button type="button" onClick={gerarJingleMusical} disabled={jingleGerando} style={{padding:'17px',border:0,borderRadius:'12px',background:jingleGerando?'#59416e':'#f5c542',color:'#17101f',fontWeight:900,fontSize:'16px',opacity:jingleGerando?0.7:1,cursor:jingleGerando?'wait':'pointer'}}>
+              {jingleGerando ? 'CRIANDO SEU JINGLE...' : 'GERAR MEU JINGLE'}
+            </button>
+            {jingleErro && <p style={{color:'#ff8b8b',fontSize:'14px',margin:0}}>{jingleErro}</p>}
+            {jingleAudioUrl && (
+              <div style={{display:'grid',gap:'12px',padding:'15px',borderRadius:'12px',background:'#0d0912'}}>
+                <strong style={{color:'#f5c542'}}>Seu jingle está pronto!</strong>
+                <audio src={jingleAudioUrl} controls style={{width:'100%'}} />
+                <a href={jingleAudioUrl} download="meu-jingle.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>BAIXAR JINGLE MP3</a>
+              </div>
+            )}
+            <p style={{fontSize:'12px',color:'#c4b5d0',margin:0}}>Depois de gerar, você poderá ouvir e baixar seu jingle.</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
   // EDITOR
   // =====================================================
 
@@ -4355,6 +4603,13 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
 
       </button>
 
+      <button type="button" onClick={() => setMostrarCriarJingles(true)} style={{width:'100%',minWidth:0,height:'100px',padding:'12px 14px',boxSizing:'border-box',borderRadius:'17px',border:'1px solid #3B2B4D',background:'#251532',color:'#fff',cursor:'pointer',display:'flex',alignItems:'center',gap:'14px',textAlign:'left'}}>
+        <span style={{width:'46px',height:'46px',flex:'0 0 46px',display:'flex',alignItems:'center',justifyContent:'center',borderRadius:'13px',background:'#19243A',color:'#F5C542',fontSize:'24px'}}>&#127925;</span>
+        <span style={{flex:1,minWidth:0,display:'block'}}>
+          <span style={{display:'block',fontSize:'16px',fontWeight:800,color:'#fff'}}>Criar Jingles</span>
+          <span style={{display:'block',marginTop:'3px',fontSize:'12px',color:'#F5C542'}}>Crie músicas completas com inteligência artificial.</span>
+        </span>
+      </button>
       <button type="button" onClick={() => { setMostrarVinhetasRadioPacote(true); }} style={{
         width: '100%', minWidth: 0, height: '100px', minHeight: '100px', maxHeight: '100px', padding: '12px 14px',
         boxSizing: 'border-box', borderRadius: '17px',
@@ -6040,18 +6295,3 @@ fontWeight: 400
 }
 
 export default App
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
