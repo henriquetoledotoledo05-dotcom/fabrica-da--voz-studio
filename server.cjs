@@ -2533,56 +2533,57 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
     }
     const estilosMusicais = {
       "sertanejo": [
-        "high-energy Brazilian sertanejo universitario",
-        "modern upbeat Brazilian sertanejo radio hit",
-        "powerful driving sertanejo rhythm",
-        "bright rhythmic steel-string acoustic guitars",
-        "catchy electric guitar melodic hooks and fills",
-        "punchy live country-pop drums",
-        "strong warm bass groove",
-        "rich layered Brazilian vocal harmonies",
-        "expressive Brazilian Portuguese lead singing",
-        "big uplifting sing-along commercial chorus",
-        "polished energetic professional radio production"
+        "modern Brazilian sertanejo universitario hit",
+        "upbeat contemporary Brazilian country pop",
+        "bright rhythmic acoustic steel string guitar strumming",
+        "catchy electric guitar melodic riffs and fills",
+        "strong live pop country drum kit with energetic kick snare and cymbals",
+        "driving melodic bass guitar",
+        "modern polished radio production",
+        "expressive Brazilian Portuguese melodic lead vocals",
+        "rich male and female backing harmonies",
+        "big catchy emotional sing along chorus"
       ],
       "forro": [
-        "authentic high-energy traditional northeastern Brazilian forro",
-        "joyful Brazilian festa junina dance atmosphere",
-        "prominent lively accordion melodies and riffs",
-        "strong traditional zabumba percussion groove",
-        "bright rhythmic triangle percussion",
-        "driving authentic pé-de-serra forro rhythm",
-        "warm moving bass supporting the dance groove",
-        "lively call-and-response vocal harmonies",
-        "expressive joyful Brazilian Portuguese singing",
-        "memorable festive commercial chorus",
-        "full energetic professional Brazilian forro arrangement"
+        "very lively traditional northeastern Brazilian festa junina forro",
+        "authentic joyful Sao Joao festival atmosphere",
+        "prominent energetic accordion sanfona melodies throughout",
+        "strong swinging zabumba rhythm",
+        "bright fast triangle percussion",
+        "full live drum kit with energetic kick snare toms and cymbals",
+        "driving electric bass supporting the dance groove",
+        "traditional northeastern forro rhythm combined with a powerful modern live band",
+        "festive melodic Brazilian Portuguese singing",
+        "exciting group backing vocals and joyful chorus",
+        "high energy danceable Sao Joao band arrangement"
       ],
       "piseiro": [
-        "authentic northeastern Brazilian piseiro vaquejada music",
-        "traditional northeastern forro de vaquejada groove",
-        "prominent lively accordion sanfona melodies and rhythmic riffs",
-        "strong zabumba driving the traditional dance rhythm",
-        "bright triangle percussion keeping the northeastern groove",
-        "bouncy syncopated bass with authentic piseiro swing",
-        "regional keyboard accents imitating accordion, not funk synthesizers",
-        "organic Brazilian percussion and lively vaquejada rhythmic accents",
-        "energetic rural northeastern Brazilian festa de vaquejada atmosphere",
-        "catchy melodic sung chorus with authentic piseiro character",
-        "full regional band arrangement with accordion zabumba and triangle"
+        "modern Brazilian piseiro popular northeastern dance music",
+        "contemporary piseiro groove with authentic vaquejada swing",
+        "prominent rhythmic electronic keyboard and regional keyboard riffs",
+        "deep bouncy syncopated bass groove",
+        "tight punchy electronic kick and snare piseiro beat",
+        "distinctive repetitive piseiro percussion pattern",
+        "accordion used for melodic northeastern accents, not a traditional full forro arrangement",
+        "modern clean keyboard textures and rhythmic instrumental hooks",
+        "melodic expressive northeastern Brazilian Portuguese singing",
+        "catchy repeated sung chorus with strong rhythmic phrasing",
+        "modern energetic vaquejada party atmosphere",
+        "polished contemporary Brazilian piseiro production"
       ],
       "pagode": [
-        "upbeat authentic Brazilian pagode",
-        "lively swinging samba pagode groove",
-        "prominent rhythmic cavaquinho riffs",
-        "grooving tantan percussion",
-        "bright energetic pandeiro rhythm",
-        "authentic reco-reco percussion accents",
-        "warm melodic bass and lively samba swing",
-        "joyful group vocal responses and harmonies",
-        "expressive Brazilian Portuguese lead singing",
-        "catchy uplifting pagode chorus",
-        "full lively professional roda de samba atmosphere"
+        "modern upbeat Brazilian pagode hit",
+        "joyful contemporary pagode groove made for dancing and singing along",
+        "prominent bright rhythmic cavaquinho riffs",
+        "punchy tantan and surdo percussion",
+        "lively pandeiro and repique de mao patterns",
+        "tight modern pagode percussion ensemble",
+        "warm melodic electric bass groove",
+        "modern polished band arrangement",
+        "expressive joyful Brazilian Portuguese lead singing",
+        "energetic group backing vocals and call and response",
+        "catchy uplifting chorus with strong melody",
+        "festive contemporary Brazilian pagode production"
       ],
       "gospel": [
         "uplifting high-energy Brazilian contemporary gospel",
@@ -2598,29 +2599,32 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "emotional musical build with a triumphant uplifting finish"
       ],
       "pop-rock": [
-        "high-energy Brazilian pop rock",
-        "modern upbeat melodic rock arrangement",
-        "powerful distorted electric guitar riffs",
-        "bright catchy electric guitar hooks",
-        "driving live acoustic rock drums",
-        "strong punchy melodic bass",
-        "dynamic energetic rock rhythm",
-        "expressive Brazilian Portuguese lead vocals",
-        "layered backing vocal harmonies",
-        "explosive memorable sing-along chorus",
-        "polished powerful professional radio rock production"
+        "modern Brazilian mainstream pop music with a subtle pop rock touch",
+        "strong pop songwriting and catchy commercial melody",
+        "polished contemporary pop production",
+        "bright clean electric guitar accents and melodic hooks",
+        "light crunchy guitars used as accents, never heavy distorted riffs",
+        "tight energetic modern pop drum kit",
+        "smooth melodic bass supporting the pop groove",
+        "modern synthesizer textures used subtly behind the band",
+        "expressive melodic Brazilian Portuguese lead vocals",
+        "layered catchy backing vocal harmonies",
+        "big memorable radio friendly pop chorus",
+        "predominantly pop arrangement with a tasteful rock flavor"
       ],
       "funk": [
-        "authentic Brazilian funk carioca baile funk",
-        "strong traditional Brazilian tamborzao beat pattern",
-        "heavy punchy 808 sub bass and powerful funk kick",
-        "sharp syncopated snare claps and Brazilian funk percussion",
-        "distinctive baile funk rhythmic groove throughout",
-        "energetic rhythmic Brazilian Portuguese vocal delivery",
-        "catchy repetitive chant-style funk chorus",
-        "raw lively Brazilian baile party atmosphere",
-        "powerful bass-driven funk arrangement",
-        "authentic Brazilian funk production, not pop music"
+        "authentic modern Brazilian funk carioca DJ production",
+        "powerful Brazilian baile funk beat",
+        "distinctive tamborzao and contemporary funk percussion patterns",
+        "heavy punchy sub bass and deep 808 bass hits",
+        "strong electronic kick drum and sharp syncopated snare",
+        "creative DJ rhythmic cuts fills and beat variations",
+        "electronic percussion loops and energetic dance groove",
+        "short rhythmic Brazilian Portuguese vocal phrases",
+        "catchy repetitive chant style chorus",
+        "high energy Brazilian baile atmosphere",
+        "club ready modern Brazilian funk production",
+        "strong beat drops and DJ style transitions"
       ],
       "eletronica": [
         "high-energy Brazilian electronic dance pop",
@@ -2636,65 +2640,55 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "professional radio-ready electronic arrangement"
       ]
     };
+
     const estilosNegativos = {
       "sertanejo": [
-        "pagode", "samba", "cavaquinho", "pandeiro",
-        "forro", "zabumba", "piseiro", "electronic dance music"
+        "pagode percussion", "samba groove", "cavaquinho lead",
+        "traditional forro", "zabumba led arrangement", "piseiro beat",
+        "funk carioca", "baile funk", "heavy EDM"
       ],
       "forro": [
-        "pagode", "samba", "cavaquinho", "sertanejo",
-        "country pop", "rock", "electronic dance music"
+        "pagode groove", "samba pagode", "cavaquinho led arrangement",
+        "sertanejo universitario groove", "piseiro keyboard beat",
+        "funk carioca", "baile funk", "trap", "house music", "techno"
       ],
       "piseiro": [
-        "funk carioca",
-        "baile funk",
-        "tamborzao",
-        "funk 808 beat",
-        "trap beat",
-        "hip hop beat",
-        "spoken rap vocals",
-        "electronic club percussion",
-        "EDM",
-        "techno",
-        "trance",
-        "house music",
-        "generic electronic dance beat",
-        "heavy club synthesizers",
-        "industrial electronic percussion",
-        "pop dance music"
+        "traditional slow pe de serra forro arrangement",
+        "zabumba and triangle as the dominant entire arrangement",
+        "traditional acoustic forro band sound",
+        "funk carioca", "baile funk", "tamborzao",
+        "trap beat", "hip hop beat", "spoken rap",
+        "house music", "techno", "trance", "EDM",
+        "heavy rock", "pagode", "samba"
       ],
       "pagode": [
-        "sertanejo", "forro", "piseiro",
-        "country guitar", "heavy rock", "electronic dance music"
+        "sertanejo", "forro", "piseiro", "funk carioca",
+        "rock guitar riffs", "heavy rock", "EDM",
+        "electronic dance beat", "traditional acoustic samba only"
       ],
       "gospel": [
         "pagode", "samba", "forro", "piseiro",
         "secular party music", "heavy electronic dance music"
       ],
       "pop-rock": [
-        "pagode", "samba", "forro", "piseiro",
-        "traditional sertanejo", "traditional gospel worship"
+        "heavy metal", "hard rock", "punk rock",
+        "aggressive distorted guitar riffs",
+        "heavy rock drums", "pagode", "samba",
+        "forro", "piseiro", "funk carioca"
       ],
       "funk": [
-        "sertanejo",
-        "forro",
-        "piseiro",
-        "pagode",
-        "traditional samba",
-        "acoustic country music",
-        "rock guitar riffs",
-        "EDM",
-        "house music",
-        "dance pop",
-        "synth pop",
-        "generic pop arrangement",
-        "melodic pop keyboard hooks"
+        "sertanejo", "forro", "piseiro", "pagode",
+        "acoustic country music", "traditional samba",
+        "rock band arrangement", "heavy metal",
+        "house music", "trance", "generic EDM",
+        "soft acoustic pop", "cavaquinho led arrangement"
       ],
       "eletronica": [
         "pagode", "samba", "forro", "piseiro tradicional",
         "acoustic sertanejo", "traditional country music"
       ]
     };
+
 
     if (!estilosMusicais[estilo]) {
       return res.status(400).json({
@@ -2747,34 +2741,47 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
     creditosConsumidos = custo;
 
     const estilosVocais = {
+      "sertanejo": [
+        "expressive modern Brazilian sertanejo universitario singing",
+        "strong melodic lead vocal with emotional interpretation",
+        "confident rhythmic phrasing and catchy chorus",
+        "rich harmonized backing vocals"
+      ],
       "forro": [
-        "fast lively joyful northeastern Brazilian forro singing",
-        "energetic expressive regional vocal delivery",
-        "rapid rhythmic phrasing following accordion and zabumba",
-        "festive powerful sing-along chorus"
+        "joyful energetic northeastern Brazilian Sao Joao forro singing",
+        "lively expressive regional vocal delivery",
+        "strong melodic phrases dancing with accordion and full drum band",
+        "festive powerful sing along chorus"
       ],
       "piseiro": [
-        "authentic northeastern Brazilian piseiro vaquejada singing",
-        "melodic regional male or female lead singing, not rap",
-        "expressive northeastern Brazilian vocal accent",
-        "lively sung phrases following the sanfona and zabumba groove",
-        "catchy melodic vaquejada chorus with natural rhythmic swing",
-        "joyful energetic singing typical of northeastern Brazilian festas"
+        "modern northeastern Brazilian piseiro melodic singing",
+        "expressive regional vocal character with contemporary popular delivery",
+        "rhythmic melodic phrasing locked to the modern piseiro beat",
+        "catchy repeated sung chorus with vaquejada energy",
+        "confident natural singing, not rap and not traditional slow forro"
       ],
       "pagode": [
-        "joyful relaxed modern Brazilian pagode singing",
-        "natural rhythmic vocal swing following the pagode groove",
+        "joyful animated modern Brazilian pagode singing",
+        "warm expressive melodic lead vocal",
+        "swinging rhythmic phrasing following the pagode groove",
         "lively group call and response vocals",
-        "animated roda de pagode chorus"
+        "energetic catchy contemporary pagode chorus"
+      ],
+      "pop-rock": [
+        "clear melodic contemporary Brazilian pop singing",
+        "polished expressive radio friendly lead vocal",
+        "catchy pop phrasing with a subtle rock attitude",
+        "memorable melodic chorus, never aggressive rock singing"
       ],
       "funk": [
-        "authentic rhythmic Brazilian baile funk vocal delivery",
-        "confident punchy rhythmic spoken-sung phrasing",
-        "short repetitive chant-style vocal lines",
-        "strong syncopated vocal accents locked to tamborzao beat",
-        "raw energetic baile funk chorus, not melodic pop singing"
+        "authentic energetic Brazilian funk DJ style vocal delivery",
+        "confident rhythmic spoken sung phrasing",
+        "short catchy repetitive chant style vocal lines",
+        "strong syncopated accents locked tightly to the funk beat",
+        "energetic Brazilian baile funk chorus"
       ]
     };
+
 
     const estilosComVoz = [
       ...estilosMusicais[estilo],
