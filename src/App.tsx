@@ -290,7 +290,7 @@ function App() {
   const [jingleEstilo, setJingleEstilo] = useState('sertanejo')
   const [jingleDuracao, setJingleDuracao] = useState(30)
   const [jingleVoz, setJingleVoz] = useState('feminina')
-  const [jingleEntrada, setJingleEntrada] = useState('cantando')
+  const [jingleEntrada, setJingleEntrada] = useState('introducao')
   const [jingleGerando, setJingleGerando] = useState(false)
   const [jingleAudioUrl, setJingleAudioUrl] = useState('')
   const [jingleErro, setJingleErro] = useState('')
@@ -4141,12 +4141,6 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 <button type="button" onClick={() => setJingleVoz('feminina')} style={{padding:'14px',borderRadius:'10px',border:jingleVoz==='feminina'?'2px solid #f5c542':'1px solid #59416e',background:jingleVoz==='feminina'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Feminina</button>
                 <button type="button" onClick={() => setJingleVoz('masculina')} style={{padding:'14px',borderRadius:'10px',border:jingleVoz==='masculina'?'2px solid #f5c542':'1px solid #59416e',background:jingleVoz==='masculina'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Masculina</button>
               </div>
-              <div style={{fontWeight:700}}>Entrada do vocal</div>
-              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'}}>
-                <button type="button" onClick={() => setJingleEntrada('cantando')} style={{padding:'14px',borderRadius:'10px',border:jingleEntrada==='cantando'?'2px solid #f5c542':'1px solid #59416e',background:jingleEntrada==='cantando'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Começar cantando</button>
-                <button type="button" onClick={() => setJingleEntrada('introducao')} style={{padding:'14px',borderRadius:'10px',border:jingleEntrada==='introducao'?'2px solid #f5c542':'1px solid #59416e',background:jingleEntrada==='introducao'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Introdução curta</button>
-              </div>
-              <div style={{fontSize:'12px',color:'#b9aabd'}}>Na introdução curta, a voz deve entrar após poucos segundos.</div>
             </div>
             <div style={{fontWeight:700}}>Duração do jingle</div>
             <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'10px'}}>
