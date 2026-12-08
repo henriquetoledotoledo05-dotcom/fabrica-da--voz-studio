@@ -2668,8 +2668,16 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
 
     const estilosComVoz = [
       ...estilosMusicais[estilo],
-      voz === "feminina" ? "female vocals" : "male vocals",
-      "Brazilian Portuguese sung lead vocals"
+      voz === "feminina" ? "clear natural female lead singing" : "clear natural male lead singing",
+      "Brazilian Portuguese melodic singing throughout the entire lyrics",
+      "fully sung vocals with clear recognizable melody",
+      "crystal clear Brazilian Portuguese diction",
+      "precise consonants and clearly articulated vowels",
+      "natural syllable timing and intelligible words",
+      "smooth controlled vocal delivery",
+      "consistent pitch and musical phrasing",
+      "catchy fully sung commercial chorus",
+      "no spoken or narrated sections"
     ];
 
     const introMs = 3000;
@@ -2707,7 +2715,7 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
             context_adherence: "high"
           },
           {
-            text: letra,
+            text: "[Chorus]\n" + letra,
             duration_ms: (duracao * 1000) - introMs,
             positive_styles: estilosComVoz,
             negative_styles: [...estilosNegativos[estilo], "spoken narration", "instrumental only"],
@@ -2716,7 +2724,7 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         ]
       : [
           {
-            text: letra,
+            text: "[Chorus]\n" + letra,
             duration_ms: duracao * 1000,
             positive_styles: estilosComVoz,
             negative_styles: [...estilosNegativos[estilo], "spoken narration", "instrumental only"],
