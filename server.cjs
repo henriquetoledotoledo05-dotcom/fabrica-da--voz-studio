@@ -2545,27 +2545,28 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "big catchy emotional sing along chorus"
       ],
       "forro": [
-              "authentic Brazilian northeastern forro pé de serra",
-              "lively traditional baiao and xote dance rhythm",
-              "accordion sanfona clearly leading the melody throughout the song",
-              "rhythmic zabumba bass drum and snare pattern driving the forro groove",
-              "bright triangle playing continuous rhythmic subdivisions",
-              "warm live bass following the zabumba rhythm",
-              "organic regional Brazilian band arrangement",
-              "joyful festa junina atmosphere",
-              "Brazilian Portuguese singing with a natural forro melodic phrasing"
+              "fast energetic authentic northeastern Brazilian forro and baiao",
+              "up-tempo dance groove around 150 BPM, lively and driving",
+              "strong traditional zabumba rhythm with fast syncopated bass drum and snare accents",
+              "bright triangle playing rapid continuous rhythmic subdivisions",
+              "accordion sanfona clearly leading the melody with lively northeastern riffs",
+              "bouncy bass locked tightly to the zabumba",
+              "authentic live pe de serra forro band arrangement",
+              "festive northeastern Brazilian dance party atmosphere",
+              "fast baiao rhythm, not slow xote",
+              "Brazilian Portuguese singing with energetic forro phrasing"
       ],
       "piseiro": [
-              "authentic contemporary Brazilian northeastern piseiro pisadinha",
-              "strong recognizable modern piseiro groove with a bouncing syncopated 4/4 rhythm",
-              "bright repetitive electronic keyboard riffs leading the melody",
-              "short catchy keyboard phrases and rhythmic melodic hooks",
-              "deep punchy bass groove tightly locked to the kick",
-              "firm punchy kick and snare pattern with northeastern Brazilian swing",
-              "crisp rhythmic percussion accents",
-              "modern regional piseiro party and vaquejada atmosphere",
-              "keyboard-led piseiro arrangement, not accordion-led traditional forro",
-              "Brazilian Portuguese singing tightly following the piseiro groove"
+              "authentic Brazilian northeastern piseiro pisadinha, unmistakable regional groove",
+              "characteristic bouncing and syncopated piseiro rhythm, not generic pop",
+              "repetitive punchy piseiro keyboard riff with short catchy northeastern melodic phrases",
+              "distinctive pisadinha keyboard groove driving the entire arrangement",
+              "deep bouncing bass pattern locked to the piseiro kick rhythm",
+              "tight dry kick and snare groove with characteristic northeastern swing",
+              "subtle regional percussion accents supporting the pisadinha beat",
+              "modern Brazilian vaquejada and piseiro party atmosphere",
+              "keyboard-led regional piseiro arrangement, not dance-pop or EDM",
+              "Brazilian Portuguese vocals rhythmically locked to the piseiro groove"
       ],
       "pagode": [
               "authentic contemporary Brazilian pagode, unmistakable pagode groove",
@@ -2658,7 +2659,10 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
               "ska",
               "house music",
               "generic EDM",
-              "electronic dance pop"
+              "electronic dance pop",
+              "slow xote",
+              "slow romantic ballad",
+              "slow tempo"
       ],
       "piseiro": [
               "reggae",
@@ -2671,7 +2675,9 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
               "techno",
               "trance",
               "festival EDM drops",
+              "four on the floor dance pop",
               "generic electronic dance pop",
+              "mainstream synth pop",
               "gaucho music",
               "vanera",
               "chamame",
@@ -2792,18 +2798,18 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "rich harmonized backing vocals"
       ],
       "forro": [
-              "joyful expressive northeastern Brazilian forro singing",
-              "natural regional vocal interpretation with lively melodic phrasing",
-              "vocal lines following the xote and baiao dance pulse",
-              "syllables precisely aligned with the zabumba rhythm",
-              "festive melodic sing along chorus"
+              "energetic northeastern Brazilian forro singing",
+              "fast lively melodic phrasing following an upbeat baiao rhythm",
+              "vocal lines tightly following the fast zabumba groove",
+              "animated festive vocal delivery with clear rhythmic accents",
+              "catchy energetic forro chorus"
       ],
       "piseiro": [
-              "modern Brazilian northeastern piseiro melodic singing",
-              "rhythmic expressive regional vocal delivery",
-              "short catchy melodic phrases locked tightly to the piseiro groove",
-              "precise syllable timing following the keyboard and kick rhythm",
-              "repetitive memorable piseiro chorus with vaquejada energy"
+              "authentic contemporary Brazilian northeastern piseiro singing",
+              "rhythmic melodic vocal delivery with characteristic pisadinha swing",
+              "short catchy vocal phrases locked tightly to the piseiro keyboard groove",
+              "precise syllable timing following the bouncing bass and kick",
+              "memorable repetitive piseiro chorus with vaquejada energy"
       ],
       "pagode": [
               "joyful expressive contemporary Brazilian pagode singing",
