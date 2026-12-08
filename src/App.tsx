@@ -293,6 +293,7 @@ function App() {
   const [jingleEntrada, setJingleEntrada] = useState('introducao')
   const [jingleGerando, setJingleGerando] = useState(false)
   const [jingleAudioUrl, setJingleAudioUrl] = useState('')
+  const [jingleAudioCurtoUrl, setJingleAudioCurtoUrl] = useState('')
   const [jingleErro, setJingleErro] = useState('')
 const [studioVozArquivo, setStudioVozArquivo] = useState<File | null>(null)
 const [studioVozPreviewUrl, setStudioVozPreviewUrl] = useState('')
@@ -1843,11 +1844,13 @@ const gerarVoz = async () => {
         throw new Error('Faça login novamente para gerar seu jingle.')
       }
 
+      const token = sessionData.session.access_token
+
       const resposta = await fetch('/api/gerar-jingle-musical', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${sessionData.session.access_token}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           nome: jingleNome.trim(),
@@ -1856,7 +1859,6 @@ const gerarVoz = async () => {
           letra: jingleLetra.trim(),
           letraAprovada: jingleLetraAprovada,
           estilo: jingleEstilo,
-          duracao: jingleDuracao,
           voz: jingleVoz,
           entrada: jingleEntrada,
         }),
@@ -1872,21 +1874,48 @@ const gerarVoz = async () => {
           // Mantém a mensagem padrão.
         }
 
-        await carregarCreditos()
         throw new Error(mensagem)
       }
 
-      const audioBlob = await resposta.blob()
+      const dados = await resposta.json()
 
-      if (!audioBlob.size) {
-        throw new Error('O servidor retornou um áudio vazio.')
+      if (!dados.audioCompletoToken || !dados.audioCurtoToken) {
+        throw new Error('O servidor não retornou as duas versões do jingle.')
       }
 
-      const novaUrl = URL.createObjectURL(audioBlob)
+      const [respostaCompleta, respostaCurta] = await Promise.all([
+        fetch(`/api/jingle-musical-audio/${encodeURIComponent(dados.audioCompletoToken)}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        fetch(`/api/jingle-musical-audio/${encodeURIComponent(dados.audioCurtoToken)}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+      ])
+
+      if (!respostaCompleta.ok || !respostaCurta.ok) {
+        throw new Error('Não foi possível baixar as duas versões do jingle.')
+      }
+
+      const [audioCompleto, audioCurto] = await Promise.all([
+        respostaCompleta.blob(),
+        respostaCurta.blob(),
+      ])
+
+      if (!audioCompleto.size || !audioCurto.size) {
+        throw new Error('O servidor retornou um dos áudios vazio.')
+      }
+
+      const novaUrlCompleta = URL.createObjectURL(audioCompleto)
+      const novaUrlCurta = URL.createObjectURL(audioCurto)
 
       setJingleAudioUrl((urlAnterior) => {
         if (urlAnterior) URL.revokeObjectURL(urlAnterior)
-        return novaUrl
+        return novaUrlCompleta
+      })
+
+      setJingleAudioCurtoUrl((urlAnterior) => {
+        if (urlAnterior) URL.revokeObjectURL(urlAnterior)
+        return novaUrlCurta
       })
 
       await carregarCreditos()
@@ -4142,23 +4171,34 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 <button type="button" onClick={() => setJingleVoz('masculina')} style={{padding:'14px',borderRadius:'10px',border:jingleVoz==='masculina'?'2px solid #f5c542':'1px solid #59416e',background:jingleVoz==='masculina'?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>Masculina</button>
               </div>
             </div>
-            <div style={{fontWeight:700}}>Duração do jingle</div>
-            <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'10px'}}>
-              <button type="button" onClick={() => setJingleDuracao(30)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===30?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===30?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>30 segundos — 2 créditos</button>
-              <button type="button" onClick={() => setJingleDuracao(60)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===60?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===60?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>1 minuto — 3 créditos</button>
-            </div>
-            <button type="button" onClick={gerarJingleMusical} disabled={jingleGerando} style={{padding:'17px',border:0,borderRadius:'12px',background:jingleGerando?'#59416e':'#f5c542',color:'#17101f',fontWeight:900,fontSize:'16px',opacity:jingleGerando?0.7:1,cursor:jingleGerando?'wait':'pointer'}}>
+            <div style={{display:'grid',gap:'6px',padding:'15px',borderRadius:'12px',border:'1px solid #f5c542',background:'#251532',marginBottom:'16px'}}>
+              <strong style={{color:'#f5c542',fontSize:'16px'}}>Música completa + versão curta</strong>
+              <span style={{color:'#fff',fontSize:'14px'}}>Receba as duas versões do seu jingle por apenas 2 créditos.</span>
+            </div>            <button type="button" onClick={gerarJingleMusical} disabled={jingleGerando} style={{padding:'17px',border:0,borderRadius:'12px',background:jingleGerando?'#59416e':'#f5c542',color:'#17101f',fontWeight:900,fontSize:'16px',opacity:jingleGerando?0.7:1,cursor:jingleGerando?'wait':'pointer'}}>
               {jingleGerando ? 'CRIANDO SEU JINGLE...' : 'GERAR MEU JINGLE'}
             </button>
             {jingleErro && <p style={{color:'#ff8b8b',fontSize:'14px',margin:0}}>{jingleErro}</p>}
-            {jingleAudioUrl && (
-              <div style={{display:'grid',gap:'12px',padding:'15px',borderRadius:'12px',background:'#0d0912'}}>
-                <strong style={{color:'#f5c542'}}>Seu jingle está pronto!</strong>
-                <audio src={jingleAudioUrl} controls style={{width:'100%'}} />
-                <a href={jingleAudioUrl} download="meu-jingle.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>BAIXAR JINGLE MP3</a>
+            {jingleAudioUrl && jingleAudioCurtoUrl && (
+              <div style={{display:'grid',gap:'16px',padding:'15px',borderRadius:'12px',background:'#0d0912'}}>
+                <strong style={{color:'#f5c542',fontSize:'17px'}}>Seus dois jingles estão prontos!</strong>
+
+                <div style={{display:'grid',gap:'10px'}}>
+                  <strong style={{color:'#fff'}}>Música completa</strong>
+                  <audio src={jingleAudioUrl} controls style={{width:'100%'}} />
+                  <a href={jingleAudioUrl} download="jingle-completo.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>
+                    BAIXAR MÚSICA COMPLETA
+                  </a>
+                </div>
+
+                <div style={{display:'grid',gap:'10px'}}>
+                  <strong style={{color:'#fff'}}>Versão curta</strong>
+                  <audio src={jingleAudioCurtoUrl} controls style={{width:'100%'}} />
+                  <a href={jingleAudioCurtoUrl} download="jingle-versao-curta.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>
+                    BAIXAR VERSÃO CURTA
+                  </a>
+                </div>
               </div>
-            )}
-            <p style={{fontSize:'12px',color:'#c4b5d0',margin:0}}>Depois de gerar, você poderá ouvir e baixar seu jingle.</p>
+            )}            <p style={{fontSize:'12px',color:'#c4b5d0',margin:0}}>Depois de gerar, você poderá ouvir e baixar seu jingle.</p>
           </div>
         </div>
       </div>

@@ -30,6 +30,31 @@ const openai = process.env.OPENAI_API_KEY
 
 const app = express();
 app.use(express.json());
+// Controle temporario dos audios dos jingles musicais.
+const arquivosJingleTemporarios = new Map();
+const limpezaJinglesTemporarios = setInterval(() => {
+  const agora = Date.now();
+
+  for (const [token, arquivo] of arquivosJingleTemporarios.entries()) {
+    if (arquivo.expiresAt > agora) continue;
+
+    arquivosJingleTemporarios.delete(token);
+
+    const pastaAindaEmUso = [...arquivosJingleTemporarios.values()]
+      .some(item => item.pastaTemp === arquivo.pastaTemp);
+
+    if (!pastaAindaEmUso) {
+      try {
+        fs.rmSync(arquivo.pastaTemp, { recursive: true, force: true });
+      } catch (erro) {
+        console.error("Falha ao limpar arquivos temporarios de jingle:", erro.message);
+      }
+    }
+  }
+}, 60 * 1000);
+
+limpezaJinglesTemporarios.unref();
+
 
 const uploadAudioClone = multer({
   storage: multer.memoryStorage(),
@@ -2493,15 +2518,43 @@ Regras:
 // 30 segundos = 2 creditos | 60 segundos = 3 creditos
 // =====================================================
 
+app.get("/api/jingle-musical-audio/:token", async (req, res) => {
+  try {
+    const usuario = await autenticarUsuario(req);
+    const token = String(req.params.token || "");
+
+    if (!/^[a-f0-9]{64}$/i.test(token)) {
+      return res.status(404).json({ erro: "Audio nao encontrado." });
+    }
+
+    const arquivo = arquivosJingleTemporarios.get(token);
+
+    if (!arquivo || arquivo.userId !== usuario.id || arquivo.expiresAt <= Date.now()) {
+      return res.status(404).json({ erro: "Audio nao encontrado ou expirado." });
+    }
+
+    if (!fs.existsSync(arquivo.filePath)) {
+      return res.status(404).json({ erro: "Arquivo de audio indisponivel." });
+    }
+
+    res.setHeader("Content-Type", "audio/mpeg");
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Content-Disposition", "inline");
+
+    return res.sendFile(path.resolve(arquivo.filePath));
+  } catch (erro) {
+    return res.status(401).json({ erro: "Acesso nao autorizado." });
+  }
+});
 app.post("/api/gerar-jingle-musical", async (req, res) => {
   let usuarioId = null;
   let creditosConsumidos = 0;
+  let pastaTempJingle = null;
 
   try {
     const nome = String(req.body?.nome || "").trim().slice(0, 80);
     const descricao = String(req.body?.descricao || "").trim().slice(0, 1500);
     const estilo = String(req.body?.estilo || "").trim();
-    const duracao = Number(req.body?.duracao);
     const voz = String(req.body?.voz || "feminina");
     const entrada = String(req.body?.entrada || "introducao");
     const modo = String(req.body?.modo || "").trim();
@@ -2514,11 +2567,6 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       });
     }
 
-    if (![30, 60].includes(duracao)) {
-      return res.status(400).json({
-        erro: "Escolha uma duraÃƒÆ’Ã‚Â§ÃƒÆ’Ã‚Â£o vÃƒÆ’Ã‚Â¡lida: 30 ou 60 segundos."
-      });
-    }
 
     if (!["ia", "propria"].includes(modo)) {
       return res.status(400).json({ erro: "Escolha como deseja criar a letra." });
@@ -2781,14 +2829,12 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       });
     }
 
-    if (!process.env.ELEVENLABS_API_KEY) {
+    if (!process.env.BLUEMETAL_API_KEY) {
       throw new Error("A integraÃƒÆ’Ã‚Â§ÃƒÆ’Ã‚Â£o de geraÃƒÆ’Ã‚Â§ÃƒÆ’Ã‚Â£o musical nÃƒÆ’Ã‚Â£o estÃƒÆ’Ã‚Â¡ configurada.");
     }
 
-    const custo = duracao === 30 ? 2 : 3;
+    const custo = 2;
 
-    await consumirCreditos(usuarioId, custo);
-    creditosConsumidos = custo;
 
     const estilosVocais = {
       "sertanejo": [
@@ -2851,74 +2897,195 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       "professional balanced lead vocal clearly integrated with the instruments",
       "Brazilian Portuguese lyrics with clear intelligible pronunciation"
     ];
-    const introMs = 3000;
+    const estilosPrompt = estilosMusicais[estilo].join(", ");
+    const estiloVocalPrompt = estilosComVoz.join(", ");
 
-    const chunksJingle = entrada === "introducao"
-      ? [
-          {
-            text: "[Intro]\n{short instrumental intro}",
-            duration_ms: introMs,
-            positive_styles: [
-              ...estilosMusicais[estilo].filter(item => !/vocal|sung/i.test(item)),
-              "short instrumental intro"
-            ],
-            negative_styles: [...estilosNegativos[estilo], "vocals", "singing"],
-            context_adherence: "high"
-          },
-          {
-            text: "[Chorus]\n" + letra,
-            duration_ms: (duracao * 1000) - introMs,
-            positive_styles: estilosComVoz,
-            negative_styles: [...estilosNegativos[estilo], "spoken narration", "instrumental only"],
-            context_adherence: "high"
-          }
-        ]
-      : [
-          {
-            text: "[Chorus]\n" + letra,
-            duration_ms: duracao * 1000,
-            positive_styles: estilosComVoz,
-            negative_styles: [...estilosNegativos[estilo], "spoken narration", "instrumental only"],
-            context_adherence: "high"
-          }
-        ];
+    const promptJingle = [
+      "Create a complete original commercial song in Brazilian Portuguese.",
+      "Business name: " + nome + ".",
+      "Business details: " + descricao + ".",
+      "Musical genre and arrangement: " + estilosPrompt + ".",
+      "Vocal direction: " + estiloVocalPrompt + ".",
+      "Opening: " + (entrada === "cantando" ? "start singing immediately" : "begin with a short instrumental introduction") + ".",
+      "Create a memorable catchy hook early in the song, featuring the business name naturally.",
+      "Use the exact lyrics below. Do not rewrite, omit, translate or invent lyrics:",
+      letra
+    ].join("\n");
+
+    if (promptJingle.length > 2000) {
+      throw new Error("A letra e os detalhes ultrapassam o limite de texto da plataforma musical. Reduza o texto e tente novamente.");
+    }
+
+    if (promptJingle.length > 2000) {
+      throw new Error("A letra e os detalhes ultrapassam o limite de texto da plataforma musical. Reduza o texto e tente novamente.");
+    }
+
+    await consumirCreditos(usuarioId, custo);
+    creditosConsumidos = custo;
+    const chaveIdempotencia = crypto.randomUUID();
+
     const respostaMusica = await fetch(
-      "https://api.elevenlabs.io/v1/music",
+      "https://api.bluemetal.ai/v1/music/generations",
       {
         method: "POST",
         headers: {
-          "xi-api-key": process.env.ELEVENLABS_API_KEY,
-          "Content-Type": "application/json"
+          "Authorization": "Bearer " + process.env.BLUEMETAL_API_KEY,
+          "Content-Type": "application/json",
+          "Idempotency-Key": chaveIdempotencia
         },
         body: JSON.stringify({
-          model_id: "music_v2_5",
-          composition_plan: {
-            chunks: chunksJingle
-          }
+          prompt: promptJingle,
+          format: "mp3"
         })
       }
     );
 
     if (!respostaMusica.ok) {
       const erroAPI = await respostaMusica.text();
-      console.error("ERRO ELEVENLABS MUSIC:", erroAPI);
-      throw new Error("A plataforma musical nÃƒÆ’Ã‚Â£o conseguiu gerar o jingle. Tente novamente.");
+      console.error("ERRO BLUEMETAL:", respostaMusica.status, erroAPI.slice(0, 1000));
+      throw new Error("A plataforma musical não conseguiu iniciar a geração. Tente novamente.");
     }
 
-    const audio = Buffer.from(await respostaMusica.arrayBuffer());
+    const dadosGeracao = await respostaMusica.json();
+    const idGeracao = dadosGeracao.id;
 
-    if (!audio.length) {
-      throw new Error("A plataforma retornou um ÃƒÆ’Ã‚Â¡udio vazio.");
+    if (!idGeracao) {
+      throw new Error("A plataforma musical não retornou o identificador da geração.");
     }
 
-    res.set("Content-Type", "audio/mpeg");
-    res.set("Content-Length", audio.length.toString());
+    let resultadoGeracao = dadosGeracao;
+    let intervaloConsulta = 2000;
+    const inicioGeracao = Date.now();
+
+    while (resultadoGeracao.status !== "succeeded") {
+      if (resultadoGeracao.status === "failed" || resultadoGeracao.status === "canceled") {
+        throw new Error("A plataforma musical não conseguiu concluir a música.");
+      }
+
+      if (Date.now() - inicioGeracao > 5 * 60 * 1000) {
+        throw new Error("A geração demorou mais que o esperado. Tente novamente.");
+      }
+
+      await new Promise(resolve => setTimeout(resolve, intervaloConsulta));
+
+      const consulta = await fetch(
+        "https://api.bluemetal.ai/v1/music/generations/" + encodeURIComponent(idGeracao),
+        {
+          method: "GET",
+          headers: {
+            "Authorization": "Bearer " + process.env.BLUEMETAL_API_KEY
+          }
+        }
+      );
+
+      if (!consulta.ok) {
+        throw new Error("Não foi possível consultar o andamento da música.");
+      }
+
+      resultadoGeracao = await consulta.json();
+      intervaloConsulta = Math.min(intervaloConsulta + 1000, 5000);
+    }
+
+    const urlAudio = resultadoGeracao.audio?.url;
+
+    if (!urlAudio) {
+      throw new Error("A plataforma não disponibilizou o áudio gerado.");
+    }
+
+    const downloadAudio = await fetch(urlAudio);
+
+    if (!downloadAudio.ok) {
+      throw new Error("Não foi possível baixar a música completa.");
+    }
+
+    const audioCompleto = Buffer.from(await downloadAudio.arrayBuffer());
+
+    if (!audioCompleto.length) {
+      throw new Error("A plataforma retornou um áudio vazio.");
+    }
+
+    pastaTempJingle = fs.mkdtempSync(
+      path.join(os.tmpdir(), "fabrica-jingle-")
+    );
+
+    const completaPath = path.join(pastaTempJingle, "completa.mp3");
+    const curtaPath = path.join(pastaTempJingle, "curta.mp3");
+
+    fs.writeFileSync(completaPath, audioCompleto);
+
+    const duracaoCompleta = await obterDuracao(completaPath);
+
+    if (!Number.isFinite(duracaoCompleta) || duracaoCompleta <= 0) {
+      throw new Error("Não foi possível identificar a duração da música.");
+    }
+
+    const duracaoCurta = Math.min(45, duracaoCompleta);
+    const duracaoFade = Math.min(5, duracaoCurta / 2);
+    const inicioFade = Math.max(0, duracaoCurta - duracaoFade);
+
+    await executarFfmpeg(
+      [
+        "-y",
+        "-i", completaPath,
+        "-t", duracaoCurta.toFixed(3),
+        "-af", "afade=t=out:st=" + inicioFade.toFixed(3) + ":d=" + duracaoFade.toFixed(3),
+        "-codec:a", "libmp3lame",
+        "-b:a", "192k",
+        "-ar", "44100",
+        curtaPath
+      ],
+      curtaPath
+    );
+
+    const audioCurto = fs.readFileSync(curtaPath);
+
+    if (!audioCurto.length) {
+      throw new Error("Não foi possível criar a versão curta da música.");
+    }
+
+    const tokenCompleto = crypto.randomBytes(32).toString("hex");
+    const tokenCurto = crypto.randomBytes(32).toString("hex");
+    const expiraEm = Date.now() + 24 * 60 * 60 * 1000;
+
+    arquivosJingleTemporarios.set(tokenCompleto, {
+      userId: usuarioId,
+      filePath: completaPath,
+      pastaTemp: pastaTempJingle,
+      expiresAt: expiraEm
+    });
+
+    arquivosJingleTemporarios.set(tokenCurto, {
+      userId: usuarioId,
+      filePath: curtaPath,
+      pastaTemp: pastaTempJingle,
+      expiresAt: expiraEm
+    });
+
     res.set("Cache-Control", "no-store");
-    res.set("X-Creditos-Consumidos", custo.toString());
-    res.send(audio);
 
+    return res.json({
+      audioCompletoToken: tokenCompleto,
+      audioCurtoToken: tokenCurto,
+      duracaoCompleta: duracaoCompleta,
+      duracaoCurta: duracaoCurta,
+      creditosConsumidos: custo
+    });
   } catch (erro) {
     console.error("ERRO AO GERAR JINGLE MUSICAL:", erro);
+
+    if (pastaTempJingle) {
+      for (const [token, arquivo] of arquivosJingleTemporarios.entries()) {
+        if (arquivo.pastaTemp === pastaTempJingle) {
+          arquivosJingleTemporarios.delete(token);
+        }
+      }
+
+      try {
+        fs.rmSync(pastaTempJingle, { recursive: true, force: true });
+      } catch (erroLimpeza) {
+        console.error("Falha ao limpar pasta temporaria do jingle:", erroLimpeza.message);
+      }
+    }
 
     if (usuarioId && creditosConsumidos > 0) {
       await devolverCreditos(usuarioId, creditosConsumidos);
