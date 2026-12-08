@@ -4132,6 +4132,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 <option value="pagode">Pagode</option>
                 <option value="gospel">Gospel</option>
                 <option value="pop-rock">Pop / Rock</option>
+                <option value="funk">Funk brasileiro</option>
               </select>
             </label>
             <div style={{display:'grid',gap:'10px',marginBottom:'18px'}}>
@@ -4148,8 +4149,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
               <div style={{fontSize:'12px',color:'#b9aabd'}}>Na introdução curta, a voz deve entrar após poucos segundos.</div>
             </div>
             <div style={{fontWeight:700}}>Duração do jingle</div>
-            <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'10px'}}>
-              <button type="button" onClick={() => setJingleDuracao(15)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===15?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===15?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>15 segundos — 1 crédito</button>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:'10px'}}>
               <button type="button" onClick={() => setJingleDuracao(30)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===30?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===30?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>30 segundos — 2 créditos</button>
               <button type="button" onClick={() => setJingleDuracao(60)} style={{padding:'16px 8px',borderRadius:'12px',border:jingleDuracao===60?'2px solid #f5c542':'1px solid #59416e',background:jingleDuracao===60?'#382747':'#0d0912',color:'#fff',cursor:'pointer'}}>1 minuto — 3 créditos</button>
             </div>

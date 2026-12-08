@@ -1345,7 +1345,7 @@ app.post("/api/gerar-letra-jingle", async (req, res) => {
       return res.status(400).json({ erro: "Informe o nome, os detalhes e o tema do jingle." });
     }
 
-    if (![15, 30, 60].includes(duracao)) {
+    if (![30, 60].includes(duracao)) {
       return res.status(400).json({ erro: "Escolha uma duracao valida." });
     }
 
@@ -1381,6 +1381,23 @@ Duracao: ${duracao} segundos.
       return res.status(500).json({ erro: "A IA nao conseguiu criar a letra." });
     }
 
+    try {
+      const verificacao = await openai.moderations.create({
+        model: "omni-moderation-latest",
+        input: letra
+      });
+
+      if (verificacao.results?.[0]?.flagged) {
+        return res.status(400).json({
+          erro: "A letra gerada contém conteúdo impróprio. Tente criar outra letra."
+        });
+      }
+    } catch (erroModeracao) {
+      console.error("Falha na moderacao da letra do jingle:", erroModeracao.status || "erro");
+      return res.status(503).json({
+        erro: "Verificacao de seguranca indisponivel. Tente novamente."
+      });
+    }
     return res.json({ letra });
   } catch (erro) {
     console.error("ERRO AO CRIAR LETRA DO JINGLE:", erro);
@@ -2497,7 +2514,7 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       });
     }
 
-    if (![15, 30, 60].includes(duracao)) {
+    if (![30, 60].includes(duracao)) {
       return res.status(400).json({
         erro: "Escolha uma duraÃƒÂ§ÃƒÂ£o vÃƒÂ¡lida: 30 ou 60 segundos."
       });
@@ -2542,16 +2559,17 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "full energetic professional Brazilian forro arrangement"
       ],
       "piseiro": [
-        "authentic Brazilian northeastern piseiro with strong traditional forro influence",
+        "authentic northeastern Brazilian piseiro vaquejada music",
+        "traditional northeastern forro de vaquejada groove",
         "prominent lively accordion sanfona melodies and rhythmic riffs",
-        "traditional zabumba and triangle percussion driving the groove",
-        "bouncy syncopated bass with authentic northeastern forro swing",
-        "bright northeastern keyboard imitating accordion, not electronic synths",
-        "modern Brazilian piseiro and vaquejada dance groove",
-        "organic regional Brazilian percussion and lively rhythmic accents",
-        "expressive natural Brazilian Portuguese lead singing",
-        "catchy energetic commercial chorus with authentic piseiro feel",
-        "professional Brazilian regional music production"
+        "strong zabumba driving the traditional dance rhythm",
+        "bright triangle percussion keeping the northeastern groove",
+        "bouncy syncopated bass with authentic piseiro swing",
+        "regional keyboard accents imitating accordion, not funk synthesizers",
+        "organic Brazilian percussion and lively vaquejada rhythmic accents",
+        "energetic rural northeastern Brazilian festa de vaquejada atmosphere",
+        "catchy melodic sung chorus with authentic piseiro character",
+        "full regional band arrangement with accordion zabumba and triangle"
       ],
       "pagode": [
         "upbeat authentic Brazilian pagode",
@@ -2592,6 +2610,18 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "explosive memorable sing-along chorus",
         "polished powerful professional radio rock production"
       ],
+      "funk": [
+        "authentic Brazilian funk carioca baile funk",
+        "strong traditional Brazilian tamborzao beat pattern",
+        "heavy punchy 808 sub bass and powerful funk kick",
+        "sharp syncopated snare claps and Brazilian funk percussion",
+        "distinctive baile funk rhythmic groove throughout",
+        "energetic rhythmic Brazilian Portuguese vocal delivery",
+        "catchy repetitive chant-style funk chorus",
+        "raw lively Brazilian baile party atmosphere",
+        "powerful bass-driven funk arrangement",
+        "authentic Brazilian funk production, not pop music"
+      ],
       "eletronica": [
         "high-energy Brazilian electronic dance pop",
         "modern polished electronic dance music production",
@@ -2616,11 +2646,22 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "country pop", "rock", "electronic dance music"
       ],
       "piseiro": [
-        "pagode", "samba", "traditional sertanejo",
-        "rock", "EDM", "techno", "trance",
-        "house music", "festival electronic dance music",
-        "heavy club synthesizers", "generic electronic dance beat",
-        "aggressive electronic club bass", "industrial electronic percussion"
+        "funk carioca",
+        "baile funk",
+        "tamborzao",
+        "funk 808 beat",
+        "trap beat",
+        "hip hop beat",
+        "spoken rap vocals",
+        "electronic club percussion",
+        "EDM",
+        "techno",
+        "trance",
+        "house music",
+        "generic electronic dance beat",
+        "heavy club synthesizers",
+        "industrial electronic percussion",
+        "pop dance music"
       ],
       "pagode": [
         "sertanejo", "forro", "piseiro",
@@ -2633,6 +2674,21 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       "pop-rock": [
         "pagode", "samba", "forro", "piseiro",
         "traditional sertanejo", "traditional gospel worship"
+      ],
+      "funk": [
+        "sertanejo",
+        "forro",
+        "piseiro",
+        "pagode",
+        "traditional samba",
+        "acoustic country music",
+        "rock guitar riffs",
+        "EDM",
+        "house music",
+        "dance pop",
+        "synth pop",
+        "generic pop arrangement",
+        "melodic pop keyboard hooks"
       ],
       "eletronica": [
         "pagode", "samba", "forro", "piseiro tradicional",
@@ -2656,53 +2712,90 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
 
     const usuario = await autenticarUsuario(req);
     usuarioId = usuario.id;
+    // MODERACAO DE SEGURANCA DO JINGLE
+    if (!openai) {
+      return res.status(503).json({
+        erro: "Verificacao de seguranca indisponivel. Nenhum credito foi consumido."
+      });
+    }
+
+    try {
+      const verificacao = await openai.moderations.create({
+        model: "omni-moderation-latest",
+        input: nome + ". " + descricao + ". " + letra
+      });
+
+      if (verificacao.results?.[0]?.flagged) {
+        return res.status(400).json({
+          erro: "Conteudo impróprio identificado. Revise o texto. Nenhum credito foi consumido."
+        });
+      }
+    } catch (erroModeracao) {
+      console.error("Falha na moderacao do jingle:", erroModeracao.status || "erro");
+      return res.status(503).json({
+        erro: "Verificacao de seguranca indisponivel. Nenhum credito foi consumido."
+      });
+    }
 
     if (!process.env.ELEVENLABS_API_KEY) {
       throw new Error("A integraÃƒÂ§ÃƒÂ£o de geraÃƒÂ§ÃƒÂ£o musical nÃƒÂ£o estÃƒÂ¡ configurada.");
     }
 
-    const custo = duracao === 15 ? 1 : duracao === 30 ? 2 : 3;
+    const custo = duracao === 30 ? 2 : 3;
 
     await consumirCreditos(usuarioId, custo);
     creditosConsumidos = custo;
 
+    const estilosVocais = {
+      "forro": [
+        "fast lively joyful northeastern Brazilian forro singing",
+        "energetic expressive regional vocal delivery",
+        "rapid rhythmic phrasing following accordion and zabumba",
+        "festive powerful sing-along chorus"
+      ],
+      "piseiro": [
+        "authentic northeastern Brazilian piseiro vaquejada singing",
+        "melodic regional male or female lead singing, not rap",
+        "expressive northeastern Brazilian vocal accent",
+        "lively sung phrases following the sanfona and zabumba groove",
+        "catchy melodic vaquejada chorus with natural rhythmic swing",
+        "joyful energetic singing typical of northeastern Brazilian festas"
+      ],
+      "pagode": [
+        "joyful relaxed modern Brazilian pagode singing",
+        "natural rhythmic vocal swing following the pagode groove",
+        "lively group call and response vocals",
+        "animated roda de pagode chorus"
+      ],
+      "funk": [
+        "authentic rhythmic Brazilian baile funk vocal delivery",
+        "confident punchy rhythmic spoken-sung phrasing",
+        "short repetitive chant-style vocal lines",
+        "strong syncopated vocal accents locked to tamborzao beat",
+        "raw energetic baile funk chorus, not melodic pop singing"
+      ]
+    };
+
     const estilosComVoz = [
       ...estilosMusicais[estilo],
-      voz === "feminina" ? "clear natural female lead singing" : "clear natural male lead singing",
-      "Brazilian Portuguese melodic singing throughout the entire lyrics",
-      "fully sung vocals with clear recognizable melody",
-      "crystal clear Brazilian Portuguese diction",
-      "precise consonants and clearly articulated vowels",
-      "natural syllable timing and intelligible words",
-      "smooth controlled vocal delivery",
-      "consistent pitch and musical phrasing",
-      "catchy fully sung commercial chorus",
-      "no spoken or narrated sections"
+      ...(estilosVocais[estilo] || [
+        "expressive Brazilian Portuguese lead singing",
+        "catchy commercial chorus"
+      ]),
+      voz === "feminina" ? "clear natural female lead voice" : "clear natural male lead voice",
+      "accurately pitched vocals in the musical key",
+      "stable vocal intonation and controlled melodic notes",
+      "lead vocal melody follows the instrumental harmony and chord progression",
+      "precise vocal timing tightly locked to the instrumental beat",
+      "every syllable naturally aligned with the musical meter",
+      "consistent tempo without rushing or dragging the lyrics",
+      "natural melodic phrasing with clear beginnings and endings",
+      "professional balanced lead vocal clearly integrated with the instruments",
+      "Brazilian Portuguese lyrics with clear intelligible pronunciation"
     ];
-
     const introMs = 3000;
 
-    const chunksJingle = entrada === "introducao" && duracao === 15
-      ? [
-          {
-            text: "[Intro: very brief one-second instrumental pickup, then vocals begin immediately]\n" + letra,
-            duration_ms: 15000,
-            positive_styles: [
-              ...estilosComVoz,
-              "very brief instrumental pickup",
-              "vocals begin immediately after approximately one second"
-            ],
-            negative_styles: [
-              ...estilosNegativos[estilo],
-              "long instrumental intro",
-              "delayed vocals",
-              "spoken narration",
-              "instrumental only"
-            ],
-            context_adherence: "high"
-          }
-        ]
-      : entrada === "introducao"
+    const chunksJingle = entrada === "introducao"
       ? [
           {
             text: "[Intro]\n{short instrumental intro}",
