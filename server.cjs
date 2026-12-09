@@ -2955,18 +2955,6 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       "arrocha": "Authentic romantic BAHIAN ARROCHA, emotional melodic keyboard lead, expressive electric guitar phrases, warm deep bass, steady mid-tempo swaying dance groove and intimate romantic Brazilian Portuguese vocal phrasing. Characteristic keyboard-driven arrocha arrangement, catchy sentimental chorus. NOT forro, NOT piseiro, NOT funk, NOT generic pop.",
     };
 
-    const prefixoCompacto = [
-      `Brazilian ${estilo} commercial jingle. Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
-      `Business: ${nome}.`,
-      entrada === "cantando"
-        ? "Start singing immediately with the first lyric; no instrumental intro."
-        : "Begin with a brief 2-4 second instrumental intro in the selected genre, then start singing. Do not use a long intro.",
-      "Sing the exact Brazilian Portuguese lyrics below. Do not rewrite, omit, repeat or invent words."
-    ].join("\n");
-
-    if (prefixoCompacto.length + letra.length + 1 > limitePrompt) {
-      throw new Error("A letra esta muito extensa para a plataforma musical. Reduza a letra e tente novamente.");
-    }
 
     const direcaoEstilo = direcoesJingle[estilo] || (estilosMusicais[estilo] || []).slice(0, 4).join("; ");
     const direcaoVocal = (estilosVocais[estilo] || [
@@ -2975,35 +2963,42 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
     ]).slice(0, 2).join("; ");
     const evitar = (estilosNegativos[estilo] || []).slice(0, 8).join(", ");
     const detalhesEmpresaCompactos = descricao
-      ? "Business details: " + descricao
+      ? "BUSINESS DETAILS: " + descricao
       : "";
 
-    let espacoDisponivel = limitePrompt - prefixoCompacto.length - letra.length - 12;
-    const complemento = [];
+    const instrucoesBase = [
+      `Brazilian ${estilo} commercial jingle.`,
+      `Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
+      `Business: ${nome}.`,
+      direcaoEstilo ? "MUSICAL STYLE: " + direcaoEstilo : "",
+      direcaoVocal ? "VOCAL STYLE: " + direcaoVocal : "",
+      evitar ? "AVOID: " + evitar : "",
+      detalhesEmpresaCompactos,
+      entrada === "cantando"
+        ? "Start singing immediately with the first lyric."
+        : "Use a brief 2-4 second instrumental intro, then sing.",
+      "CRITICAL: The lyrics inside the marked block are final and must be sung exactly as written in Brazilian Portuguese.",
+      "Do not create, add, remove, replace, correct, translate, paraphrase, repeat or improvise any lyric words.",
+      "Do not sing instructions, business details or text outside the lyrics block.",
+      "Preserve every word and the original order. No extra phrases, ad-libs or invented expressions.",
+      "INSTRUMENTS ARE ONLY FOR THE MUSIC. NEVER SING OR SPEAK THEIR NAMES.",
+      "NEVER SING MUSICAL DIRECTIONS, PRODUCTION NOTES OR INSTRUMENT NAMES.",
+      "ONLY SING THE EXACT LYRICS BETWEEN LYRICS START AND LYRICS END."
+    ].filter(Boolean);
 
-    const adicionarDirecao = (rotulo, texto, maximo) => {
-      if (!texto || espacoDisponivel <= rotulo.length + 10) return;
-      const trecho = texto.slice(0, Math.min(maximo, espacoDisponivel - rotulo.length - 1));
-      if (!trecho) return;
-      const linha = rotulo + trecho;
-      complemento.push(linha);
-      espacoDisponivel -= linha.length + 1;
-    };
-
-    adicionarDirecao("STYLE: ", direcaoEstilo, 650);
-    adicionarDirecao("VOCAL: ", direcaoVocal, 240);
-    adicionarDirecao("AVOID: ", evitar, 260);
-    adicionarDirecao("DETAILS: ", detalhesEmpresaCompactos.replace(/^Business details:\s*/, ""), 350);
-
-    const promptJingle = [
-      prefixoCompacto,
-      ...complemento,
-      "LYRICS:",
-      letra
+    const aberturaLetra = "[LYRICS START]";
+    const fechamentoLetra = "[LYRICS END]";
+    const blocoLetra = [
+      aberturaLetra,
+      letra,
+      fechamentoLetra
     ].join("\n");
 
+    const prefixo = instrucoesBase.join("\n");
+    const promptJingle = prefixo + "\n" + blocoLetra;
+
     if (promptJingle.length > limitePrompt) {
-      throw new Error("A letra esta muito extensa para a plataforma musical. Reduza a letra e tente novamente.");
+      throw new Error("A letra e as instrucoes ultrapassam o limite de 2000 caracteres. Reduza a letra e tente novamente.");
     }
     await consumirCreditos(usuarioId, custo);
     creditosConsumidos = custo;
