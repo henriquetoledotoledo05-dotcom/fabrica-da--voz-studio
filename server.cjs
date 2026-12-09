@@ -2956,49 +2956,26 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
     };
 
 
-    const direcaoEstilo = direcoesJingle[estilo] || (estilosMusicais[estilo] || []).slice(0, 4).join("; ");
-    const direcaoVocal = (estilosVocais[estilo] || [
-      "expressive Brazilian Portuguese lead singing",
-      "catchy commercial chorus"
-    ]).slice(0, 2).join("; ");
-    const evitar = (estilosNegativos[estilo] || []).slice(0, 8).join(", ");
-    const detalhesEmpresaCompactos = descricao
-      ? "BUSINESS DETAILS: " + descricao
-      : "";
+    const direcaoEstilo = direcoesJingle[estilo] || "";
 
     const instrucoesBase = [
       `Brazilian ${estilo} commercial jingle.`,
       `Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
       `Business: ${nome}.`,
       direcaoEstilo ? "MUSICAL STYLE: " + direcaoEstilo : "",
-      direcaoVocal ? "VOCAL STYLE: " + direcaoVocal : "",
-      evitar ? "AVOID: " + evitar : "",
-      detalhesEmpresaCompactos,
       entrada === "cantando"
-        ? "Start singing immediately with the first lyric."
-        : "Use a brief 2-4 second instrumental intro, then sing.",
-      "CRITICAL: The lyrics inside the marked block are final and must be sung exactly as written in Brazilian Portuguese.",
-      "Do not create, add, remove, replace, correct, translate, paraphrase, repeat or improvise any lyric words.",
-      "Do not sing instructions, business details or text outside the lyrics block.",
-      "Preserve every word and the original order. No extra phrases, ad-libs or invented expressions.",
-      "INSTRUMENTS ARE ONLY FOR THE MUSIC. NEVER SING OR SPEAK THEIR NAMES.",
-      "NEVER SING MUSICAL DIRECTIONS, PRODUCTION NOTES OR INSTRUMENT NAMES.",
-      "ONLY SING THE EXACT LYRICS BETWEEN LYRICS START AND LYRICS END."
+        ? "Start singing immediately."
+        : "Brief instrumental intro, then sing.",
+      "Sing ONLY the exact lyrics below in Brazilian Portuguese.",
+      "Never invent, change, omit, repeat or add words.",
+      "Never sing or speak instrument names or production instructions."
     ].filter(Boolean);
 
-    const aberturaLetra = "[LYRICS START]";
-    const fechamentoLetra = "[LYRICS END]";
-    const blocoLetra = [
-      aberturaLetra,
-      letra,
-      fechamentoLetra
-    ].join("\n");
-
-    const prefixo = instrucoesBase.join("\n");
-    const promptJingle = prefixo + "\n" + blocoLetra;
+    const blocoLetra = "[LYRICS START]\n" + letra + "\n[LYRICS END]";
+    const promptJingle = instrucoesBase.join("\n") + "\n" + blocoLetra;
 
     if (promptJingle.length > limitePrompt) {
-      throw new Error("A letra e as instrucoes ultrapassam o limite de 2000 caracteres. Reduza a letra e tente novamente.");
+      throw new Error("A letra ultrapassa o espaço disponível no limite de 2000 caracteres. Reduza a letra para gerar o jingle.");
     }
     await consumirCreditos(usuarioId, custo);
     creditosConsumidos = custo;
