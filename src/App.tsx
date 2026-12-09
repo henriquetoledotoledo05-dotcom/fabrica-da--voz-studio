@@ -4162,6 +4162,10 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 <option value="gospel">Gospel</option>
                 <option value="pop-rock">Pop / Rock</option>
                 <option value="funk">Funk brasileiro</option>
+                <option value="eletronica">Eletrônica</option>
+                <option value="natalino">Natalino</option>
+                <option value="axe">Axé</option>
+                <option value="arrocha">Arrocha</option>
               </select>
             </label>
             <div style={{display:'grid',gap:'10px',marginBottom:'18px'}}>

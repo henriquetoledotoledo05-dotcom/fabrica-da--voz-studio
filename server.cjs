@@ -1,4 +1,4 @@
-﻿const crypto = require("crypto");
+const crypto = require("crypto");
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -2593,18 +2593,17 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "big catchy emotional sing along chorus"
       ],
       "forro": [
-              "fast energetic authentic northeastern Brazilian forro and baiao",
-              "up-tempo dance groove around 150 BPM, lively and driving",
-              "strong traditional zabumba rhythm with fast syncopated bass drum and snare accents",
-              "bright triangle playing rapid continuous rhythmic subdivisions",
-              "accordion sanfona clearly leading the melody with lively northeastern riffs",
-              "bouncy bass locked tightly to the zabumba",
-              "authentic live pe de serra forro band arrangement",
-              "festive northeastern Brazilian dance party atmosphere",
-              "fast baiao rhythm, not slow xote",
-              "Brazilian Portuguese singing with energetic forro phrasing"
-      ],
-      "piseiro": [
+        "modern authentic northeastern Brazilian forro eletronico, unmistakable regional dance rhythm",
+        "strong driving zabumba groove with characteristic syncopated bass drum and snare accents",
+        "bright triangle playing continuous lively rhythmic patterns",
+        "prominent accordion sanfona leading the melodies with expressive northeastern forro riffs",
+        "powerful warm bass locked tightly to the zabumba rhythm",
+        "energetic live forro drum kit supporting the regional groove, never replacing the zabumba",
+        "danceable northeastern Brazilian party atmosphere with authentic forro swing",
+        "catchy melodic hooks and lively rhythmic instrumental breaks",
+        "Brazilian Portuguese vocals with natural northeastern forro phrasing",
+        "NOT generic pop, NOT EDM, NOT house, NOT techno, NOT funk"
+      ],      "piseiro": [
               "authentic Brazilian northeastern piseiro pisadinha, unmistakable regional groove",
               "characteristic bouncing and syncopated piseiro rhythm, not generic pop",
               "repetitive punchy piseiro keyboard riff with short catchy northeastern melodic phrases",
@@ -2681,7 +2680,20 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "clear energetic Brazilian Portuguese sung vocals",
         "big memorable dance chorus",
         "professional radio-ready electronic arrangement"
-      ]
+      ],
+
+      "natalino": [
+        "Brazilian Christmas commercial music, joyful bells, festive percussion and warm acoustic guitars",
+        "bright cheerful Christmas melody and celebratory arrangement"
+      ],
+      "axe": [
+        "authentic Bahia axe music, powerful carnival percussion and surdo",
+        "bright guitarra baiana riffs, lively bass and energetic Brazilian groove"
+      ],
+      "arrocha": [
+        "authentic contemporary Bahia arrocha, romantic keyboards and expressive guitar",
+        "warm bass and characteristic danceable regional rhythm"
+      ],
     };
 
     const estilosNegativos = {
@@ -2784,7 +2796,11 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       "eletronica": [
         "pagode", "samba", "forro", "piseiro tradicional",
         "acoustic sertanejo", "traditional country music"
-      ]
+      ],
+
+      "natalino": ["heavy metal", "dark atmosphere", "unrelated dance music"],
+      "axe": ["sertanejo", "forro", "piseiro", "heavy metal"],
+      "arrocha": ["heavy metal", "forro", "piseiro", "baile funk"],
     };
 
 
@@ -2876,7 +2892,20 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
         "short catchy repetitive chant style vocal lines",
         "strong syncopated accents locked tightly to the funk beat",
         "energetic Brazilian baile funk chorus"
-      ]
+      ],
+
+      "natalino": [
+        "joyful warm Brazilian Portuguese Christmas singing",
+        "cheerful expressive commercial vocal delivery"
+      ],
+      "axe": [
+        "energetic Brazilian Portuguese axe lead singing",
+        "festive carnival vocal delivery"
+      ],
+      "arrocha": [
+        "expressive romantic Brazilian Portuguese singing",
+        "emotional melodic arrocha phrasing"
+      ],
     };
 
 
@@ -2912,56 +2941,69 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
 
     const limitePrompt = 2000;
 
+    const direcoesJingle = {
+      "sertanejo": "Modern Brazilian sertanejo universitario, upbeat contemporary country-pop, acoustic steel-string guitar, melodic electric guitar riffs, energetic live drums, bass and a memorable melodic chorus.",
+      "forro": "Authentic Brazilian northeastern FORRO ELETRONICO, lively 150-160 BPM. Accordion sanfona must lead the melody with unmistakable forro riffs. Strong zabumba pulse, continuous bright triangle, syncopated bass and energetic regional percussion. Full northeastern forro band, festive dance groove. NOT piseiro, NOT funk, NOT EDM, NOT generic pop.",
+      "piseiro": "AUTHENTIC BRAZILIAN PISEIRO / PISADINHA. The RHYTHM must sound unmistakably like northeastern Brazilian piseiro, with a strong repetitive bouncing pisadinha beat, tight electronic kick and snare groove, deep pulsing bass, syncopated dance rhythm and short catchy keyboard riffs in the foreground. Festive vaquejada party energy, modern keyboard-led regional production. Keep the piseiro groove constant throughout the song. NOT forro, NOT sertanejo, NOT funk carioca, NOT EDM, NOT house.",
+      "pagode": "Authentic Brazilian samba-pagode / roda de pagode groove, swinging syncopated percussion, prominent cavaquinho and banjo, pandeiro, tantan, repique de mao, surdo, warm bass, joyful group responses. Not sertanejo, pop-rock or EDM.",
+      "gospel": "Brazilian contemporary gospel praise, expressive piano and church organ, live drums, warm bass, melodic electric guitar, heartfelt lead vocal and uplifting choir harmonies.",
+      "pop-rock": "Brazilian pop-rock band sound, electric rhythm guitars and melodic guitar hooks, live acoustic rock drums, electric bass and a strong memorable melodic chorus. Not metal.",
+      "funk": "Authentic Brazilian funk carioca / baile funk production, tamborzao rhythm, punchy electronic kick, syncopated snare, deep 808 bass, DJ cuts and energetic MC-style vocal phrasing.",
+      "eletronica": "High-energy Brazilian electronic dance music, powerful synthesizer hooks, punchy electronic kick, deep bass, driving dance groove, builds and melodic drops.",
+      "natalino": "Joyful Brazilian Christmas commercial music, festive bells, warm acoustic guitars, cheerful percussion and a bright celebratory melody.",
+      "axe": "AUTHENTIC BAHIAN AXE MUSIC, Salvador Bahia carnival sound. The RHYTHM must be unmistakably AXE with a strong samba-reggae percussion groove, deep surdo pulse, powerful timbal patterns, repique, caixas, hand percussion and syncopated Afro-Brazilian carnival beats. Bright guitarra baiana riffs and lively bass drive the arrangement. Joyful street carnival energy, explosive rhythmic breaks and festive group responses. Maintain the Bahian axe groove throughout. NOT samba-pagode, NOT sertanejo, NOT forro, NOT piseiro, NOT generic pop, NOT EDM.",
+      "arrocha": "Authentic romantic BAHIAN ARROCHA, emotional melodic keyboard lead, expressive electric guitar phrases, warm deep bass, steady mid-tempo swaying dance groove and intimate romantic Brazilian Portuguese vocal phrasing. Characteristic keyboard-driven arrocha arrangement, catchy sentimental chorus. NOT forro, NOT piseiro, NOT funk, NOT generic pop.",
+    };
+
     const prefixoCompacto = [
-      `Brazilian ${estilo} commercial jingle.`,
-      `Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
+      `Brazilian ${estilo} commercial jingle. Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
       `Business: ${nome}.`,
-      "Start vocals immediately, within the first second. No instrumental intro, no long opening, no extended buildup. Begin with the first sung lyric.",
-      "Sing the exact Brazilian Portuguese lyrics below without changing words:"
+      entrada === "cantando"
+        ? "Start singing immediately with the first lyric; no instrumental intro."
+        : "Begin with a brief 2-4 second instrumental intro in the selected genre, then start singing. Do not use a long intro.",
+      "Sing the exact Brazilian Portuguese lyrics below. Do not rewrite, omit, repeat or invent words."
     ].join("\n");
 
     if (prefixoCompacto.length + letra.length + 1 > limitePrompt) {
       throw new Error("A letra esta muito extensa para a plataforma musical. Reduza a letra e tente novamente.");
     }
 
+    const direcaoEstilo = direcoesJingle[estilo] || (estilosMusicais[estilo] || []).slice(0, 4).join("; ");
+    const direcaoVocal = (estilosVocais[estilo] || [
+      "expressive Brazilian Portuguese lead singing",
+      "catchy commercial chorus"
+    ]).slice(0, 2).join("; ");
+    const evitar = (estilosNegativos[estilo] || []).slice(0, 8).join(", ");
     const detalhesEmpresaCompactos = descricao
       ? "Business details: " + descricao
       : "";
 
-    const direcoesJingle = {
-      "sertanejo": "Modern Brazilian sertanejo universitario, maintaining the current upbeat contemporary country-pop sound, acoustic guitar, melodic electric guitar and energetic drums.",
-      "forro": "Authentic fast northeastern Brazilian FORRO ELETRONICO, energetic danceable regional party groove, around 155 BPM, powerful full acoustic drum kit, driving zabumba, bright triangle, dominant lively accordion riffs, strong bass and syncopated percussion. Real northeastern forro band sound, NOT EDM, NOT electronic dance music, NOT house.",
-      "piseiro": "Contemporary Brazilian northeastern PISEIRO and pisadinha, very upbeat and danceable vaquejada party groove, characteristic repetitive keyboard and synthesizer riffs, punchy dry electronic kick, strong bouncing bass, syncopated regional rhythm, catchy melodic hooks and energetic Brazilian vocals. Authentic modern piseiro, NOT EDM, NOT house, NOT generic dance music.",
-      "pagode": "Authentic Brazilian samba-pagode, unmistakable traditional roda de pagode groove, swinging syncopated samba rhythm, prominent cavaquinho and banjo, lively pandeiro, tantan, repique de mao, surdo and Brazilian percussion ensemble, warm melodic bass, joyful group backing vocals and catchy pagode chorus. Real Brazilian pagode sound, NOT sertanejo, NOT pop, NOT EDM, NOT samba-enredo.",
-      "funk": "Brazilian funk carioca baile funk DJ production, powerful tamborzao beat, heavy 808 sub bass, punchy electronic kick, syncopated snare, DJ cuts, rhythmic effects, beat drops and energetic MC-style vocals. Clearly recognizable Brazilian funk.",
-      "gospel": "Brazilian contemporary gospel, expressive vocals, uplifting piano, church organ and energetic live band.",
-      "pop-rock": "Brazilian pop rock with energetic live drums, electric guitars and a strong melodic chorus.",
-      "eletronica": "High-energy Brazilian electronic dance music, powerful synthesizers, electronic kick and deep bass."
+    let espacoDisponivel = limitePrompt - prefixoCompacto.length - letra.length - 12;
+    const complemento = [];
+
+    const adicionarDirecao = (rotulo, texto, maximo) => {
+      if (!texto || espacoDisponivel <= rotulo.length + 10) return;
+      const trecho = texto.slice(0, Math.min(maximo, espacoDisponivel - rotulo.length - 1));
+      if (!trecho) return;
+      const linha = rotulo + trecho;
+      complemento.push(linha);
+      espacoDisponivel -= linha.length + 1;
     };
 
-    const direcaoCompacta = direcoesJingle[estilo] || [
-      ...(estilosMusicais[estilo] || []).slice(0, 2),
-      ...(estilosVocais[estilo] || []).slice(0, 1)
-    ].join("; ");
-
-    const espacoOpcional = limitePrompt - prefixoCompacto.length - letra.length - 2;
-    const direcaoLimitada = direcaoCompacta.slice(0, Math.max(0, espacoOpcional));
-    const espacoDetalhes = Math.max(0, espacoOpcional - direcaoLimitada.length);
-    const detalhesLimitados = detalhesEmpresaCompactos.slice(0, espacoDetalhes);
-
-    const complemento = [
-      direcaoLimitada,
-      detalhesLimitados
-    ].filter(Boolean).join("\n");
+    adicionarDirecao("STYLE: ", direcaoEstilo, 650);
+    adicionarDirecao("VOCAL: ", direcaoVocal, 240);
+    adicionarDirecao("AVOID: ", evitar, 260);
+    adicionarDirecao("DETAILS: ", detalhesEmpresaCompactos.replace(/^Business details:\s*/, ""), 350);
 
     const promptJingle = [
       prefixoCompacto,
-      complemento,
+      ...complemento,
+      "LYRICS:",
       letra
-    ].filter(Boolean).join("\n");
+    ].join("\n");
 
     if (promptJingle.length > limitePrompt) {
-      throw new Error("Nao foi possivel ajustar o texto ao limite da plataforma.");
+      throw new Error("A letra esta muito extensa para a plataforma musical. Reduza a letra e tente novamente.");
     }
     await consumirCreditos(usuarioId, custo);
     creditosConsumidos = custo;
