@@ -2706,7 +2706,7 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       "pagode": "Authentic Brazilian pagode, swinging percussion, cavaquinho, banjo, pandeiro, tantan, repique, surdo, warm bass and joyful group responses.",
       "gospel": "Brazilian contemporary gospel praise, expressive piano, church organ, live drums, warm bass, melodic guitar and uplifting choir.",
       "pop": "Modern catchy commercial pop, bright synthesizers, polished pop drums, melodic bass, rhythmic layers and memorable radio-friendly chorus.",
-      "funk": "Traditional Rio de Janeiro funk carioca raiz, classic tamborzao de baile, dry punchy drum-machine beat, deep marked bass, syncopated caixa, tamborzinho patterns, raw repetitive street baile groove and rhythmic MC chants. No EDM, no house, no techno, no trance, no electronic dance music.",
+      "funk": "High-energy Brazilian funk carioca baile, very fast driving tamborzao groove, rapid syncopated percussion in double-time, punchy kick and caixa, powerful deep bouncing bass, infectious repetitive baile rhythm, energetic Brazilian MC vocal phrasing. Use aggressive dubstep-style wobble bass texture only, while keeping the Brazilian funk beat fast, direct and danceable. Never use slow half-time dubstep rhythm, slow breakdowns or sluggish beats.",
       "eletronica": "High-energy electronic dance music, powerful synthesizers, electronic kick, deep bass, driving groove, builds and melodic drops.",
       "axe": "Classic 1990s and 2000s Brazilian Bahia axe, authentic samba-reggae swing, lively organic carnival percussion, surdo, timbal, repique, atabaques, bright melodic guitarra baiana riffs, live brass section, grooving bass guitar, joyful melodic chorus and crowd singing together, unmistakable Salvador Carnaval street band sound, around 130-140 BPM. No electronic dance beat, no EDM, no house, no techno.",
       "rock": "Brazilian rock band, prominent electric guitars, memorable riffs, live rock drums, strong bass and energetic melodic chorus. Not metal.",
@@ -2719,11 +2719,13 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       `Brazilian ${estilo} commercial jingle.`,
       `Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
       `Business: ${nome}.`,
-      direcaoEstilo ? "STYLE: " + direcaoEstilo : "",
-      entrada === "cantando" ? "Start singing immediately." : "Brief intro, then sing.",
-      "Sing only the exact Brazilian Portuguese lyrics below.",
-      "Clear diction. Preserve every word exactly. Do not add, omit or repeat words.",
-      "Never sing production instructions or instrument names."
+      "MUSICAL STYLE: " + (estilosMusicais[estilo]?.[0] || ""),
+      "VOCAL STYLE: " + (estilosVocais[estilo]?.[0] || "Brazilian Portuguese singing."),
+      "Avoid mixing genres: " + (estilosNegativos[estilo] || []).slice(0, 5).join(", ") + ".",
+      entrada === "cantando" ? "Start singing immediately." : "Short instrumental intro, then sing.",
+      "Sing the exact lyrics in Brazilian Portuguese.",
+      "Pronounce every word and syllable clearly and naturally. Do not merge, swallow, rush, add, omit or repeat words.",
+      "Keep vocals clear and prominent. Never sing instructions."
     ].filter(Boolean);
 
     const blocoLetra = "[LYRICS START]\n" + letra + "\n[LYRICS END]";
