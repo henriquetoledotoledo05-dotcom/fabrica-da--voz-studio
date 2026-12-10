@@ -292,8 +292,8 @@ function App() {
   const [jingleVoz, setJingleVoz] = useState('feminina')
   const [jingleEntrada, setJingleEntrada] = useState('introducao')
   const [jingleGerando, setJingleGerando] = useState(false)
-  const [jingleAudioUrl, setJingleAudioUrl] = useState('')
-  const [jingleAudioCurtoUrl, setJingleAudioCurtoUrl] = useState('')
+  const [jingleAudioVersao1Url, setJingleAudioVersao1Url] = useState('')
+  const [jingleAudioVersao2Url, setJingleAudioVersao2Url] = useState('')
   const [jingleErro, setJingleErro] = useState('')
 const [studioVozArquivo, setStudioVozArquivo] = useState<File | null>(null)
 const [studioVozPreviewUrl, setStudioVozPreviewUrl] = useState('')
@@ -1879,43 +1879,43 @@ const gerarVoz = async () => {
 
       const dados = await resposta.json()
 
-      if (!dados.audioCompletoToken || !dados.audioCurtoToken) {
+      if (!dados.audioVersao1Token || !dados.audioVersao2Token) {
         throw new Error('O servidor não retornou as duas versões do jingle.')
       }
 
-      const [respostaCompleta, respostaCurta] = await Promise.all([
-        fetch(`/api/jingle-musical-audio/${encodeURIComponent(dados.audioCompletoToken)}`, {
+      const [respostaVersao1, respostaVersao2] = await Promise.all([
+        fetch(`/api/jingle-musical-audio/${encodeURIComponent(dados.audioVersao1Token)}`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch(`/api/jingle-musical-audio/${encodeURIComponent(dados.audioCurtoToken)}`, {
+        fetch(`/api/jingle-musical-audio/${encodeURIComponent(dados.audioVersao2Token)}`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ])
 
-      if (!respostaCompleta.ok || !respostaCurta.ok) {
+      if (!respostaVersao1.ok || !respostaVersao2.ok) {
         throw new Error('Não foi possível baixar as duas versões do jingle.')
       }
 
-      const [audioCompleto, audioCurto] = await Promise.all([
-        respostaCompleta.blob(),
-        respostaCurta.blob(),
+      const [audioVersao1, audioVersao2] = await Promise.all([
+        respostaVersao1.blob(),
+        respostaVersao2.blob(),
       ])
 
-      if (!audioCompleto.size || !audioCurto.size) {
+      if (!audioVersao1.size || !audioVersao2.size) {
         throw new Error('O servidor retornou um dos áudios vazio.')
       }
 
-      const novaUrlCompleta = URL.createObjectURL(audioCompleto)
-      const novaUrlCurta = URL.createObjectURL(audioCurto)
+      const novaUrlVersao1 = URL.createObjectURL(audioVersao1)
+      const novaUrlVersao2 = URL.createObjectURL(audioVersao2)
 
-      setJingleAudioUrl((urlAnterior) => {
+      setJingleAudioVersao1Url((urlAnterior) => {
         if (urlAnterior) URL.revokeObjectURL(urlAnterior)
-        return novaUrlCompleta
+        return novaUrlVersao1
       })
 
-      setJingleAudioCurtoUrl((urlAnterior) => {
+      setJingleAudioVersao2Url((urlAnterior) => {
         if (urlAnterior) URL.revokeObjectURL(urlAnterior)
-        return novaUrlCurta
+        return novaUrlVersao2
       })
 
       await carregarCreditos()
@@ -4154,18 +4154,17 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 {jingleLetraAprovada ? '✓ LETRA APROVADA' : 'APROVAR ESTA LETRA'}
               </button>
             )}            <label style={{display:'grid',gap:'8px',fontWeight:700}}>Estilo musical
-              <select value={jingleEstilo} onChange={(e) => setJingleEstilo(e.target.value)} style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff'}}>
+              <select value={jingleEstilo} onChange={(e) => setJingleEstilo(e.target.value)}>
                 <option value="sertanejo">Sertanejo</option>
                 <option value="forro">Forró</option>
-                <option value="piseiro">Piseiro</option>
                 <option value="pagode">Pagode</option>
                 <option value="gospel">Gospel</option>
-                <option value="pop-rock">Pop / Rock</option>
-                <option value="funk">Funk brasileiro</option>
+                <option value="pop">Pop</option>
+                <option value="funk">Funk</option>
                 <option value="eletronica">Eletrônica</option>
-                <option value="natalino">Natalino</option>
                 <option value="axe">Axé</option>
-                <option value="arrocha">Arrocha</option>
+                <option value="rock">Rock</option>
+                <option value="disco">Disco</option>
               </select>
             </label>
             <div style={{display:'grid',gap:'10px',marginBottom:'18px'}}>
@@ -4176,29 +4175,29 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
               </div>
             </div>
             <div style={{display:'grid',gap:'6px',padding:'15px',borderRadius:'12px',border:'1px solid #f5c542',background:'#251532',marginBottom:'16px'}}>
-              <strong style={{color:'#f5c542',fontSize:'16px'}}>Música completa + versão curta</strong>
-              <span style={{color:'#fff',fontSize:'14px'}}>Receba as duas versões do seu jingle por apenas 2 créditos.</span>
+              <strong style={{color:'#f5c542',fontSize:'16px'}}>Duas versões completas e independentes</strong>
+              <span style={{color:'#fff',fontSize:'14px'}}>Receba as duas versões completas do seu jingle por apenas 1 crédito.</span>
             </div>            <button type="button" onClick={gerarJingleMusical} disabled={jingleGerando} style={{padding:'17px',border:0,borderRadius:'12px',background:jingleGerando?'#59416e':'#f5c542',color:'#17101f',fontWeight:900,fontSize:'16px',opacity:jingleGerando?0.7:1,cursor:jingleGerando?'wait':'pointer'}}>
               {jingleGerando ? 'CRIANDO SEU JINGLE...' : 'GERAR MEU JINGLE'}
             </button>
             {jingleErro && <p style={{color:'#ff8b8b',fontSize:'14px',margin:0}}>{jingleErro}</p>}
-            {jingleAudioUrl && jingleAudioCurtoUrl && (
+            {jingleAudioVersao1Url && jingleAudioVersao2Url && (
               <div style={{display:'grid',gap:'16px',padding:'15px',borderRadius:'12px',background:'#0d0912'}}>
                 <strong style={{color:'#f5c542',fontSize:'17px'}}>Seus dois jingles estão prontos!</strong>
 
                 <div style={{display:'grid',gap:'10px'}}>
-                  <strong style={{color:'#fff'}}>Música completa</strong>
-                  <audio src={jingleAudioUrl} controls style={{width:'100%'}} />
-                  <a href={jingleAudioUrl} download="jingle-completo.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>
-                    BAIXAR MÚSICA COMPLETA
+                  <strong style={{color:'#fff'}}>Versão 1 completa</strong>
+                  <audio src={jingleAudioVersao1Url} controls style={{width:'100%'}} />
+                  <a href={jingleAudioVersao1Url} download="jingle-versao-1.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>
+                    BAIXAR VERSÃO 1
                   </a>
                 </div>
 
                 <div style={{display:'grid',gap:'10px'}}>
-                  <strong style={{color:'#fff'}}>Versão curta</strong>
-                  <audio src={jingleAudioCurtoUrl} controls style={{width:'100%'}} />
-                  <a href={jingleAudioCurtoUrl} download="jingle-versao-curta.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>
-                    BAIXAR VERSÃO CURTA
+                  <strong style={{color:'#fff'}}>Versão 2 completa</strong>
+                  <audio src={jingleAudioVersao2Url} controls style={{width:'100%'}} />
+                  <a href={jingleAudioVersao2Url} download="jingle-versao-2.mp3" style={{display:'block',textAlign:'center',padding:'13px',borderRadius:'10px',background:'#f5c542',color:'#17101f',fontWeight:800,textDecoration:'none'}}>
+                    BAIXAR VERSÃO 2
                   </a>
                 </div>
               </div>
