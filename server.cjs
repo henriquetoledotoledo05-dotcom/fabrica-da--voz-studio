@@ -3836,18 +3836,18 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
     if (pacote === "jovem" || pacote === "gospel") {
       const roteiros = {
         jovem: [
-          "A energia que contagia, a mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºsica que conecta e a sintonia que nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o para! " + nome + "!",
-          "Prepare o volume, sinta a vibe e fique ligado! Aqui a mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºsica tem atitude, e a sua companhia ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© especial! " + nome + "!",
-          "Os maiores sucessos, muita energia e uma programaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o feita para vocÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âª! A sintonia certa estÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡ aqui! " + nome + "!",
-          "Conecte-se com a alegria, curta cada momento e deixe a mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºsica falar mais alto! " + nome + "!",
-          "Sua trilha sonora, sua melhor companhia e a energia que acompanha vocÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âª em todos os momentos! " + nome + "!"
+          "A energia que contagia, a m\u00fasica que conecta e a sintonia que n\u00e3o para! " + nome + "!",
+          "Prepare o volume, sinta a vibe e fique ligado! Aqui a m\u00fasica tem atitude e a sua companhia \u00e9 especial! " + nome + "!",
+          "Os maiores sucessos, muita energia e uma programa\u00e7\u00e3o feita para voc\u00ea! A sintonia certa est\u00e1 aqui! " + nome + "!",
+          "Conecte-se com a alegria, curta cada momento e deixe a m\u00fasica falar mais alto! " + nome + "!",
+          "Sua trilha sonora, sua melhor companhia e a energia que acompanha voc\u00ea em todos os momentos! " + nome + "!"
         ],
         gospel: [
-          "Uma palavra de fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©, uma mensagem de esperanÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§a e louvores que fortalecem o coraÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o! " + nome + "!",
-          "Que a paz de Deus alcance sua casa e que a fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© renove suas forÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§as a cada novo dia! " + nome + "!",
-          "Aqui a adoraÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o toca a alma, fortalece a fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© e nos aproxima ainda mais de Deus! " + nome + "!",
-          "Em cada louvor, uma mensagem. Em cada palavra, uma bÃƒÆ’Ã†â€™Ãƒâ€šÃ‚ÂªnÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o! Que Deus abenÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§oe vocÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âª! " + nome + "!",
-          "Declare sua fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©, fortaleÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§a sua esperanÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§a e permita que a presenÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§a de Deus ilumine seu caminho! " + nome + "!"
+          "Uma palavra de f\u00e9, uma mensagem de esperan\u00e7a e louvores que fortalecem o cora\u00e7\u00e3o! " + nome + "!",
+          "Que a paz de Deus alcance sua casa e que a f\u00e9 renove suas for\u00e7as a cada novo dia! " + nome + "!",
+          "Aqui a adora\u00e7\u00e3o toca a alma, fortalece a f\u00e9 e nos aproxima ainda mais de Deus! " + nome + "!",
+          "Em cada louvor, uma mensagem. Em cada palavra, uma b\u00ean\u00e7\u00e3o. Que Deus aben\u00e7oe voc\u00ea! " + nome + "!",
+          "Declare sua f\u00e9, fortale\u00e7a sua esperan\u00e7a e permita que a presen\u00e7a de Deus ilumine seu caminho! " + nome + "!"
         ]
       };
 
