@@ -280,6 +280,7 @@ function App() {
   const [mostrarDJExpress, setMostrarDJExpress] = useState(false)
   const [mostrarFabricaStudio, setMostrarFabricaStudio] = useState(false)
   const [mostrarCriarJingles, setMostrarCriarJingles] = useState(false)
+  const [jingleTipo, setJingleTipo] = useState('comercial')
   const [jingleNome, setJingleNome] = useState('')
   const [jingleDescricao, setJingleDescricao] = useState('')
   const [jingleModoCriacao, setJingleModoCriacao] = useState('ia')
@@ -1785,6 +1786,7 @@ const gerarVoz = async () => {
           Authorization: `Bearer ${sessionData.session.access_token}`,
         },
         body: JSON.stringify({
+          tipo: jingleTipo,
           nome: jingleNome.trim(),
           descricao: jingleDescricao.trim(),
           modo: jingleModoCriacao,
@@ -1853,6 +1855,7 @@ const gerarVoz = async () => {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
+          tipo: jingleTipo,
           nome: jingleNome.trim(),
           descricao: jingleDescricao.trim(),
           modo: jingleModoCriacao,
@@ -4119,11 +4122,21 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
           <h1 style={{fontSize:'30px',margin:'0 0 8px',color:'#f5c542'}}>CRIAR JINGLES</h1>
           <p style={{color:'#c4b5d0',marginBottom:'28px'}}>Transforme sua ideia em uma música completa com inteligência artificial.</p>
           <div style={{display:'grid',gap:'18px',padding:'22px',borderRadius:'18px',background:'#191220',border:'1px solid #49345b'}}>
-            <label style={{display:'grid',gap:'8px',fontWeight:700}}>Nome da empresa ou comércio
+            <label style={{display:'grid',gap:'8px',fontWeight:700}}>Qual tipo de música deseja criar?
+              <select value={jingleTipo} onChange={(e) => { setJingleTipo(e.target.value); setJingleLetra(''); setJingleLetraAprovada(false); }} style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff'}}>
+                <option value="comercial">Comercial / Propaganda</option>
+                <option value="aniversario">Aniversário</option>
+                <option value="homenagem">Homenagem</option>
+                <option value="casamento">Casamento</option>
+                <option value="evento">Eventos e comemorações</option>
+                <option value="livre">Tema livre</option>
+              </select>
+            </label>
+            <label style={{display:'grid',gap:'8px',fontWeight:700}}>{jingleTipo === 'comercial' ? 'Nome da empresa ou comércio' : jingleTipo === 'aniversario' ? 'Nome do aniversariante' : jingleTipo === 'homenagem' ? 'Nome da pessoa homenageada' : jingleTipo === 'casamento' ? 'Nome do casal' : jingleTipo === 'evento' ? 'Nome do evento' : 'Nome ou identificação da música'}
               <input value={jingleNome} onChange={(e) => setJingleNome(e.target.value)} placeholder="Ex.: Mercado São João" style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff'}} />
             </label>
             <label style={{display:'grid',gap:'8px',fontWeight:700}}>
-              {jingleLetra ? 'Confira e edite a letra do seu jingle' : 'O que deseja divulgar?'}
+              {jingleLetra ? 'Confira e edite a letra do seu jingle' : jingleTipo === 'comercial' ? 'O que deseja divulgar?' : jingleTipo === 'aniversario' ? 'Conte sobre o aniversariante e a comemoração' : jingleTipo === 'homenagem' ? 'Conte sobre a pessoa e a homenagem' : jingleTipo === 'casamento' ? 'Conte a história do casal e do casamento' : jingleTipo === 'evento' ? 'Conte sobre o evento e a comemoração' : 'Descreva a ideia da sua música'}
               <textarea
                 value={jingleLetra || jingleDescricao}
                 onChange={(e) => {
@@ -4131,7 +4144,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                   setJingleLetra(e.target.value)
                   setJingleLetraAprovada(false)
                 }}
-                placeholder="Conte os produtos, serviços, endereço, ofertas e informações que deseja divulgar. A IA vai transformar tudo em uma letra de jingle!"
+                placeholder={jingleTipo === 'comercial' ? 'Conte os produtos, serviços, endereço e ofertas que deseja divulgar.' : jingleTipo === 'aniversario' ? 'Conte a idade, qualidades, histórias e desejos para o aniversariante.' : jingleTipo === 'homenagem' ? 'Conte quem será homenageado, suas qualidades e o motivo da homenagem.' : jingleTipo === 'casamento' ? 'Conte como o casal se conheceu, sua história e detalhes do casamento.' : jingleTipo === 'evento' ? 'Informe o nome, local, data e detalhes do evento.' : 'Conte o tema, a história e a mensagem que deseja transmitir.'}
                 rows={7}
                 maxLength={4000}
                 style={{padding:'14px',borderRadius:'10px',border:'1px solid #59416e',background:'#0d0912',color:'#fff',resize:'vertical'}}
@@ -4158,13 +4171,32 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 <option value="sertanejo">Sertanejo</option>
                 <option value="forro">Forró</option>
                 <option value="pagode">Pagode</option>
-                <option value="gospel">Gospel</option>
                 <option value="pop">Pop</option>
                 <option value="funk">Funk</option>
+                <option value="gospel">Gospel</option>
                 <option value="eletronica">Eletrônica</option>
                 <option value="axe">Axé</option>
-                <option value="rock">Rock</option>
                 <option value="disco">Disco</option>
+                <option value="arrocha">Arrocha</option>
+                <option value="piseiro">Piseiro</option>
+                <option value="brega">Brega</option>
+                <option value="tecnobrega">Tecnobrega</option>
+                <option value="brega_funk">Brega funk</option>
+                <option value="samba">Samba</option>
+                <option value="pagode_baiano">Pagode baiano</option>
+                <option value="lambada">Lambada</option>
+                <option value="reggae">Reggae</option>
+                <option value="rock">Rock</option>
+                <option value="rap">Rap</option>
+                <option value="trap">Trap</option>
+                <option value="mpb">MPB</option>
+                <option value="cumbia">Cúmbia</option>
+                <option value="bachata">Bachata</option>
+                <option value="merengue">Merengue</option>
+                <option value="bolero">Bolero</option>
+                <option value="vanerao">Vanerão</option>
+                <option value="marchinha">Marchinha</option>
+                <option value="frevo">Frevo</option>
               </select>
             </label>
             <div style={{display:'grid',gap:'10px',marginBottom:'18px'}}>
@@ -4176,7 +4208,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
             </div>
             <div style={{display:'grid',gap:'6px',padding:'15px',borderRadius:'12px',border:'1px solid #f5c542',background:'#251532',marginBottom:'16px'}}>
               <strong style={{color:'#f5c542',fontSize:'16px'}}>Duas versões completas e independentes</strong>
-              <span style={{color:'#fff',fontSize:'14px'}}>Receba as duas versões completas do seu jingle por apenas 1 crédito.</span>
+              <span style={{color:'#fff',fontSize:'14px'}}>Receba as duas versões completas do seu jingle por apenas 2 créditos.</span>
             </div>            <button type="button" onClick={gerarJingleMusical} disabled={jingleGerando} style={{padding:'17px',border:0,borderRadius:'12px',background:jingleGerando?'#59416e':'#f5c542',color:'#17101f',fontWeight:900,fontSize:'16px',opacity:jingleGerando?0.7:1,cursor:jingleGerando?'wait':'pointer'}}>
               {jingleGerando ? 'CRIANDO SEU JINGLE...' : 'GERAR MEU JINGLE'}
             </button>

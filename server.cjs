@@ -1,4 +1,4 @@
-﻿const crypto = require("crypto");
+const crypto = require("crypto");
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -1347,11 +1347,25 @@ app.post("/api/gerar-letra-jingle", async (req, res) => {
   try {
     await autenticarUsuario(req);
 
+    const tipo = String(req.body?.tipo || "comercial").trim();
     const nome = String(req.body?.nome || "").trim().slice(0, 80);
     const descricao = String(req.body?.descricao || "").trim().slice(0, 1500);
     const titulo = String(req.body?.titulo || "").trim().slice(0, 120);
     const duracao = Number(req.body?.duracao);
     const estilo = String(req.body?.estilo || "").trim();
+
+    const orientacoesTipo = {
+      comercial: "Crie uma propaganda cantada para divulgar a marca, produtos ou serviços. Use somente as informações fornecidas e não invente preços, ofertas ou vantagens.",
+      aniversario: "Crie uma música de aniversário alegre, emocionante e personalizada. Celebre a pessoa, sua história e as características informadas.",
+      homenagem: "Crie uma música de homenagem emocionante e sincera. Valorize a pessoa homenageada e os sentimentos descritos pelo cliente.",
+      casamento: "Crie uma música romântica e personalizada para celebrar o casal, sua história de amor e o casamento.",
+      evento: "Crie uma música para celebrar ou divulgar o evento, valorizando sua ocasião, participantes e informações fornecidas.",
+      livre: "Crie uma música original sobre o tema apresentado pelo cliente, respeitando a ideia e o sentimento desejado."
+    };
+
+    if (!orientacoesTipo[tipo]) {
+      return res.status(400).json({ erro: "Escolha uma categoria válida." });
+    }
 
     if (!nome || !descricao || !titulo) {
       return res.status(400).json({ erro: "Informe o nome, os detalhes e o tema do jingle." });
@@ -1368,18 +1382,17 @@ app.post("/api/gerar-letra-jingle", async (req, res) => {
     const resposta = await openai.responses.create({
       model: "gpt-5.6-luna",
       instructions: `
-Você é um compositor profissional de jingles comerciais brasileiros.
-Crie uma letra ORIGINAL em português brasileiro, com rimas naturais, ritmo, energia e um refrão marcante.
-Use o nome do estabelecimento exatamente como informado.
-Use somente os dados fornecidos. Não invente preços, ofertas, endereços ou vantagens.
-O tema/título deve orientar a mensagem da letra.
-A letra deve ser curta e adequada para a duração solicitada.
-Para 15 segundos, seja muito objetivo. Para 30 segundos, crie uma letra curta. Para 60 segundos, desenvolva um pouco mais.
-REGRA FUNDAMENTAL: o estilo musical informado é uma orientação EXCLUSIVA para a geração do áudio. Ele NÃO é tema, assunto ou conteúdo da letra. É PROIBIDO escrever o nome do gênero musical ou fazer referências ao ritmo escolhido. Não escreva frases como "no balanço sertanejo", "no ritmo do pagode", "vem dançar esse piseiro" ou semelhantes. Não fale sobre estilos musicais, instrumentos ou batidas na letra. Escreva somente sobre o estabelecimento, sua marca, produtos, serviços e informações fornecidas pelo cliente. A letra deve soar como uma propaganda cantada, com linguagem natural, rimas coerentes e refrão marcante.
-Retorne somente a letra, sem explicações ou comentários.
-`,
+Você é um compositor profissional de músicas personalizadas brasileiras.
+Crie uma letra ORIGINAL em português brasileiro, com rimas naturais, ritmo e um refrão marcante.
+${orientacoesTipo[tipo]}
+Use o nome ou identificação informado pelo cliente exatamente como fornecido, quando fizer sentido para a ocasião.
+Use somente os dados fornecidos. Não invente fatos, nomes, datas, preços ou informações.
+O tema e o título devem orientar a mensagem da letra.
+A letra deve ser curta e adequada à duração solicitada: 30 ou 60 segundos.
+O estilo musical é orientação exclusiva para a geração do áudio. Não transforme o nome do gênero em assunto da letra.
+Retorne somente a letra, sem explicacoes ou comentarios.`,
       input: `
-Nome do estabelecimento: ${nome}
+Nome ou identificacao: ${nome}
 Tema ou título: ${titulo}
 Informações fornecidas: ${descricao}
 Estilo musical: ${estilo}
@@ -2537,6 +2550,11 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
   let pastaTempJingle = null;
 
   try {
+    const tipo = String(req.body?.tipo || "comercial").trim();
+    const tiposMusicais = ["comercial", "aniversario", "homenagem", "casamento", "evento", "livre"];
+    if (!tiposMusicais.includes(tipo)) {
+      return res.status(400).json({ erro: "Escolha uma categoria válida." });
+    }
     const nome = String(req.body?.nome || "").trim().slice(0, 80);
     const descricao = String(req.body?.descricao || "").trim().slice(0, 1500);
     const estilo = String(req.body?.estilo || "").trim();
@@ -2548,7 +2566,7 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
 
     if (!nome || !descricao) {
       return res.status(400).json({
-        erro: "Informe o nome do estabelecimento e os detalhes do jingle."
+        erro: "Informe o nome ou identificação e os detalhes da música."
       });
     }
 
@@ -2565,31 +2583,36 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       return res.status(400).json({ erro: "Aprove a letra criada pela IA antes de gerar a música." });
     }
     const estilosMusicais = {
-      "sertanejo": ["Modern Brazilian sertanejo universitario, acoustic steel guitars, melodic electric guitar riffs, live drums, bass and catchy chorus."],
-      "forro": ["High-energy authentic northeastern Brazilian forro, fast 165-175 BPM, lively accordion and sanfona riffs, powerful zabumba, bright driving triangle, bouncy syncopated bass, explosive festive dance groove and joyful party atmosphere."],
-      "pagode": ["Authentic Brazilian pagode, swinging percussion, cavaquinho, banjo, pandeiro, tantan, repique de mao, surdo, warm bass and joyful roda de samba atmosphere."],
-      "gospel": ["Brazilian contemporary gospel praise, expressive piano, church organ, live drums, warm bass, melodic electric guitar and uplifting choir."],
-      "pop": ["Modern international-style pop production, catchy synthesizer hooks, polished drums, rhythmic bass, bright melodic layers and a strong commercial chorus."],
-      "funk": ["Traditional Rio de Janeiro funk carioca raiz, unmistakable tamborzao de baile rhythm, dry punchy drum-machine beat, deep rhythmic bass, syncopated caixa, classic tamborzinho patterns, raw street baile groove, repetitive infectious rhythm and energetic MC atmosphere. No EDM, no house, no techno, no electronic dance music."],
-      "eletronica": ["High-energy electronic dance music, powerful synthesizers, electronic kick, deep bass, rhythmic builds, melodic drops and festival atmosphere."],
-      "axe": ["Classic 1990s and 2000s Bahian axe music, authentic samba-reggae swing, lively 130-140 BPM groove, organic live carnival band, deep surdo, expressive timbal, repique, atabaques and hand percussion, unmistakable melodic guitarra baiana riffs and responses, lively brass section, warm grooving bass guitar, joyful Salvador street carnival atmosphere. No EDM, no house, no techno."],
-      "rock": ["Brazilian rock band sound, prominent electric guitars, memorable guitar riffs, live acoustic rock drums, strong bass, energetic performance and powerful chorus. Not metal."],
-      "disco": ["Classic 1970s and 1980s disco dance sound, steady four-on-the-floor beat, funky melodic bass, rhythmic strings, bright keyboards, rhythmic guitar and joyful dance atmosphere."]
+      "sertanejo": true,
+      "forro": true,
+      "pagode": true,
+      "pop": true,
+      "funk": true,
+      "gospel": true,
+      "eletronica": true,
+      "axe": true,
+      "disco": true,
+      "arrocha": true,
+      "piseiro": true,
+      "brega": true,
+      "tecnobrega": true,
+      "brega_funk": true,
+      "samba": true,
+      "pagode_baiano": true,
+      "lambada": true,
+      "reggae": true,
+      "rock": true,
+      "rap": true,
+      "trap": true,
+      "mpb": true,
+      "cumbia": true,
+      "bachata": true,
+      "merengue": true,
+      "bolero": true,
+      "vanerao": true,
+      "marchinha": true,
+      "frevo": true
     };
-
-    const estilosNegativos = {
-      "sertanejo": ["pagode percussion", "samba groove", "cavaquinho lead", "funk carioca", "heavy EDM"],
-      "forro": ["gaucho music", "vanera", "chamame", "milonga", "pagode", "samba", "reggae", "generic EDM", "house", "techno"],
-      "pagode": ["sertanejo", "forro", "funk carioca", "heavy rock", "EDM", "house", "techno"],
-      "gospel": ["baile funk", "heavy metal", "secular party music", "heavy electronic dance music"],
-      "pop": ["forro", "pagode", "sertanejo", "heavy metal", "traditional folk music"],
-      "funk": ["sertanejo", "forro", "pagode", "acoustic country", "heavy metal", "soft acoustic music", "EDM", "house", "techno", "trance", "electronic dance music"],
-      "eletronica": ["pagode", "samba", "forro", "acoustic sertanejo", "traditional country"],
-      "axe": ["sertanejo", "forro", "pagode", "heavy metal", "EDM", "house", "techno", "trance", "disco", "nightclub music"],
-      "rock": ["pagode", "forro", "sertanejo", "baile funk", "EDM", "disco"],
-      "disco": ["heavy metal", "hard rock", "forro", "sertanejo", "pagode", "baile funk", "modern EDM drops"]
-    };
-
 
     if (!estilosMusicais[estilo]) {
       return res.status(400).json({
@@ -2632,106 +2655,80 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
       });
     }
 
-    if (!process.env.BLUEMETAL_API_KEY) {
-      throw new Error("A integração de geração musical não está configurada.");
+    if (!process.env.USEAPI_TOKEN) {
+      throw new Error("A integracao Lyria 4 nao esta configurada.");
     }
 
-    const custo = 1;
+    const custo = 2;
 
-
-    const estilosVocais = {
-      "sertanejo": ["Expressive Brazilian sertanejo singing, emotional melodic phrasing and rich backing harmonies."],
-      "forro": ["Joyful high-energy northeastern Brazilian forro singing, fast lively rhythmic phrasing, animated delivery, festive catchy chorus and cheerful party spirit."],
-      "pagode": ["Joyful Brazilian pagode singing, smooth melodic voice, relaxed swing and group call-and-response."],
-      "gospel": ["Powerful heartfelt Brazilian gospel singing, emotional interpretation and uplifting choir harmonies."],
-      "pop": ["Modern expressive pop lead singing, clear melodic phrasing and catchy commercial chorus."],
-      "funk": ["Authentic Rio funk carioca MC delivery, rhythmic spoken-sung flow, confident baile chants, short catchy refrains, playful call-and-response and raw street party energy."],
-      "eletronica": ["Clear energetic melodic singing, modern pop phrasing and powerful dance chorus."],
-      "axe": ["Joyful expressive classic Bahian axe lead singing, melodic playful phrasing, warm festive interpretation, catchy sing-along chorus, lively group backing vocals, joyful crowd call-and-response and authentic 1990s Salvador Carnaval atmosphere."],
-      "rock": ["Confident expressive rock lead singing, energetic delivery and powerful melodic chorus."],
-      "disco": ["Joyful disco singing, rhythmic melodic phrasing, lively backing harmonies and dancefloor chorus."]
+    const direcoesEstilo = {
+      sertanejo: "Authentic modern Brazilian sertanejo universitario. Strong acoustic steel-string guitars, viola caipira, expressive melodic electric guitar, optional accordion accents, sertanejo rhythm section and emotional Brazilian country vocal. Do not turn into generic pop.",
+      forro: "Authentic Brazilian northeastern forro. Accordion sanfona leads the melody, zabumba drives the bass drum groove and triangle maintains the characteristic rhythm. Traditional lively pe de serra dance feel. No generic pop beat.",
+      pagode: "Authentic Brazilian pagode. Cavaquinho and banjo harmonies, pandeiro, tantan, reco-reco and repique de mao, swinging samba percussion, warm melodic bass and joyful roda de pagode groove.",
+      pop: "Contemporary Brazilian pop radio production. Strong pop drums, melodic bass, bright keyboards, synthesizers and clean electric guitars. Catchy modern pop melody, without regional folk instruments.",
+      funk: "Authentic Brazilian funk carioca. Characteristic tamborzao or modern baile funk beat, powerful electronic kick, syncopated caixa percussion, deep sub bass and rhythmic MC-style vocal phrasing. No forro or sertanejo groove.",
+      gospel: "Brazilian contemporary gospel worship. Expressive piano, Hammond organ, atmospheric keyboards, melodic electric guitar, live drums, bass and an uplifting worship chorus. Emotional devotional delivery, not secular pop.",
+      eletronica: "Electronic dance music EDM. Four-on-the-floor kick, powerful electronic bass, sidechain synthesizers, arpeggiators, electronic percussion, build-ups and energetic drops. Clearly electronic club production.",
+      axe: "Authentic Bahia axe music with Salvador carnival energy. Samba-reggae percussion, surdo, timbau, repique, agogo, rhythmic electric guitar and swinging bass. Joyful street carnival groove.",
+      disco: "Classic disco groove. Steady four-on-the-floor kick, funky octave bass, rhythmic clean guitar, orchestral strings, bright brass, handclaps and dancefloor energy. Vintage disco character.",
+      arrocha: "Authentic Brazilian arrocha romantico from Bahia, with a slow-to-midtempo swaying dance groove. Prominent expressive electronic keyboard playing sentimental melodic phrases, romantic electric guitar fills, deep steady bass, simple measured drum pattern and emotional melodic singing. The keyboard and arrocha groove must lead the arrangement. Do not use sertanejo acoustic guitar, viola caipira, sanfona, zabumba or forro rhythm. Do not turn into sertanejo or generic pop.",
+      piseiro: "Authentic modern Brazilian piseiro. Strong syncopated electronic keyboard riffs, punchy electronic bass, tight dance kick and percussion, repetitive infectious northeastern groove and energetic popular Brazilian vocal delivery. Keyboard riff must define the rhythm. Not forro pe de serra.",
+      brega: "Authentic Brazilian brega romantico. Sentimental keyboard melodies, expressive electric guitar, warm bass, straightforward romantic drum groove and dramatic heartfelt vocal delivery. Nostalgic popular romantic dance music, not sertanejo.",
+      tecnobrega: "Authentic Para tecnobrega from Belem. Electronic keyboard hooks, synthesized melodies, powerful programmed dance beat, electronic bass, bright synth textures and energetic aparelhagem party atmosphere. Clearly northern Brazilian tecnobrega, not generic EDM.",
+      brega_funk: "Authentic Recife brega funk. Distinctive syncopated brega funk percussion pattern, punchy electronic bass, dry kick, claps, playful keyboard stabs and danceable street-party groove. Not carioca tamborzao and not generic pop.",
+      samba: "Authentic Brazilian samba. Syncopated samba percussion, pandeiro, surdo, tamborim, cuica, cavaquinho and acoustic guitar, lively swinging groove and traditional samba melodic phrasing.",
+      pagode_baiano: "Authentic Bahia pagode baiano party groove. Powerful swingueira percussion, timbau, surdo, repique, handclaps, syncopated bass and energetic call-and-response vocals. Strong Salvador dance-party rhythm, distinct from Rio pagode.",
+      lambada: "Authentic Brazilian lambada dance music from northern Brazil. Fast swaying tropical rhythm, bright electric guitar melodic lines, syncopated percussion, lively bass and accordion or keyboard accents. Romantic tropical dance feel, not generic salsa.",
+      reggae: "Authentic reggae groove. Offbeat skank guitar and keyboard chops, deep rounded bass, one-drop drum pattern, relaxed percussion and laid-back melodic vocal phrasing. Keep the characteristic reggae offbeat pulse.",
+      rock: "Brazilian pop rock band sound. Distorted and clean electric guitars, electric bass, live acoustic drum kit, strong backbeat, guitar riffs and powerful melodic rock vocals. No regional dance rhythm.",
+      rap: "Brazilian hip-hop rap production. Strong programmed hip-hop drums, deep bass, sampled or keyboard textures and rhythmic spoken-rapped verses with clear flow. Keep vocals in rap phrasing rather than pop singing.",
+      trap: "Modern Brazilian trap. Rolling hi-hat patterns, deep 808 sub bass, sharp snare, sparse atmospheric synthesizers, dark melodic motifs and contemporary rhythmic trap vocal flow. Clearly trap production.",
+      mpb: "Brazilian musica popular brasileira. Organic acoustic guitar, piano, warm bass, subtle Brazilian percussion, sophisticated melodic harmony and expressive intimate Brazilian Portuguese singing. Elegant live musicianship.",
+      cumbia: "Authentic Latin American cumbia dance rhythm. Repetitive syncopated cumbia percussion, guiro, congas, bass tumbao, bright keyboard or accordion melodic phrases and steady swaying dance groove. Clearly cumbia, not forro.",
+      bachata: "Authentic Dominican bachata. Bright requinto electric guitar melodic fills, syncopated bachata rhythm guitar, bongos, guira and warm bass. Romantic swaying four-beat groove with characteristic bachata guitar phrasing.",
+      merengue: "Authentic Dominican merengue. Fast steady dance pulse, prominent tambora drum, guira scraping rhythm, lively piano montuno, bright brass and energetic bass. Festive unmistakable merengue groove.",
+      bolero: "Traditional romantic Latin bolero. Slow measured rhythm, expressive nylon-string guitar, gentle piano, soft bass, subtle brushed percussion and intimate emotional vocal performance. Elegant serenade atmosphere, not sertanejo.",
+      vanerao: "Authentic southern Brazilian gaucho vanerao. Fast lively gaucho dance rhythm, prominent accordion gaita, guitar, bass and driving regional percussion. Strong baile gaucho pulse and characteristic southern Brazilian melodic phrasing.",
+      marchinha: "Traditional Brazilian carnival marchinha. Bright brass band, tuba bass, snare drum, cymbals, cheerful marching two-beat rhythm, playful melody and festive bloco de carnaval atmosphere.",
+      frevo: "Authentic Pernambuco frevo de rua. Extremely energetic brass ensemble with trumpets, trombones and saxophones, fast snare and bass drum, agile syncopated frevo rhythm and exuberant carnival street-band melody."
     };
 
+    const direcaoMusical = direcoesEstilo[estilo];
 
-    const estilosComVoz = [
-      ...estilosMusicais[estilo],
-      ...(estilosVocais[estilo] || [
-        "expressive Brazilian Portuguese lead singing",
-        "catchy commercial chorus"
-      ]),
-      voz === "feminina" ? "clear natural female lead voice" : "clear natural male lead voice",
-      "accurately pitched vocals in the musical key",
-      "stable vocal intonation and controlled melodic notes",
-      "lead vocal melody follows the instrumental harmony and chord progression",
-      "precise vocal timing tightly locked to the instrumental beat",
-      "every syllable naturally aligned with the musical meter",
-      "consistent tempo without rushing or dragging the lyrics",
-      "natural melodic phrasing with clear beginnings and endings",
-      "professional balanced lead vocal clearly integrated with the instruments",
-      "Brazilian Portuguese lyrics with clear intelligible pronunciation"
-    ];
-    const prefixoBase = [
-      "Professional catchy commercial jingle in Brazilian Portuguese.",
-      "Genre: " + estilo + ".",
-      "Lead vocal: " + (voz === "feminina" ? "female" : "male") + ".",
-      "Business: " + nome + ".",
-      "Create a memorable melody, professional arrangement and clear natural singing.",
-      "Use accurate Brazilian Portuguese pronunciation and keep vocals prominent.",
-      entrada === "cantando"
-        ? "Start singing immediately."
-        : "Use a short instrumental intro.",
-      "Sing the exact lyrics below without changing or inventing words:"
-    ].join("\n");
-
-    const limitePrompt = 2000;
-
-    const direcoesJingle = {
-      "sertanejo": "Modern Brazilian sertanejo universitario, acoustic steel guitars, electric guitar riffs, live drums, bass and catchy melodic chorus.",
-      "forro": "Fast authentic northeastern Brazilian forro, 165-175 BPM, dominant lively accordion and sanfona riffs, powerful zabumba, bright nonstop triangle, bouncing syncopated bass, explosive dance rhythm and joyful festa junina energy.",
-      "pagode": "Authentic Brazilian pagode, swinging percussion, cavaquinho, banjo, pandeiro, tantan, repique, surdo, warm bass and joyful group responses.",
-      "gospel": "Brazilian contemporary gospel praise, expressive piano, church organ, live drums, warm bass, melodic guitar and uplifting choir.",
-      "pop": "Modern catchy commercial pop, bright synthesizers, polished pop drums, melodic bass, rhythmic layers and memorable radio-friendly chorus.",
-      "funk": "High-energy Brazilian funk carioca baile, very fast driving tamborzao groove, rapid syncopated percussion in double-time, punchy kick and caixa, powerful deep bouncing bass, infectious repetitive baile rhythm, energetic Brazilian MC vocal phrasing. Use aggressive dubstep-style wobble bass texture only, while keeping the Brazilian funk beat fast, direct and danceable. Never use slow half-time dubstep rhythm, slow breakdowns or sluggish beats.",
-      "eletronica": "High-energy electronic dance music, powerful synthesizers, electronic kick, deep bass, driving groove, builds and melodic drops.",
-      "axe": "Classic 1990s and 2000s Brazilian Bahia axe, authentic samba-reggae swing, lively organic carnival percussion, surdo, timbal, repique, atabaques, bright melodic guitarra baiana riffs, live brass section, grooving bass guitar, joyful melodic chorus and crowd singing together, unmistakable Salvador Carnaval street band sound, around 130-140 BPM. No electronic dance beat, no EDM, no house, no techno.",
-      "rock": "Brazilian rock band, prominent electric guitars, memorable riffs, live rock drums, strong bass and energetic melodic chorus. Not metal.",
-      "disco": "Classic 1970s and 1980s disco, steady four-on-the-floor beat, funky bass, rhythmic strings, bright keyboards, rhythmic guitar and joyful dance atmosphere."
+    const orientacaoComposicao = {
+      comercial: "Create a professional Brazilian commercial jingle focused on promoting the brand, products and services.",
+      aniversario: "Create a joyful and emotional personalized birthday song celebrating the person and making them feel special.",
+      homenagem: "Create a heartfelt and emotional tribute song, expressing affection, admiration and sincere feelings.",
+      casamento: "Create a romantic and emotional wedding song celebrating the couple, their love story and their union.",
+      evento: "Create an energetic and memorable song celebrating the event and its occasion.",
+      livre: "Create an original personalized song faithfully expressing the theme, story and emotions described by the customer."
     };
-
-    const direcaoEstilo = direcoesJingle[estilo] || "";
 
     const instrucoesBase = [
-      `Brazilian ${estilo} commercial jingle.`,
-      `Lead vocal: ${voz === "feminina" ? "female" : "male"}.`,
-      `Business: ${nome}.`,
-      "MUSICAL STYLE: " + (estilosMusicais[estilo]?.[0] || ""),
-      "VOCAL STYLE: " + (estilosVocais[estilo]?.[0] || "Brazilian Portuguese singing."),
-      "Avoid mixing genres: " + (estilosNegativos[estilo] || []).slice(0, 5).join(", ") + ".",
-      entrada === "cantando" ? "Start singing immediately." : "Short instrumental intro, then sing.",
-      "Sing the exact lyrics in Brazilian Portuguese.",
-      "Pronounce every word and syllable clearly and naturally. Do not merge, swallow, rush, add, omit or repeat words.",
-      "Keep vocals clear and prominent. Never sing instructions."
-    ].filter(Boolean);
+      orientacaoComposicao[tipo],
+      "STRICT MUSICAL STYLE: " + direcaoMusical,
+      "The selected genre must remain unmistakable from beginning to end.",
+      "Do not blend this genre with another musical genre.",
+      "Do not replace its characteristic rhythm or instruments with generic pop music.",
+      "Brazilian Portuguese sung vocals, natural pronunciation and clear articulation.",
+      voz === "feminina"
+        ? "Lead singer: Brazilian female voice with emotional delivery appropriate to the song."
+        : "Lead singer: Brazilian male voice with emotional delivery appropriate to the song.",
+      "Name or person: " + nome + ".",
+      "Main subject and story: " + descricao + ".",
+      entrada === "cantando"
+        ? "Start singing immediately."
+        : "Use a short instrumental intro before the vocals.",
+      "Sing the supplied lyrics exactly. Do not invent, omit or change words.",
+      "Create a memorable melody and professional studio-quality mix appropriate to the occasion."
+    ];
+    const promptVersao1 = instrucoesBase.concat([
+      "VERSION 1: Create an original catchy melody, chord progression and complete arrangement."
+    ]).join(" ");
 
-    const blocoLetra = "[LYRICS START]\n" + letra + "\n[LYRICS END]";
-
-    const promptVersao1 =
-      instrucoesBase.concat([
-        "VERSION 1: Original catchy melody and bright arrangement."
-      ]).join("\n") + "\n" + blocoLetra;
-
-    const promptVersao2 =
-      instrucoesBase.concat([
-        "VERSION 2: Completely different melody, chords and arrangement. Keep the same genre and lyrics."
-      ]).join("\n") + "\n" + blocoLetra;
-
-    if (letra.length > 1000) {
-      throw new Error("A letra deve ter no máximo 1000 caracteres.");
-    }
-
-    if (promptVersao1.length > limitePrompt || promptVersao2.length > limitePrompt) {
-      throw new Error("A letra ultrapassa o espaço disponível. Reduza um pouco o texto.");
-    }
+    const promptVersao2 = instrucoesBase.concat([
+      "VERSION 2: Create a completely different melody, chord progression, vocal phrasing and instrumental arrangement from version 1. Keep the same lyrics and selected genre. This must be a new composition, never a shortened copy or edit of version 1."
+    ]).join(" ");
 
     await consumirCreditos(usuarioId, custo);
     creditosConsumidos = custo;
@@ -2740,84 +2737,93 @@ app.post("/api/gerar-jingle-musical", async (req, res) => {
     );
 
     async function gerarVersaoCompleta(prompt, numero) {
+      const cabecalhosUseAPI = {
+        "Authorization": "Bearer " + process.env.USEAPI_TOKEN,
+        "Content-Type": "application/json"
+      };
+
+      console.log("Iniciando Lyria 4 - versao " + numero);
+
       const resposta = await fetch(
-        "https://api.bluemetal.ai/v1/music/generations",
+        "https://api.useapi.net/v1/flowmusic/music",
         {
           method: "POST",
-          headers: {
-            "Authorization": "Bearer " + process.env.BLUEMETAL_API_KEY,
-            "Content-Type": "application/json",
-            "Idempotency-Key": crypto.randomUUID()
-          },
+          headers: cabecalhosUseAPI,
           body: JSON.stringify({
+            model: "lyria-4",
             prompt,
-            vocals: "full",
-            tier: "flagship",
-            format: "mp3"
+            lyrics: letra,
+            instrumental: false,
+            mode: "sync"
           })
         }
       );
 
-      if (!resposta.ok) {
-        const erroAPI = await resposta.text();
-        console.error("ERRO BLUEMETAL VERSÃO " + numero + ":", resposta.status, erroAPI.slice(0, 1000));
-        throw new Error("Não foi possível iniciar a geração da versão " + numero + ".");
+      if (!resposta.ok && resposta.status !== 202) {
+        const detalhe = await resposta.text();
+        console.error("Erro UseAPI versao " + numero + ":", resposta.status, detalhe.slice(0, 1000));
+        throw new Error("A Lyria 4 nao conseguiu iniciar a versao " + numero + ".");
       }
 
       let resultado = await resposta.json();
 
-      if (!resultado.id) {
-        throw new Error("A plataforma não retornou o identificador da versão " + numero + ".");
+      if (!resultado.jobid && resultado.status !== "completed") {
+        throw new Error("A UseAPI nao retornou o identificador da versao " + numero + ".");
       }
 
-      let intervalo = 2000;
       const inicioGeracao = Date.now();
 
-      while (resultado.status !== "succeeded") {
-        if (resultado.status === "failed" || resultado.status === "canceled") {
-          throw new Error("A geração da versão " + numero + " falhou.");
+      while (resultado.status !== "completed") {
+        if (resultado.status === "failed") {
+          throw new Error("A geracao da versao " + numero + " falhou na Lyria 4.");
         }
 
-        if (Date.now() - inicioGeracao > 5 * 60 * 1000) {
-          throw new Error("A geração da versão " + numero + " demorou mais que o esperado.");
+        if (!resultado.jobid) {
+          throw new Error("Identificador da versao " + numero + " nao encontrado.");
         }
 
-        await new Promise(resolve => setTimeout(resolve, intervalo));
+        if (Date.now() - inicioGeracao > 20 * 60 * 1000) {
+          throw new Error("A geracao da versao " + numero + " demorou mais que vinte minutos.");
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 10000));
 
         const consulta = await fetch(
-          "https://api.bluemetal.ai/v1/music/generations/" + encodeURIComponent(resultado.id),
-          {
-            method: "GET",
-            headers: {
-              "Authorization": "Bearer " + process.env.BLUEMETAL_API_KEY
-            }
-          }
+          "https://api.useapi.net/v1/flowmusic/jobs/" +
+            encodeURIComponent(resultado.jobid),
+          { headers: cabecalhosUseAPI }
         );
 
         if (!consulta.ok) {
-          throw new Error("Não foi possível consultar a versão " + numero + ".");
+          const detalhe = await consulta.text();
+          console.error("Erro ao consultar Lyria versao " + numero + ":", consulta.status, detalhe.slice(0, 500));
+          throw new Error("Nao foi possivel consultar a versao " + numero + ".");
         }
 
         resultado = await consulta.json();
-        intervalo = Math.min(intervalo + 1000, 5000);
       }
 
-      const urlAudio = resultado.audio?.url;
+      const clipGerado = resultado.clips?.[0];
 
-      if (!urlAudio) {
-        throw new Error("A plataforma não disponibilizou a versão " + numero + ".");
+      if (!clipGerado?.clip) {
+        throw new Error("A Lyria 4 nao disponibilizou a versao " + numero + ".");
       }
 
-      const download = await fetch(urlAudio);
+      const download = await fetch(
+        "https://api.useapi.net/v1/flowmusic/music/download?id=" +
+          encodeURIComponent(clipGerado.clip) +
+          "&format=mp3",
+        { headers: cabecalhosUseAPI }
+      );
 
       if (!download.ok) {
-        throw new Error("Não foi possível baixar a versão " + numero + ".");
+        throw new Error("Nao foi possivel baixar a versao " + numero + ".");
       }
 
       const audio = Buffer.from(await download.arrayBuffer());
 
       if (!audio.length) {
-        throw new Error("A versão " + numero + " retornou vazia.");
+        throw new Error("A versao " + numero + " retornou vazia.");
       }
 
       return audio;
