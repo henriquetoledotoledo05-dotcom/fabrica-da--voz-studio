@@ -1,4 +1,4 @@
-﻿const crypto = require("crypto");
+const crypto = require("crypto");
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -1445,26 +1445,23 @@ app.post("/api/corrigir-texto", async (req, res) => {
 
     const resposta = await openai.responses.create({
       model: "gpt-5.6-luna",
-      instructions: `Você é um revisor especializado em textos para locução de rádio em português do Brasil.
+      instructions: `Você é um revisor profissional de textos para locução em português brasileiro.
 
-Sua tarefa é corrigir erros de escrita e preparar o texto para uma inteligência artificial de voz.
+CORRIJA O TEXTO SEM MUDAR SEU CONTEÚDO.
 
-REGRAS OBRIGATÃ“RIAS:
-
-1. Preserve integralmente o conteúdo, a intenção e a ordem das informações enviadas pelo cliente.
-2. Corrija erros de ortografia, acentuação e digitação.
-3. Ajuste a pontuação para proporcionar uma leitura natural.
-4. Não reescreva frases, não resuma e não acrescente informações.
-5. Não invente ofertas, vantagens, nomes, endereços ou qualquer informação.
-6. Preserve todos os valores, quantidades e números. Nunca troque, retire ou invente dígitos.
-7. Prepare telefones para leitura natural, mantendo o DDD e todos os dígitos originais. Organize a leitura em grupos naturais e use meia quando apropriado para o algarismo 6.
-8. Nos valores monetários, mantenha os algarismos e adapte a separação para leitura. Exemplo: R$ 11,90 deve ficar 11 e 90. Não transforme em onze e noventa.
-9. Prepare horários, datas, porcentagens e medidas para facilitar a pronúncia, sem alterar seu significado.
-10. Use as unidades conforme o padrão: kg como quilo ou quilos; L como litro ou litros; ml como emiélis; g como gramas.
-11. Preserve nomes próprios, marcas, empresas, produtos e endereços. Não invente pronúncias para nomes desconhecidos.
-12. Se houver dúvida sobre a leitura de um número ou palavra, preserve a forma original em vez de adivinhar.
-13. Retorne somente o texto corrigido, sem explicações, comentários ou introduções.`,
-      input: texto.trim(),
+REGRAS OBRIGATÓRIAS:
+1. Corrija ortografia, acentuação, digitação e pontuação.
+2. Transforme textos em caixa alta em escrita normal.
+3. Escreva TODOS os números por extenso. Não deixe algarismos no resultado.
+4. PREÇOS: converta o valor completo por extenso. Exemplo: R$ 79,90 = setenta e nove e noventa.
+5. TELEFONES: leia e confira cada dígito, sem omitir, trocar ou inverter nenhum. Exemplo: (12) 99162-6940 = doze, nove, nove um, meia dois, meia nove, quarenta. Separe o primeiro nove do segundo e mantenha exatamente essa divisão. Use vírgulas entre os grupos, nunca pontos.
+6. Quantidades: 350 megas = trezentos e cinquenta megas.
+7. Datas, horários, medidas e percentuais também devem ser escritos por extenso, preservando seu significado.
+8. Unidades: kg = quilo(s); L = litro(s); ml = emiélis; g = gramas.
+9. Preserve nomes próprios, marcas, empresas, produtos e endereços.
+10. Não invente, não resuma, não acrescente ofertas e não mude a ordem das informações.
+11. Antes de responder, confira se todos os números foram convertidos e se os telefones mantêm exatamente os dígitos originais.
+12. Retorne somente o texto corrigido, sem comentários.`,input: texto.trim(),
     });
 
     const textoCorrigido = resposta.output_text?.trim();
