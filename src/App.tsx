@@ -4,6 +4,7 @@ import './App.css'
 import './ThemePremium.css'
 import './Redesign.css'
 import { supabase } from './supabase'
+import CheckoutCreditos from './CheckoutCreditos'
 
 import noahLocutor from './assets/noah-locutor.png'
 import ninaLocutora from './assets/nina-locutora-1.png'
@@ -67,6 +68,7 @@ function App() {
   const [ultimaGeracao, setUltimaGeracao] = useState<{ texto: string; voiceId: string; estilo: string; instrucaoPersonalizada: string; reverb: boolean; volumeReverb: number } | null>(null)
   const [carregandoCreditos, setCarregandoCreditos] = useState(false)
   const [mostrarCompraCreditos, setMostrarCompraCreditos] = useState(false)
+  const [pacoteSelecionadoCheckout, setPacoteSelecionadoCheckout] = useState<{creditos:number; preco:string; destaque?:boolean} | null>(null)
   const [mostrarCadastro, setMostrarCadastro] = useState(false)
   const [nomeCadastro, setNomeCadastro] = useState('')
   const [emailCadastro, setEmailCadastro] = useState('')
@@ -4373,7 +4375,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                     </div>
                     <button
                       type="button"
-                      onClick={() => iniciarPagamento(pacote)}
+                      onClick={() => setPacoteSelecionadoCheckout(pacote)}
                       style={{
                         width: '100%',
                         padding: '12px',
@@ -4405,7 +4407,12 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                   fontSize: '13px'
                 }}
               >
-                💳 O pagamento será integrado depois. Esta tela já está pronta com os pacotes de créditos.
+              {pacoteSelecionadoCheckout && (
+                <CheckoutCreditos
+                  pacote={pacoteSelecionadoCheckout}
+                  onClose={() => setPacoteSelecionadoCheckout(null)}
+                />
+              )}
               </div>
             </div>
           </div>

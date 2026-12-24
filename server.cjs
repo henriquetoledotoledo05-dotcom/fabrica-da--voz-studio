@@ -1,8 +1,8 @@
-const crypto = require("crypto");
+﻿const crypto = require("crypto");
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const { MercadoPagoConfig, Preference } = require("mercadopago");
+const { MercadoPagoConfig, Preference, Payment } = require("mercadopago");
 const { createClient } = require("@supabase/supabase-js");
 const OpenAI = require("openai");
 const ffmpegPath = require("ffmpeg-static");
@@ -223,6 +223,147 @@ function validarAssinaturaMercadoPago(req, dataId) {
   return crypto.timingSafeEqual(esperado, recebido);
 }
 
+
+const paymentClient = new Payment(mercadoPagoClient);
+
+app.post("/api/criar-pagamento-direto", async (req, res) => {
+  try {
+    const { pacote, formData } = req.body || {};
+    const pacoteSelecionado = PACOTES_CREDITOS[pacote];
+
+    if (!pacoteSelecionado) {
+      return res.status(400).json({ erro: "Pacote de créditos inválido." });
+    }
+
+    const authHeader = req.headers.authorization || "";
+    if (!authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({ erro: "Usuário não autenticado." });
+    }
+
+    const accessToken = authHeader.replace("Bearer ", "");
+    const { data: { user }, error } =
+      await supabaseAdmin.auth.getUser(accessToken);
+
+    if (error || !user) {
+      return res.status(401).json({ erro: "Sessão do usuário inválida." });
+    }
+
+    if (!process.env.MERCADOPAGO_ACCESS_TOKEN) {
+      return res.status(500).json({ erro: "Mercado Pago não configurado." });
+    }
+
+    if (!formData || typeof formData !== "object") {
+      return res.status(400).json({ erro: "Dados do pagamento ausentes." });
+    }
+
+    const metodo = String(formData.payment_method_id || "").toLowerCase();
+
+    if (!metodo) {
+      return res.status(400).json({ erro: "Método de pagamento não informado." });
+    }
+
+    const ehPix = metodo === "pix";
+    const tipoPagamento = ehPix
+      ? "bank_transfer"
+      : String(formData.payment_type_id || "credit_card");
+
+    if (!ehPix && !formData.token) {
+      return res.status(400).json({ erro: "Token do cartão não informado." });
+    }
+
+    const valor = Number(pacoteSelecionado.valor).toFixed(2);
+
+    const paymentMethod = { id: metodo, type: tipoPagamento };
+
+    if (!ehPix) {
+      paymentMethod.token = formData.token;
+      paymentMethod.installments = Number(formData.installments || 1);
+
+      if (formData.issuer_id) {
+        paymentMethod.issuer_id = String(formData.issuer_id);
+      }
+    }
+
+    const corpoOrder = {
+      type: "online",
+      processing_mode: "automatic",
+      total_amount: valor,
+      external_reference: `${user.id}_${pacote}`,
+      description: `${pacoteSelecionado.titulo} - Fábrica da Voz`,
+      payer: {
+        email: user.email,
+        ...(formData.payer?.first_name
+          ? { first_name: String(formData.payer.first_name) } : {}),
+        ...(formData.payer?.last_name
+          ? { last_name: String(formData.payer.last_name) } : {}),
+        ...(formData.payer?.identification?.type &&
+            formData.payer?.identification?.number
+          ? {
+              identification: {
+                type: String(formData.payer.identification.type),
+                number: String(formData.payer.identification.number),
+              },
+            }
+          : {}),
+      },
+      transactions: {
+        payments: [{
+          amount: valor,
+          payment_method: paymentMethod,
+        }],
+      },
+
+    };
+
+    const chaveIdempotencia =
+      String(req.headers["x-idempotency-key"] || "").trim() ||
+      crypto.randomUUID();
+
+    const respostaMP = await fetch("https://api.mercadopago.com/v1/orders", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.MERCADOPAGO_ACCESS_TOKEN}`,
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": chaveIdempotencia,
+      },
+      body: JSON.stringify(corpoOrder),
+    });
+
+    const order = await respostaMP.json();
+
+    if (!respostaMP.ok) {
+      console.error("ERRO ORDERS API DETALHADO:", respostaMP.status, JSON.stringify(order.errors || order, null, 2));
+      return res.status(respostaMP.status).json({
+        erro: order.message || "Mercado Pago não conseguiu criar o pagamento.",
+        detalhes: order.cause || null,
+      });
+    }
+
+    const pagamento = order.transactions?.payments?.[0] || {};
+    const metodoResposta = pagamento.payment_method || {};
+
+    return res.json({
+      id: order.id,
+      status: order.status,
+      status_detail: order.status_detail,
+      payment_id: pagamento.id,
+      payment_status: pagamento.status,
+      payment_status_detail: pagamento.status_detail,
+      point_of_interaction: {
+        transaction_data: {
+          qr_code: metodoResposta.qr_code || null,
+          qr_code_base64: metodoResposta.qr_code_base64 || null,
+          ticket_url: metodoResposta.ticket_url || null,
+        },
+      },
+    });
+  } catch (erro) {
+    console.error("Erro ao criar pagamento direto:", erro);
+    return res.status(500).json({
+      erro: erro.message || "Não foi possível criar o pagamento.",
+    });
+  }
+});
 app.post("/api/mercadopago/webhook", async (req, res) => {
   try {
     console.log("");
@@ -381,12 +522,19 @@ app.post("/api/mercadopago/webhook", async (req, res) => {
     let userId = "";
     let pacote = "";
 
-    // O fluxo atual grava: UUID|pacote
+    // Compatibilidade com Checkout Pro antigo e Orders API nova.
     const separador = externalReference.indexOf("|");
 
     if (separador > 0) {
       userId = externalReference.slice(0, separador).trim();
       pacote = externalReference.slice(separador + 1).trim();
+    } else {
+      const correspondencia = externalReference.match(/^(.+)_(credito(?:1|10|50|100))$/);
+
+      if (correspondencia) {
+        userId = correspondencia[1].trim();
+        pacote = correspondencia[2].trim();
+      }
     }
 
     if ((!userId || !pacote) && metadata) {
@@ -505,7 +653,7 @@ app.use(
       callback(null, true);
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Idempotency-Key"],
     credentials: false,
   })
 );
@@ -4997,6 +5145,10 @@ process.on(
   "SIGTERM",
   () => encerrarServidor("SIGTERM")
 );
+
+
+
+
 
 
 
