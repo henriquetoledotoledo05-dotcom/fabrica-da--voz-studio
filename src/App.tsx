@@ -3864,7 +3864,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', marginBottom: '24px' }}>
               <div role="button" tabIndex={0} onClick={() => setPacoteVinhetasRadio('jovem')} style={{ padding: '20px', textAlign: 'left', borderRadius: '14px', border: pacoteVinhetasRadio === 'jovem' ? '2px solid #c084fc' : '1px solid #59436e', background: pacoteVinhetasRadio === 'jovem' ? 'rgba(147,51,234,0.20)' : '#171321', color: '#fff', cursor: 'pointer' }}>
                 <img src="/capa-jovem-premium.png" alt="Capa do Pacote Jovem" style={{ width: "100%", height: "210px", objectFit: "contain", display: "block", marginBottom: "10px", borderRadius: "10px" }} />
-                <div onClick={(e) => e.stopPropagation()} style={{ marginTop: "14px" }}><div style={{ color: "#cbd5e1", fontSize: "12px", marginBottom: "6px", fontWeight: 700 }}>OUVIR DEMONSTRATIVO FIXO</div><audio controls preload="none" src="/demo-pacote-jovem-v2.mp3" style={{ width: "100%" }} /></div>
+                <div onClick={(e) => e.stopPropagation()} style={{ marginTop: "14px" }}><div style={{ color: "#cbd5e1", fontSize: "12px", marginBottom: "6px", fontWeight: 700 }}>OUVIR DEMONSTRATIVO FIXO</div><audio controls preload="none" src="/demo-pacote-jovem-v3.mp3" style={{ width: "100%" }} /></div>
                 <div style={{ fontSize: '27px', marginBottom: '8px' }}>&#127897;</div>
                 <div style={{ fontWeight: 900, fontSize: '19px' }}>PACOTE JOVEM</div>
                 <div style={{ color: '#d8b4fe', marginTop: '7px', fontSize: '14px' }}>Locutor Gustavo</div>

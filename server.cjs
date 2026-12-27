@@ -3798,7 +3798,7 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
 
     const pacotesPermitidos = {
       jovem: {
-        pasta: path.join("radio ia", "eletronica"),
+        pasta: "vinhetas jovem",
         voz: "g2E836wHBXhsWq15NkoD"
       },
       gospel: {
