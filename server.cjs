@@ -2595,15 +2595,6 @@ Regras:
       // Comentário técnico.
       // =====================================================
 
-      if (usuarioId && regeneracaoConsumida) {
-        try {
-          await devolverRegeneracao(usuarioId);
-          console.log("Regeneracao devolvida apos falha na geracao.");
-        } catch (erroDevolucao) {
-          console.error("ERRO AO DEVOLVER REGENERACAO:", erroDevolucao);
-        }
-      }
-
       if (
         usuarioId &&
         creditosConsumidos > 0
