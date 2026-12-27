@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { initMercadoPago, Payment } from '@mercadopago/sdk-react';
 import { supabase } from './supabase';
 
@@ -149,6 +149,21 @@ export default function CheckoutCreditos({ pacote, onClose }: Props) {
             <Payment
               initialization={{ amount: valor }}
               customization={{
+                visual: {
+                  style: {
+                    theme: 'dark',
+                    customVariables: {
+                      textPrimaryColor: '#ffffff',
+                      textSecondaryColor: '#d1d5db',
+                      inputBackgroundColor: '#171827',
+                      formBackgroundColor: '#171827',
+                      baseColor: '#8b5cf6',
+                      outlinePrimaryColor: '#8b5cf6',
+                      outlineSecondaryColor: '#6b7280',
+                      inputFocusedBoxShadow: '0 0 0 2px rgba(139,92,246,0.25)'
+                    }
+                  }
+                },
                 paymentMethods: {
                   bankTransfer: 'all',
                   creditCard: 'all',
