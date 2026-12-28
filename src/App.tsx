@@ -2136,7 +2136,7 @@ const gerarVoz = async () => {
       return;
     }
 
-    if (!["jovem", "gospel", "natal"].includes(pacoteVinhetasRadio)) {
+    if (!["jovem", "gospel", "natal", "ano-novo"].includes(pacoteVinhetasRadio)) {
       alert("Selecione um pacote válido.");
       return;
     }
@@ -3855,7 +3855,9 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
           <p style={{ color: '#d6c8e8', marginTop: 0, lineHeight: 1.7 }}>
             {pacoteVinhetasRadio === 'natal'
               ? 'Escolha o pacote Natal: são 5 locuções completas na voz Leonardo, com trilhas natalinas diferentes e o nome da sua rádio no encerramento.'
-              : 'Escolha um pacote com 5 vinhetas prontas e personalize todas com o nome da sua emissora, mantendo as músicas, os efeitos e as vozes originais.'}
+              : pacoteVinhetasRadio === 'ano-novo'
+                ? 'Escolha o pacote Ano Novo: são 5 locuções completas na voz Alfredo, com trilhas especiais e o nome da sua rádio no encerramento.'
+                : 'Escolha um pacote com 5 vinhetas prontas e personalize todas com o nome da sua emissora, mantendo as músicas, os efeitos e as vozes originais.'}
           </p>
 
           <div style={{ marginTop: '28px', padding: '24px', border: '1px solid rgba(216,180,254,0.25)', borderRadius: '18px', background: 'linear-gradient(145deg, rgba(40,25,58,0.96), rgba(18,14,25,0.98))' }}>
@@ -3890,6 +3892,19 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
                 <div style={{ color: '#86efac', marginTop: '7px', fontSize: '14px' }}>Locutor Leonardo</div>
                 <div style={{ color: '#cbd5e1', marginTop: '8px', fontSize: '13px' }}>5 locuções completas com trilhas natalinas diferentes e o nome da sua rádio no final.</div>
                 <div style={{ color: '#86efac', fontWeight: 800, marginTop: '12px' }}>{pacoteVinhetasRadio === 'natal' ? '✓ PACOTE SELECIONADO' : 'Selecionar pacote'}</div>
+              </div>
+
+              <div role="button" tabIndex={0} onClick={() => setPacoteVinhetasRadio('ano-novo')} style={{ padding: '20px', textAlign: 'left', borderRadius: '14px', border: pacoteVinhetasRadio === 'ano-novo' ? '2px solid #fbbf24' : '1px solid #66512e', background: pacoteVinhetasRadio === 'ano-novo' ? 'rgba(217,153,27,0.18)' : '#17150f', color: '#fff', cursor: 'pointer' }}>
+                <img src="/capa-ano-novo-premium.png" alt="Capa do Pacote Ano Novo" style={{ width: "100%", height: "210px", objectFit: "contain", display: "block", marginBottom: "10px", borderRadius: "10px" }} />
+                <div onClick={(e) => e.stopPropagation()} style={{ marginTop: "14px" }}>
+                  <div style={{ color: "#cbd5e1", fontSize: "12px", marginBottom: "6px", fontWeight: 700 }}>OUVIR DEMONSTRATIVO FIXO</div>
+                  <audio controls preload="none" src="/demo-pacote-ano-novo.mp3" style={{ width: "100%" }} />
+                </div>
+                <div style={{ fontSize: '27px', marginBottom: '8px' }}>&#127878;</div>
+                <div style={{ fontWeight: 900, fontSize: '19px' }}>PACOTE ANO NOVO</div>
+                <div style={{ color: '#fcd34d', marginTop: '7px', fontSize: '14px' }}>Locutor Alfredo</div>
+                <div style={{ color: '#cbd5e1', marginTop: '8px', fontSize: '13px' }}>5 locuções completas com trilhas especiais para a virada e o nome da sua rádio no final.</div>
+                <div style={{ color: '#fcd34d', fontWeight: 800, marginTop: '12px' }}>{pacoteVinhetasRadio === 'ano-novo' ? '✓ PACOTE SELECIONADO' : 'Selecionar pacote'}</div>
               </div>
             </div>
 

@@ -3808,6 +3808,10 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
       natal: {
         pasta: path.join("trilhas", "natal"),
         voz: "UaeEQHfiDI8l58WWXiwS"
+      },
+      "ano-novo": {
+        pasta: "vinhetas ano novo novas",
+        voz: "x724yrPZYJi77baQl5Ns"
       }
     };
 
@@ -3960,7 +3964,7 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
     }
 
     // PACOTES JOVEM E GOSPEL - cinco locucoes completas
-    if (pacote === "jovem" || pacote === "gospel") {
+    if (pacote === "jovem" || pacote === "gospel" || pacote === "ano-novo") {
       const roteiros = {
         jovem: [
           "A energia que contagia, a m\u00fasica que conecta e a sintonia que n\u00e3o para! " + nome + "!",
@@ -3975,6 +3979,13 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
           "Aqui a adora\u00e7\u00e3o toca a alma, fortalece a f\u00e9 e nos aproxima ainda mais de Deus! " + nome + "!",
           "Em cada louvor, uma mensagem. Em cada palavra, uma b\u00ean\u00e7\u00e3o. Que Deus aben\u00e7oe voc\u00ea! " + nome + "!",
           "Declare sua f\u00e9, fortale\u00e7a sua esperan\u00e7a e permita que a presen\u00e7a de Deus ilumine seu caminho! " + nome + "!"
+        ],
+        "ano-novo": [
+          "A contagem regressiva começou! Vem aí um novo ano, cheio de música, alegria e boas energias! " + nome + "!",
+          "Prepare o coração, aumente o som e celebre! O Ano Novo chegou com tudo na sua programação! " + nome + "!",
+          "Novos sonhos, novas conquistas e muita música! Que venha um ano extraordinário! " + nome + "!",
+          "É tempo de renovar as esperanças e comemorar a vida! Feliz Ano Novo, com muita paz e alegria! " + nome + "!",
+          "A festa não pode parar! Entre no clima da virada e comece o novo ano na melhor sintonia! " + nome + "!"
         ]
       };
 
