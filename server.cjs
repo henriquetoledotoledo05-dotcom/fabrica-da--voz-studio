@@ -3388,24 +3388,86 @@ async function mixarVinhetaRadioIA(audioBuffer, estilo, trilhasUsadas, efeitosUs
 }
 async function mixarVinhetaPacoteNatal(audioBuffer, caminhoTrilha) {
   if (!Buffer.isBuffer(audioBuffer) || !audioBuffer.length) {
-    throw new Error("?udio da locu??o natalina vazio.");
+    throw new Error("Audio da locucao vazio.");
   }
 
   if (!fs.existsSync(caminhoTrilha)) {
-    throw new Error("Trilha natalina n?o encontrada.");
+    throw new Error("Trilha nao encontrada.");
+  }
+
+  const diretorioTemporario = fs.mkdtempSync(
+    path.join(os.tmpdir(), "fabrica-pacote-fade-")
+  );
+
+  try {
+    const caminhoVoz = path.join(diretorioTemporario, "voz.mp3");
+    fs.writeFileSync(caminhoVoz, audioBuffer);
+
+    const duracaoVoz = await obterDuracao(caminhoVoz);
+    const atrasoVoz = 1.5;
+    const segundosCauda = 3;
+    const inicioFade = atrasoVoz + duracaoVoz;
+    const duracaoTotal = inicioFade + segundosCauda;
+
+    return await new Promise((resolve, reject) => {
+      const processo = spawn(ffmpegPath, [
+        "-hide_banner", "-loglevel", "error",
+        "-i", "pipe:0",
+        "-stream_loop", "-1", "-i", caminhoTrilha,
+        "-filter_complex",
+        "[0:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=1.15,adelay=1500|1500,apad=pad_dur=3[voz];" +
+        "[1:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.32,atrim=duration=" + duracaoTotal + ",afade=t=out:st=" + inicioFade + ":d=3[trilha];" +
+        "[voz][trilha]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[out]",
+        "-map", "[out]",
+        "-c:a", "libmp3lame",
+        "-b:a", "192k",
+        "-ar", "44100",
+        "-ac", "2",
+        "-f", "mp3",
+        "pipe:1"
+      ]);
+
+      const partes = [];
+      let stderr = "";
+
+      processo.stdout.on("data", parte => partes.push(parte));
+      processo.stderr.on("data", parte => {
+        stderr += parte.toString();
+      });
+      processo.on("error", reject);
+      processo.stdin.on("error", erro => {
+        if (erro.code !== "EPIPE") reject(erro);
+      });
+      processo.on("close", codigo => {
+        const resultado = Buffer.concat(partes);
+
+        if (codigo === 0 && resultado.length > 0) {
+          resolve(resultado);
+        } else {
+          reject(new Error(stderr || "Falha na mixagem do pacote de radio."));
+        }
+      });
+
+      processo.stdin.end(audioBuffer);
+    });
+  } finally {
+    fs.rmSync(diretorioTemporario, {
+      recursive: true,
+      force: true
+    });
+  }
+}
+async function aplicarTratamentoRadioPacote(audioBuffer) {
+  if (!Buffer.isBuffer(audioBuffer) || !audioBuffer.length) {
+    throw new Error("Audio vazio para tratamento das vinhetas de radio.");
   }
 
   return new Promise((resolve, reject) => {
     const processo = spawn(ffmpegPath, [
       "-hide_banner", "-loglevel", "error",
       "-i", "pipe:0",
-      "-stream_loop", "-1", "-i", caminhoTrilha,
-      "-filter_complex",
-      "[0:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=1.15,adelay=1500|1500,apad=pad_dur=3[voz];" +
-      "[1:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.32[trilha];" +
-      "[voz][trilha]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[out]",
-      "-map", "[out]",
-      "-c:a", "libmp3lame",
+      "-af", "equalizer=f=3500:t=q:w=1:g=1.5,equalizer=f=8500:t=q:w=1.2:g=3,acompressor=threshold=0.125:ratio=2.5:attack=15:release=120:makeup=2,aecho=0.8:0.22:75:0.12,loudnorm=I=-14:TP=-1.5:LRA=7",
+      "-codec:a", "libmp3lame",
       "-b:a", "192k",
       "-ar", "44100",
       "-ac", "2",
@@ -3430,7 +3492,7 @@ async function mixarVinhetaPacoteNatal(audioBuffer, caminhoTrilha) {
       if (codigo === 0 && resultado.length > 0) {
         resolve(resultado);
       } else {
-        reject(new Error(stderr || "Falha na mixagem da vinheta natalina."));
+        reject(new Error(stderr || "Falha no tratamento da vinheta de radio."));
       }
     });
 
@@ -3884,8 +3946,8 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
           [trilhasDisponiveis[j], trilhasDisponiveis[i]];
       }
 
-      await consumirCreditos(usuarioId, 5);
-      creditosReservados = 5;
+      await consumirCreditos(usuarioId, 2);
+      creditosReservados = 2;
 
       diretorioTemporario = fs.mkdtempSync(
         path.join(os.tmpdir(), "fabrica-radio-natal-")
@@ -3929,10 +3991,11 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
           throw new Error("A locu??o natalina " + (i + 1) + " veio vazia.");
         }
 
-        const audioFinal = await mixarVinhetaPacoteNatal(
+        let audioFinal = await mixarVinhetaPacoteNatal(
           audioVoz,
           trilhasDisponiveis[i]
         );
+        audioFinal = await aplicarTratamentoRadioPacote(audioFinal);
 
         if (!audioFinal.length) {
           throw new Error("A mixagem da vinheta natalina " + (i + 1) + " ficou vazia.");
@@ -3959,7 +4022,7 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
 
       return res.json({
         vinhetas: vinhetasNatal,
-        creditosConsumidos: 5
+        creditosConsumidos: 2
       });
     }
 
@@ -4009,8 +4072,8 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
         [trilhas[i], trilhas[j]] = [trilhas[j], trilhas[i]];
       }
 
-      await consumirCreditos(usuarioId, 5);
-      creditosReservados = 5;
+      await consumirCreditos(usuarioId, 2);
+      creditosReservados = 2;
 
       diretorioTemporario = fs.mkdtempSync(
         path.join(os.tmpdir(), "fabrica-radio-" + pacote + "-")
@@ -4056,7 +4119,8 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
           throw new Error("A locucao " + (i + 1) + " veio vazia.");
         }
 
-        const audioFinal = await mixarVinhetaPacoteNatal(audioVoz, trilhas[i]);
+        let audioFinal = await mixarVinhetaPacoteNatal(audioVoz, trilhas[i]);
+        audioFinal = await aplicarTratamentoRadioPacote(audioFinal);
 
         if (!audioFinal.length) {
           throw new Error("A mixagem da vinheta " + (i + 1) + " ficou vazia.");
@@ -4081,7 +4145,7 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
 
       return res.json({
         vinhetas,
-        creditosConsumidos: 5
+        creditosConsumidos: 2
       });
     }
 
@@ -4126,8 +4190,8 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
       }
     }
 
-    await consumirCreditos(usuarioId, 5);
-    creditosReservados = 5;
+    await consumirCreditos(usuarioId, 2);
+    creditosReservados = 2;
 
     diretorioTemporario = fs.mkdtempSync(
       path.join(os.tmpdir(), "fabrica-radio-pacote-")
@@ -4232,7 +4296,8 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
         caminhoSaida
       );
 
-      const audioFinal = fs.readFileSync(caminhoSaida);
+      let audioFinal = fs.readFileSync(caminhoSaida);
+      audioFinal = await aplicarTratamentoRadioPacote(audioFinal);
 
       if (!audioFinal.length) {
         throw new Error("A vinheta " + (i + 1) + " ficou vazia.");
@@ -4252,7 +4317,7 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
 
     return res.json({
       vinhetas,
-      creditosConsumidos: 5
+      creditosConsumidos: 2
     });
 
   } catch (erro) {
@@ -4299,9 +4364,9 @@ app.post("/api/gerar-vinhetas-radio-pacote", async (req, res) => {
 
     return res.status(semCreditos ? 402 : 500).json({
       erro: semCreditos
-        ? "Você não possui cinco créditos disponíveis para este pacote."
+        ? "Você não possui dois créditos disponíveis para este pacote."
         : mensagem,
-      creditosDevolvidos: devolucaoConfirmada ? 5 : 0,
+      creditosDevolvidos: devolucaoConfirmada ? 2 : 0,
       devolucaoConfirmada
     });
 

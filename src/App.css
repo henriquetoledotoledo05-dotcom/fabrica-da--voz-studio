@@ -5079,3 +5079,254 @@ main button[style*="height: 88px"]:hover {
     max-height: 64px !important;
   }
 }
+/* PACOTES DE RADIO - GRADE COMPACTA */
+.pacotes-radio-grid > div {
+  min-width: 0;
+  padding: 10px !important;
+  overflow: hidden;
+}
+
+.pacotes-radio-grid > div > img {
+  width: 100% !important;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
+  object-fit: cover !important;
+  margin-bottom: 8px !important;
+}
+
+.pacotes-radio-grid audio {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 700px) {
+  .pacotes-radio-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .pacotes-radio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .pacotes-radio-grid > div {
+    padding: 8px !important;
+  }
+
+  .pacotes-radio-grid audio {
+    height: 34px;
+  }
+}
+
+
+/* ACABAMENTO DOS CARDS DE PACOTES DE RADIO */
+.pacotes-radio-grid > div {
+  padding: 10px !important;
+  border-radius: 12px !important;
+  min-width: 0;
+}
+
+.pacotes-radio-grid > div > img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  background: #100d18;
+  border-radius: 9px !important;
+  margin-bottom: 6px !important;
+}
+
+.pacotes-radio-grid > div > div {
+  min-width: 0;
+}
+
+.pacotes-radio-grid > div > div:nth-of-type(1) {
+  margin-top: 7px !important;
+}
+
+.pacotes-radio-grid audio {
+  height: 32px;
+}
+
+.pacotes-radio-grid > div > div[style*="fontSize: '19px'"] {
+  font-size: 16px !important;
+}
+
+.pacotes-radio-grid > div > div[style*="fontSize: '14px'"] {
+  font-size: 12px !important;
+}
+
+.pacotes-radio-grid > div > div[style*="fontSize: '13px'"] {
+  font-size: 12px !important;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .pacotes-radio-grid > div {
+    padding: 7px !important;
+  }
+
+  .pacotes-radio-grid audio {
+    height: 30px;
+  }
+}
+
+
+/* NOVOS CARDS PADRONIZADOS - PACOTES DE RADIO */
+.pacotes-radio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.pacote-radio-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px !important;
+  border: 1px solid #51446a;
+  border-radius: 14px;
+  background: #171321;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.pacote-radio-card:hover {
+  transform: translateY(-2px);
+  border-color: #a78bfa;
+}
+
+.pacote-radio-card.selecionado {
+  border: 2px solid #c084fc;
+  background: rgba(126, 34, 206, .20);
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, .10);
+}
+
+.pacote-radio-card.gospel.selecionado { border-color: #fbbf24; }
+.pacote-radio-card.natal.selecionado { border-color: #4ade80; }
+.pacote-radio-card.ano-novo.selecionado { border-color: #fbbf24; }
+
+.pacote-radio-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: contain;
+  border-radius: 9px;
+  margin: 0 0 12px;
+  background: #100d18;
+}
+
+.pacote-radio-titulo {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 800;
+  text-align: center;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pacote-radio-locutor {
+  color: #d8b4fe;
+  font-size: 13px;
+  text-align: center;
+  margin: 5px 0 8px;
+}
+
+.pacote-radio-descricao {
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  flex: 1;
+  min-height: 54px;
+}
+
+.pacote-radio-player {
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.pacote-radio-player span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.pacote-radio-player audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 34px;
+}
+
+.pacote-radio-status {
+  margin-top: 12px;
+  padding: 9px 5px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.07);
+  color: #e9d5ff;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.pacote-radio-card.gospel .pacote-radio-status { color: #fcd34d; }
+.pacote-radio-card.natal .pacote-radio-status { color: #86efac; }
+.pacote-radio-card.ano-novo .pacote-radio-status { color: #fcd34d; }
+
+@media (max-width: 700px) {
+  .pacotes-radio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .pacote-radio-card { padding: 8px !important; }
+  .pacote-radio-titulo { font-size: 14px; min-height: 36px; }
+  .pacote-radio-locutor { font-size: 12px; }
+  .pacote-radio-descricao { font-size: 11px; }
+  .pacote-radio-player audio { height: 30px; }
+  .pacote-radio-status { font-size: 11px; }
+}
+
+/* =====================================================
+   PACOTES DE RADIO - SELECAO MAIS VISIVEL
+   ===================================================== */
+
+.pacote-radio-titulo {
+  color: #facc15 !important;
+  text-shadow: 0 1px 5px rgba(250, 204, 21, 0.18);
+}
+
+.pacote-radio-card.selecionado {
+  border: 3px solid #22c55e !important;
+  background: rgba(34, 197, 94, 0.13) !important;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18) !important;
+}
+
+.pacote-radio-card .pacote-radio-status {
+  background: #facc15 !important;
+  color: #241900 !important;
+  border: 2px solid #facc15 !important;
+  font-weight: 900 !important;
+  padding: 11px 6px !important;
+  font-size: 13px !important;
+}
+
+.pacote-radio-card.selecionado .pacote-radio-status {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #22c55e !important;
+}
+
