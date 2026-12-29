@@ -4670,6 +4670,42 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
     </div>
 
 
+    {creditos !== null && creditos <= 5 && (
+      <div style={{
+        marginTop: '18px',
+        padding: '16px',
+        borderRadius: '14px',
+        border: creditos <= 2 ? '1px solid #ef4444' : '1px solid #facc15',
+        background: creditos <= 2 ? 'rgba(127,29,29,0.25)' : 'rgba(133,77,14,0.20)',
+        color: '#fff',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '12px',
+        flexWrap: 'wrap'
+      }}>
+        <div style={{ flex: '1 1 220px' }}>
+          <div style={{ fontWeight: 900, fontSize: '20px', marginBottom: '7px', color: creditos <= 2 ? '#ff8a8a' : '#fff176', animation: 'alertaPulso 1.1s ease-in-out infinite' }}>
+            {creditos === 0 ? 'Seus créditos acabaram!' : creditos <= 2 ? 'Atenção! Seu saldo está quase no fim!' : 'Atenção! Seus créditos estão acabando!'}
+          </div>
+          <div style={{ fontSize: '13px', color: '#e5e7eb' }}>
+            {creditos === 0 ? 'Compre um novo pacote para continuar criando!' : 'Aproveite para comprar mais créditos e continuar criando!'}
+          </div>
+        </div>
+        <button type="button" onClick={() => setMostrarCompraCreditos(true)} style={{
+          border: 0,
+          borderRadius: '9px',
+          padding: '11px 16px',
+          background: '#facc15',
+          color: '#241900',
+          fontWeight: 900,
+          cursor: 'pointer'
+        }}>
+          COMPRAR CRÉDITOS
+        </button>
+      </div>
+    )}
+
     <div className="home-cards-3d" style={{
       display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px', marginTop: '24px', marginBottom: '22px'
     }}>

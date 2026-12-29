@@ -5330,3 +5330,15 @@ main button[style*="height: 88px"]:hover {
   border-color: #22c55e !important;
 }
 
+@keyframes alertaPulso {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    text-shadow: 0 0 2px currentColor;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+    text-shadow: 0 0 12px currentColor;
+  }
+}
