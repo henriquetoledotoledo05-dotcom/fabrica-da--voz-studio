@@ -5342,3 +5342,27 @@ main button[style*="height: 88px"]:hover {
     text-shadow: 0 0 12px currentColor;
   }
 }
+
+/* AJUSTE DO MARCADOR DE LOCUTOR SELECIONADO */
+.cartao-voz {
+  position: relative !important;
+}
+
+.cartao-voz-confirmacao {
+  position: absolute !important;
+  top: 6px !important;
+  right: 6px !important;
+  z-index: 10 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background: #8b5cf6 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+}
