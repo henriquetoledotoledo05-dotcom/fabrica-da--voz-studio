@@ -5343,7 +5343,7 @@ main button[style*="height: 88px"]:hover {
   }
 }
 
-/* AJUSTE DO MARCADOR DE LOCUTOR SELECIONADO */
+/* MARCADOR DE LOCUTOR SELECIONADO */
 .cartao-voz {
   position: relative !important;
 }
@@ -5367,34 +5367,12 @@ main button[style*="height: 88px"]:hover {
   pointer-events: none !important;
 }
 
-/* AJUSTE FINAL DO CHECK NO CELULAR */
 @media (max-width: 650px) {
   .cartao-voz-confirmacao {
-    top: 3px !important;
-    right: 3px !important;
+    top: 12px !important;
+    right: 76px !important;
     width: 18px !important;
     height: 18px !important;
     font-size: 12px !important;
-  }
-}
-
-/* POSIÇÃO DO CHECK NO CELULAR */
-@media (max-width: 650px) {
-  .cartao-voz-confirmacao {
-    top: -8px !important;
-    right: 3px !important;
-    z-index: 20 !important;
-  }
-}
-
-/* CORREÇÃO DEFINITIVA DO CHECK NO CELULAR */
-@media (max-width: 650px) {
-  .cartao-voz-confirmacao {
-    top: 8px !important;
-    right: 8px !important;
-    width: 18px !important;
-    height: 18px !important;
-    font-size: 12px !important;
-    z-index: 20 !important;
   }
 }
