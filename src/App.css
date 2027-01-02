@@ -5377,3 +5377,12 @@ main button[style*="height: 88px"]:hover {
     font-size: 12px !important;
   }
 }
+
+/* POSIÇÃO DO CHECK NO CELULAR */
+@media (max-width: 650px) {
+  .cartao-voz-confirmacao {
+    top: -8px !important;
+    right: 3px !important;
+    z-index: 20 !important;
+  }
+}
