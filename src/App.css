@@ -5366,3 +5366,14 @@ main button[style*="height: 88px"]:hover {
   line-height: 1 !important;
   pointer-events: none !important;
 }
+
+/* AJUSTE FINAL DO CHECK NO CELULAR */
+@media (max-width: 650px) {
+  .cartao-voz-confirmacao {
+    top: 3px !important;
+    right: 3px !important;
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 12px !important;
+  }
+}
