@@ -3176,7 +3176,7 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
       contexto = new AudioContextClass()
 
       const respostaTrilha = studioTrilhaSelecionada
-        ? await fetch(encodeURI(studioTrilhaSelecionada))
+        ? await fetch(studioTrilhaSelecionada)
         : null
 
       if (respostaTrilha && !respostaTrilha.ok) {
@@ -3953,170 +3953,116 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
   // FABRICA_STUDIO_TELA
   if (mostrarFabricaStudio) {
     return (
-      <div style={{ minHeight: '100vh', padding: '32px 20px 48px', boxSizing: 'border-box', background: 'radial-gradient(ellipse at top, #28113b 0%, #100b16 42%, #08080c 100%)', color: '#fff' }}>
-        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-          <button type="button" onClick={() => setMostrarFabricaStudio(false)} style={{ border: '1px solid rgba(216,180,254,0.35)', borderRadius: '12px', padding: '10px 15px', color: '#e9d5ff', background: '#21152c', cursor: 'pointer', marginBottom: '22px', fontWeight: 700 }}>
+      <div style={{ minHeight: '100vh', padding: '25px 16px 45px', boxSizing: 'border-box', background: 'radial-gradient(ellipse at top, #28113b 0%, #100b16 55%, #08080c 100%)', color: '#fff' }}>
+        <div style={{ maxWidth: '650px', margin: '0 auto' }}>
+
+          <button type="button" onClick={() => setMostrarFabricaStudio(false)} style={{ border: '1px solid rgba(216,180,254,0.35)', borderRadius: '10px', padding: '10px 15px', color: '#e9d5ff', background: '#21152c', cursor: 'pointer', marginBottom: '20px', fontWeight: 700 }}>
             Voltar ao menu
           </button>
-<h1 style={{ color: '#fff', fontSize: 'clamp(32px, 5vw, 46px)', fontWeight: 900, letterSpacing: '-1.5px', marginBottom: '8px', textShadow: '0 0 28px rgba(168,85,247,0.28)' }}>FÁBRICA <span style={{ color: '#d8b4fe' }}>STUDIO</span></h1>
-          <p style={{ color: '#e9d5ff', marginTop: 0 }}>Seu estúdio de áudio online</p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '22px', marginTop: '32px' }}>
-            <section style={{ border: '1px solid rgba(192,132,252,0.20)', borderRadius: '16px', padding: '24px', background: 'linear-gradient(145deg, rgba(31,22,43,0.98), rgba(18,14,25,0.98))', boxShadow: '0 12px 30px rgba(0,0,0,0.18)' }}>
-              <h2 style={{ color: '#facc15', fontSize: '20px' }}>1. Sua locução</h2>
-              <p style={{ color: '#e9d5ff', lineHeight: 1.5 }}>Escolha a gravação de voz no seu computador.</p>
-              <input
-                type="file"
-                accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac"
-                onChange={(e) => {
-                  const arquivo = e.target.files?.[0] || null;
-                  setStudioVozArquivo(arquivo);
-
-                  if (studioVozPreviewUrl) {
-                    URL.revokeObjectURL(studioVozPreviewUrl);
-                  }
-
-                  setStudioVozPreviewUrl(
-                    arquivo ? URL.createObjectURL(arquivo) : ''
-                  );
-                }}
-                style={{ width: '100%', color: '#fff', margin: '10px 0' }}
-              />
-              {studioVozPreviewUrl && (
-                <audio
-                  src={studioVozPreviewUrl}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  style={{ width: '100%', marginTop: '10px' }}
-                />
-              )}
-              <div style={{ marginTop: '16px', padding: '14px', borderRadius: '12px', border: '1px solid rgba(250,204,21,0.35)', background: 'rgba(15,10,22,0.65)' }}>
-                <h3 style={{ color: '#facc15', margin: '0 0 10px', fontSize: '16px' }}>Reverb da voz</h3>
-                <label style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '12px' }}>
-                  <input type="checkbox" checked={studioReverbAtivo} onChange={(e) => setStudioReverbAtivo(e.target.checked)} />
-                  Ativar reverb somente na locução
-                </label>
-                <label htmlFor="studio-reverb-volume">Intensidade: {studioVolumeReverb}%</label>
-                <input id="studio-reverb-volume" type="range" min="0" max="100" value={studioVolumeReverb} onChange={(e) => setStudioVolumeReverb(Number(e.target.value))} style={{ display: 'block', width: '100%', marginTop: '10px' }} />
-              </div>
-            </section>
-
-            <section style={{ border: '1px solid rgba(192,132,252,0.20)', borderRadius: '16px', padding: '24px', background: 'linear-gradient(145deg, rgba(31,22,43,0.98), rgba(18,14,25,0.98))', boxShadow: '0 12px 30px rgba(0,0,0,0.18)' }}>
-              <h2 style={{ color: '#facc15', fontSize: '20px' }}>2. Trilha musical</h2>
-              <label htmlFor="studio-estilo-trilha" style={{ display: 'block', color: '#e9d5ff', margin: '12px 0 6px' }}>Categoria da trilha</label>
-              <select id="studio-estilo-trilha" value={studioEstiloTrilha} onChange={(e) => { setStudioEstiloTrilha(e.target.value); setStudioTrilhaSelecionada(''); setStudioTrilhaArquivo(null); }} style={{ width: '100%', padding: '12px', borderRadius: '10px', marginBottom: '12px', background: '#171020', color: '#fff' }}>
-                {estilosDeTrilha.map((estilo) => <option key={estilo.valor} value={estilo.valor}>{estilo.nome}</option>)}
-              </select>
-              <label htmlFor="studio-trilha-pronta" style={{ display: 'block', color: '#e9d5ff', margin: '8px 0 6px' }}>Trilha da biblioteca</label>
-              <select id="studio-trilha-pronta" value={studioTrilhaSelecionada} onChange={(e) => { const caminho = e.target.value; setStudioTrilhaSelecionada(caminho); setStudioTrilhaArquivo(null); const audio = document.getElementById('studio-trilha') as HTMLAudioElement | null; if (audio) { audio.src = caminho ? encodeURI(caminho) : ''; audio.load(); } }} style={{ width: '100%', padding: '12px', borderRadius: '10px', marginBottom: '12px', background: '#171020', color: '#fff' }}>
-                <option value="">Usar arquivo do computador</option>
-                {trilhasPorEstilo[studioEstiloTrilha as keyof typeof trilhasPorEstilo].map((trilha) => <option key={trilha.arquivo} value={trilha.arquivo}>{trilha.nome}</option>)}
-              </select>
-              <p style={{ color: '#e9d5ff', lineHeight: 1.5 }}>Escolha a música de fundo para acompanhar sua locução.</p>
-              <input type="file" accept="audio/*" onChange={(e) => {
-                const arquivo = e.target.files?.[0] || null;
-                setStudioTrilhaArquivo(arquivo);
-                const audio = document.getElementById('studio-trilha') as HTMLAudioElement | null;
-                if (audio) {
-                  audio.src = arquivo ? URL.createObjectURL(arquivo) : '';
-                  audio.load();
-                }
-              }} style={{ width: '100%', color: '#fff', margin: '10px 0' }} />
-              <audio id="studio-trilha" controls onLoadedMetadata={(e) => { const duracao = e.currentTarget.duration; if (Number.isFinite(duracao) && duracao > 0) { setStudioDuracaoTrilha(Math.floor(duracao)); setStudioPontoTrilha((ponto) => Math.min(ponto, Math.max(0, Math.floor(duracao) - 1))); } }} style={{ width: '100%', marginTop: '10px' }} />
-              <div style={{ marginTop: '16px', padding: '14px', borderRadius: '12px', border: '1px solid rgba(250,204,21,0.3)', background: 'rgba(15,10,22,0.65)' }}>
-  <label htmlFor="studio-ponto-trilha" style={{ display: 'block', color: '#facc15', fontWeight: 700 }}>
-    Início da música: {Math.floor(studioPontoTrilha / 60).toString().padStart(2, '0')}:{Math.floor(studioPontoTrilha % 60).toString().padStart(2, '0')}
-  </label>
-  <p style={{ color: '#e9d5ff', fontSize: '13px', margin: '6px 0 10px' }}>
-    Arraste para escolher o trecho da música que começará na mixagem.
-  </p>
-  <input
-    id="studio-ponto-trilha"
-    type="range"
-    min="0"
-    max={Math.max(1, Math.floor(studioDuracaoTrilha))}
-    step="1"
-    value={Math.min(studioPontoTrilha, Math.max(0, Math.floor(studioDuracaoTrilha)))}
-    onChange={(e) => setStudioPontoTrilha(Number(e.target.value))}
-    style={{ display: 'block', width: '100%', cursor: 'pointer' }}
-  />
+          <h1 style={{ color: '#fff', fontSize: '36px', fontWeight: 900, marginBottom: '5px' }}>
+            FABRICA <span style={{ color: '#d8b4fe' }}>STUDIO</span>
+          </h1>
+          <p style={{ color: '#e9d5ff', marginTop: 0 }}>Sua mixagem de audio simplificada</p>
+<div style={{
+  margin: "18px auto 22px",
+  padding: "18px",
+  border: "2px solid #facc15",
+  borderRadius: "14px",
+  background: "linear-gradient(135deg, #28134b, #43206b)",
+  textAlign: "center",
+  boxShadow: "0 4px 18px rgba(0,0,0,0.25)"
+}}>
+  <div style={{ color: "#facc15", fontSize: "17px", fontWeight: "900", letterSpacing: "1px" }}>
+    FÁBRICA STUDIO GRATUITO
+  </div>
+  <div style={{ color: "#ffffff", fontSize: "23px", fontWeight: "900", margin: "7px 0" }}>
+    SEM GASTAR CRÉDITOS!
+  </div>
+  <div style={{ color: "#ffffff", fontSize: "14px", lineHeight: "1.5" }}>
+    Faça suas mixagens gratuitamente. O uso desta ferramenta não desconta créditos da sua conta.
+  </div>
 </div>
-</section>
-          </div>
 
-          <section style={{ border: '1px solid rgba(216,180,254,0.25)', borderRadius: '18px', padding: '22px', marginTop: '18px', background: 'rgba(48,33,61,0.72)' }}>
-            <h2 style={{ color: '#facc15', fontSize: '20px' }}>3. Ajustes da mixagem</h2>
-            <label htmlFor="studio-volume-voz">Volume da locução: {studioVolumeVoz}%</label>
-            <input id="studio-volume-voz" type="range" min="0" max="150" value={studioVolumeVoz} onChange={(e) => {
-              const valor = Number(e.target.value);
-              setStudioVolumeVoz(valor);
-              const audio = document.getElementById('studio-locucao') as HTMLAudioElement | null;
-              if (audio) audio.volume = Math.min(1, valor / 100);
-            }} style={{ display: 'block', width: '100%', margin: '10px 0 20px' }} />
+          <section style={{ border: '1px solid rgba(192,132,252,0.25)', borderRadius: '16px', padding: '20px', marginTop: '22px', background: 'rgba(31,22,43,0.95)' }}>
+            <h2 style={{ color: '#facc15', fontSize: '19px' }}>1. Envie sua voz</h2>
+            <input
+              type="file"
+              accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac"
+              onChange={(e) => {
+                const arquivo = e.target.files?.[0] || null;
+                setStudioVozArquivo(arquivo);
+                if (studioVozPreviewUrl) URL.revokeObjectURL(studioVozPreviewUrl);
+                setStudioVozPreviewUrl(arquivo ? URL.createObjectURL(arquivo) : '');
+              }}
+              style={{ width: '100%', color: '#fff', margin: '10px 0' }}
+            />
+            {studioVozPreviewUrl && (
+              <audio src={studioVozPreviewUrl} controls playsInline preload="metadata" style={{ width: '100%', marginTop: '10px' }} />
+            )}
+          </section>
+
+          <section style={{ border: '1px solid rgba(192,132,252,0.25)', borderRadius: '16px', padding: '20px', marginTop: '15px', background: 'rgba(31,22,43,0.95)' }}>
+            <h2 style={{ color: '#facc15', fontSize: '19px' }}>2. Escolha sua trilha</h2>
+
+            <label htmlFor="studio-estilo-trilha" style={{ display: 'block', color: '#e9d5ff', marginBottom: '7px' }}>Estilo musical</label>
+            <select id="studio-estilo-trilha" value={studioEstiloTrilha} onChange={(e) => { setStudioEstiloTrilha(e.target.value); setStudioTrilhaSelecionada(''); setStudioTrilhaArquivo(null); }} style={{ width: '100%', padding: '12px', borderRadius: '10px', marginBottom: '14px', background: '#171020', color: '#fff' }}>
+              {estilosDeTrilha.map((estilo) => <option key={estilo.valor} value={estilo.valor}>{estilo.nome}</option>)}
+            </select>
+
+            <label htmlFor="studio-trilha-pronta" style={{ display: 'block', color: '#e9d5ff', marginBottom: '7px' }}>Trilha da biblioteca</label>
+            <select id="studio-trilha-pronta" value={studioTrilhaSelecionada} onChange={(e) => { const caminho = e.target.value; setStudioTrilhaSelecionada(caminho); setStudioTrilhaArquivo(null); const audio = document.getElementById('studio-trilha') as HTMLAudioElement | null; if (audio) { audio.src = caminho || ''; audio.load(); } }} style={{ width: '100%', padding: '12px', borderRadius: '10px', marginBottom: '12px', background: '#171020', color: '#fff' }}>
+              <option value="">Usar arquivo do computador</option>
+              {trilhasPorEstilo[studioEstiloTrilha as keyof typeof trilhasPorEstilo].map((trilha) => <option key={trilha.arquivo} value={trilha.arquivo}>{trilha.nome}</option>)}
+            </select>
+
+            <p style={{ color: '#e9d5ff', fontSize: '14px' }}>Ou envie sua propria musica:</p>
+            <input type="file" accept="audio/*" onChange={(e) => {
+              const arquivo = e.target.files?.[0] || null;
+              setStudioTrilhaArquivo(arquivo);
+              const audio = document.getElementById('studio-trilha') as HTMLAudioElement | null;
+              if (audio) {
+                audio.src = arquivo ? URL.createObjectURL(arquivo) : '';
+                audio.load();
+              }
+            }} style={{ width: '100%', color: '#fff', margin: '8px 0' }} />
+
+            <audio id="studio-trilha" controls onLoadedMetadata={(e) => { const duracao = e.currentTarget.duration; if (Number.isFinite(duracao) && duracao > 0) { setStudioDuracaoTrilha(Math.floor(duracao)); setStudioPontoTrilha((ponto) => Math.min(ponto, Math.max(0, Math.floor(duracao) - 1))); } }} style={{ width: '100%', marginTop: '10px' }} />
+          </section>
+
+          <section style={{ border: '1px solid rgba(192,132,252,0.25)', borderRadius: '16px', padding: '20px', marginTop: '15px', background: 'rgba(31,22,43,0.95)' }}>
+            <h2 style={{ color: '#facc15', fontSize: '19px' }}>3. Ajuste sua mixagem</h2>
+
+            <label htmlFor="studio-volume-voz">Volume da voz: {studioVolumeVoz}%</label>
+            <input id="studio-volume-voz" type="range" min="0" max="150" value={studioVolumeVoz} onChange={(e) => { const valor = Number(e.target.value); setStudioVolumeVoz(valor); const audio = document.getElementById('studio-locucao') as HTMLAudioElement | null; if (audio) audio.volume = Math.min(1, valor / 100); }} style={{ display: 'block', width: '100%', margin: '12px 0 22px' }} />
 
             <label htmlFor="studio-volume-trilha">Volume da trilha: {studioVolumeTrilha}%</label>
-            <input id="studio-volume-trilha" type="range" min="0" max="200" value={studioVolumeTrilha} onChange={(e) => {
-              const valor = Number(e.target.value);
-              setStudioVolumeTrilha(valor);
-              const audio = document.getElementById('studio-trilha') as HTMLAudioElement | null;
-              if (audio) audio.volume = Math.min(1, valor / 100);
-            }} style={{ display: 'block', width: '100%', margin: '10px 0 20px' }} />
+            <input id="studio-volume-trilha" type="range" min="0" max="200" value={studioVolumeTrilha} onChange={(e) => { const valor = Number(e.target.value); setStudioVolumeTrilha(valor); const audio = document.getElementById('studio-trilha') as HTMLAudioElement | null; if (audio) audio.volume = Math.min(1, valor / 100); }} style={{ display: 'block', width: '100%', margin: '12px 0 22px' }} />
 
-            <label htmlFor="studio-atraso-voz">Segundos de musica antes da voz: {studioAtrasoVoz}s</label>
-            <input id="studio-atraso-voz" type="range" min="0" max="30" value={studioAtrasoVoz} onChange={(e) => setStudioAtrasoVoz(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '10px 0 20px' }} />
-            <label htmlFor="studio-segundos-finais">Segundos de música após a voz: {studioSegundosFinais}s</label>
-            <input id="studio-segundos-finais" type="range" min="0" max="60" value={studioSegundosFinais} onChange={(e) => setStudioSegundosFinais(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '10px 0 20px' }} />
-            <div style={{ borderTop: '1px solid rgba(216,180,254,0.25)', marginTop: '20px', paddingTop: '18px' }}>
-
-              <h3 style={{ color: '#facc15' }}>Efeitos sonoros</h3>
-              <label htmlFor="studio-efeito1">Primeiro efeito</label>
-              <select id="studio-efeito1" value={studioEfeito1} onChange={(e) => setStudioEfeito1(e.target.value)} style={{ display: 'block', width: '100%', padding: '12px', margin: '8px 0 14px', background: '#171020', color: '#fff', borderRadius: '10px' }}>
-                <option value="">Nenhum efeito</option>
-                <option value="/efeitos/Laser.mp3">Laser</option>
-                <option value="/efeitos/Impacto.mp3">Impacto</option>
-                <option value="/efeitos/Transmiss%C3%A3o.mp3">Transmissão</option>
-                <option value="/efeitos/Buzina.mp3">Buzina</option>
-                <option value="/efeitos/WhatsApp.mp3">WhatsApp</option>
-                <option value="/efeitos/Assobio.mp3">Assobio</option>
-                <option value="/efeitos/Buzina carro.wav">Buzina de carro</option>
-                <option value="/efeitos/Liquido no copo.mp3">Líquido no copo</option>
-                <option value="/efeitos/Motor.wav">Motor</option>
-                <option value="/efeitos/Telefone.mp3">Telefone</option>
-              </select>
-              <label htmlFor="studio-efeito1-volume">Volume do primeiro efeito: {studioVolumeEfeito1}%</label>
-              <input id="studio-efeito1-volume" type="range" min="0" max="100" value={studioVolumeEfeito1} onChange={(e) => setStudioVolumeEfeito1(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '8px 0 14px' }} />
-              <label htmlFor="studio-efeito1-posicao">Posição do primeiro efeito: {studioPosicaoEfeito1.toFixed(1)}s</label>
-              <input id="studio-efeito1-posicao" type="range" min="0" max="60" step="0.1" value={studioPosicaoEfeito1} onChange={(e) => setStudioPosicaoEfeito1(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '8px 0 18px' }} />
-
-              <label htmlFor="studio-efeito2">Segundo efeito (opcional)</label>
-              <select id="studio-efeito2" value={studioEfeito2} onChange={(e) => setStudioEfeito2(e.target.value)} style={{ display: 'block', width: '100%', padding: '12px', margin: '8px 0 14px', background: '#171020', color: '#fff', borderRadius: '10px' }}>
-                <option value="">Nenhum efeito</option>
-                <option value="/efeitos/Laser.mp3">Laser</option>
-                <option value="/efeitos/Impacto.mp3">Impacto</option>
-                <option value="/efeitos/Transmiss%C3%A3o.mp3">Transmissão</option>
-                <option value="/efeitos/Buzina.mp3">Buzina</option>
-                <option value="/efeitos/WhatsApp.mp3">WhatsApp</option>
-                <option value="/efeitos/Assobio.mp3">Assobio</option>
-                <option value="/efeitos/Buzina carro.wav">Buzina de carro</option>
-                <option value="/efeitos/Liquido no copo.mp3">Líquido no copo</option>
-                <option value="/efeitos/Motor.wav">Motor</option>
-                <option value="/efeitos/Telefone.mp3">Telefone</option>
-              </select>
-              <label htmlFor="studio-efeito2-volume">Volume do segundo efeito: {studioVolumeEfeito2}%</label>
-              <input id="studio-efeito2-volume" type="range" min="0" max="100" value={studioVolumeEfeito2} onChange={(e) => setStudioVolumeEfeito2(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '8px 0 14px' }} />
-              <label htmlFor="studio-efeito2-posicao">Posição do segundo efeito: {studioPosicaoEfeito2.toFixed(1)}s</label>
-              <input id="studio-efeito2-posicao" type="range" min="0" max="60" step="0.1" value={studioPosicaoEfeito2} onChange={(e) => setStudioPosicaoEfeito2(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '8px 0 18px' }} />
+            <div style={{ borderTop: '1px solid rgba(216,180,254,0.2)', paddingTop: '16px' }}>
+              <h3 style={{ color: '#facc15', fontSize: '17px' }}>Reverb da voz</h3>
+              <label style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '12px' }}>
+                <input type="checkbox" checked={studioReverbAtivo} onChange={(e) => setStudioReverbAtivo(e.target.checked)} />
+                Ativar reverb
+              </label>
+              <label htmlFor="studio-reverb-volume">Intensidade: {studioVolumeReverb}%</label>
+              <input id="studio-reverb-volume" type="range" min="0" max="100" value={studioVolumeReverb} onChange={(e) => setStudioVolumeReverb(Number(e.target.value))} style={{ display: 'block', width: '100%', marginTop: '10px' }} />
             </div>
-            <label style={{ display: 'flex', gap: '10px', alignItems: 'center', margin: '12px 0 20px' }}>
-              <input type="checkbox" checked={studioDucking} onChange={(e) => setStudioDucking(e.target.checked)} />
-              Reduzir a trilha automaticamente durante a locução
-            </label>
-
-            <button type="button" disabled={studioMixando || !studioVozArquivo || (!studioTrilhaArquivo && !studioTrilhaSelecionada)} onClick={() => void mixarFabricaStudio()} style={{ width: '100%', padding: '15px', borderRadius: '12px', border: '1px solid #49316d', background: studioMixando ? '#51445c' : 'linear-gradient(90deg, #8b2be2, #6420a0)', color: '#fff', fontSize: '17px', fontWeight: 900, cursor: studioMixando ? 'wait' : 'pointer', opacity: studioMixando ? 0.7 : 1 }}>
-              {studioMixando ? 'MIXANDO OS ÁUDIOS...' : 'MIXAR E GERAR MP3'}
-            </button>
           </section>
+
+          <section style={{ border: '1px solid rgba(192,132,252,0.25)', borderRadius: '16px', padding: '20px', marginTop: '15px', background: 'rgba(31,22,43,0.95)' }}>
+            <h2 style={{ color: '#facc15', fontSize: '19px' }}>4. Tempo da trilha</h2>
+
+            <label htmlFor="studio-atraso-voz">Musica antes da voz: {studioAtrasoVoz} segundos</label>
+            <input id="studio-atraso-voz" type="range" min="0" max="30" value={studioAtrasoVoz} onChange={(e) => setStudioAtrasoVoz(Number(e.target.value))} style={{ display: 'block', width: '100%', margin: '12px 0 22px' }} />
+
+            <label htmlFor="studio-segundos-finais">Musica depois da voz: {studioSegundosFinais} segundos</label>
+            <input id="studio-segundos-finais" type="range" min="0" max="60" value={studioSegundosFinais} onChange={(e) => setStudioSegundosFinais(Number(e.target.value))} style={{ display: 'block', width: '100%', marginTop: '12px' }} />
+          </section>
+
+          <button type="button" disabled={studioMixando || !studioVozArquivo || (!studioTrilhaArquivo && !studioTrilhaSelecionada)} onClick={() => void mixarFabricaStudio()} style={{ width: '100%', padding: '17px', borderRadius: '12px', border: '1px solid #49316d', background: studioMixando ? '#51445c' : 'linear-gradient(90deg, #8b2be2, #6420a0)', color: '#fff', fontSize: '17px', fontWeight: 900, cursor: studioMixando ? 'wait' : 'pointer', opacity: studioMixando ? 0.7 : 1, marginTop: '18px' }}>
+            {studioMixando ? 'MIXANDO OS AUDIOS...' : 'MIXAR E GERAR MP3'}
+          </button>
 
           {studioMixAudioUrl && (
             <section style={{ border: '1px solid rgba(250,204,21,0.5)', borderRadius: '18px', padding: '22px', marginTop: '18px', background: 'rgba(48,33,61,0.72)' }}>
@@ -4127,9 +4073,6 @@ for (let canal = 0; canal < vozOriginal.numberOfChannels; canal++) {
               </a>
             </section>
           )}
-          <p style={{ color: '#c4b5d0', marginTop: '24px', lineHeight: 1.6 }}>
-            A trilha fica em volume reduzido durante toda a locução e volta ao volume escolhido quando a voz termina.
-          </p>
         </div>
       </div>
     );
